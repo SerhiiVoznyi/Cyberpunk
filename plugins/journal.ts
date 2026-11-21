@@ -7,23 +7,26 @@ import type { Plugin } from 'vite'
 import {
   type FrontmatterValue,
   parseFrontmatter,
-} from '../src/services/posts/frontmatter'
-import { estimateReadingMinutes, renderMarkdown } from '../src/services/posts/markdown'
+} from '../src/apps/cyberpunk/services/posts/frontmatter'
+import {
+  estimateReadingMinutes,
+  renderMarkdown,
+} from '../src/apps/cyberpunk/services/posts/markdown'
 import type {
   JournalManifest,
   MonthEntry,
   PostDetail,
   PostSummary,
   TagEntry,
-} from '../src/services/posts/posts.types'
+} from '../src/apps/cyberpunk/services/posts/posts.types'
 import {
   shardOf,
   tagToken,
   TOKEN_POSITION_CAP,
   tokenize,
-} from '../src/services/posts/search-tokens'
+} from '../src/apps/cyberpunk/services/posts/search-tokens'
 
-const POSTS_DIR = 'src/content/posts'
+const POSTS_DIR = 'src/apps/cyberpunk/content/posts'
 const VIRTUAL_ID = 'virtual:journal-manifest'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`
 const ROUTE = '/journal/'

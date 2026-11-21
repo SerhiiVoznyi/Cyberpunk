@@ -33,7 +33,7 @@ Keep `div` for styling and layout hooks with **no** structural meaning: `#root`,
 - Mount the app in a single `<div id="root">`. No `<header>`, `<main>`, `<nav>` or `<footer>` in `index.html`.
 - The small inline script that restores deep links from `public/404.html` must stay before the Vite entry script.
 
-## App landmarks (`src/components/reader-shell/`)
+## App landmarks (`src/apps/cyberpunk/components/reader-shell/`)
 
 The reader shell renders the only landmark tree:
 

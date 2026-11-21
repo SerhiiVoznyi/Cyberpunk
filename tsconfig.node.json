@@ -11,9 +11,9 @@
   "include": [
     "vite.config.ts",
     "plugins",
-    "src/services/posts/frontmatter.ts",
-    "src/services/posts/markdown.ts",
-    "src/services/posts/posts.types.ts",
-    "src/services/posts/search-tokens.ts"
+    "src/apps/cyberpunk/services/posts/frontmatter.ts",
+    "src/apps/cyberpunk/services/posts/markdown.ts",
+    "src/apps/cyberpunk/services/posts/posts.types.ts",
+    "src/apps/cyberpunk/services/posts/search-tokens.ts"
   ]
 }

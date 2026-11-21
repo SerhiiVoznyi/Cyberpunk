@@ -8,14 +8,14 @@ description: Author and refactor Sass styles for this site (.sass indented synta
 ## Conventions
 
 - Use **indented `.sass`** (no SCSS braces).
-- Tokens are CSS custom properties on `body` in `src/styles/variables.sass`, named `--app-*` (palette, fonts, chrome sizes, art URLs) plus `--sheet-step-*`, `--parallax-cap` and the easing tokens. Reuse them; add a token only when a value repeats. Follow [design-system](../../rules/design-system.md) for which token means what.
-- Shared mixins live in `src/styles/_mixins.sass`: `notch-corner`, `notch-corner-right`, `halftone`, `hazard-stripe`, `paper-grain`, `ink-edge`, `rgb-split`, `torn-edge`, `glitch-layers`, `hud-label`, `visually-hidden`, `focus-ring`. Load them with `@use '../../styles/mixins' as *` (path relative to the file).
+- Tokens are CSS custom properties on `body` in `src/apps/cyberpunk/styles/variables.sass`, named `--app-*` (palette, fonts, chrome sizes, art URLs) plus `--sheet-step-*`, `--parallax-cap` and the easing tokens. Reuse them; add a token only when a value repeats. Follow [design-system](../../rules/design-system.md) for which token means what.
+- Shared mixins live in `src/apps/cyberpunk/styles/_mixins.sass`: `notch-corner`, `notch-corner-right`, `halftone`, `hazard-stripe`, `paper-grain`, `ink-edge`, `rgb-split`, `torn-edge`, `glitch-layers`, `hud-label`, `visually-hidden`, `focus-ring`. Load them with `@use '../../styles/mixins' as *` (path relative to the file).
 - Colocate styles: `thing.tsx` imports `./thing.sass`.
 - Size type and layout inside the stage with container units (`cqw`, `cqh`); the stage canvas is the size container. Keep reading text in `rem`.
 
 ## Cascade order and specificity
 
-`src/app.tsx` imports global styles first (tokens, base, sheet stack, spread transition, content), so library CSS precedes page CSS. Page and component sheets then load in import order, which is not under your control.
+`src/apps/cyberpunk/app.tsx` imports global styles first (tokens, base, sheet stack, spread transition, content), so library CSS precedes page CSS. Page and component sheets then load in import order, which is not under your control.
 
 - Scope every page rule under the page root class: `.experience .experience__title`, not `.experience__title`. This two-class specificity beats the single-class library and component rules regardless of load order.
 - Write single-view overrides as `.experience[data-view='single'] …`, set inside the page block with `&[data-view='single']`.
@@ -33,4 +33,4 @@ description: Author and refactor Sass styles for this site (.sass indented synta
 2. Use tokens and mixins rather than new literal colors or hand-rolled clip-paths.
 3. Scope page selectors under the page root and add single-view overrides.
 4. Check effects in reduced-motion and reduced-FX modes.
-5. Mantine styles are imported per component in `main.tsx`; override Mantine parts via `classNames` with a single class (see `.hud-tooltip`).
+5. Mantine styles are imported per component at the top of `src/apps/cyberpunk/app.tsx`; override Mantine parts via `classNames` with a single class (see `.hud-tooltip`).

@@ -16,19 +16,21 @@ Stack: Vite, React 19, TypeScript, Mantine, React Router, indented Sass, and `ma
 
 ## How it fits together
 
-- **Reader shell** (`src/components/reader-shell/`) — the persistent HUD: wordmark, handle chip, spread counter, view-mode toggle, soundtrack transport and zoom. It never re-mounts on navigation.
-- **Spread transition** (`src/lib/spread-transition/`) — holds the rendered route back while the current spread turns away in 3D, then lets the next one settle in. Direction follows the spread registry, so paging back turns the other way.
-- **Sheet stack** (`src/lib/sheet-stack/`) — `SheetScene` is the perspective and parallax root, `SheetStack` the positioned region, `Sheet` a promotable page and `Plate` a fixed art layer. All geometry is derived in CSS from a single `--layer-depth` value per layer.
-- **Spread registry** (`src/content/spreads.ts`) — the ordered list of spreads behind the counter, prev/next, the map and turn direction. Each blog post is added as its own spread automatically.
-- **Pages** (`src/pages/`) — Map (`/`), Profile, Experience, Applications (`/experience/applications`, one page per app), Games (`/experience/games`, one playable page per game), Journal (`/blog`, the Archive on the Map), Article (`/blog/:slug`), Contact, and the Signal Lost 404. Every chapter is one entry in `SPREADS` (`src/content/spreads.ts`); applications and games are one file each under `src/content/applications/` and `src/content/games/`.
-- **Protected routes** (`src/content/breach.ts`) — list a path, a `'/prefix/*'` rule (everything under it) or a `'/prefix/**'` rule (the path and everything under it; the Journal uses `'/blog/**'`) in `PROTECTED_ROUTES` and it shows a playable Breach Protocol riddle at its own URL until the reader solves it; Retry builds a fresh matrix. It is a game gate, not access control: the content still ships to the browser.
-- **Breach balance** (`src/content/breach-game.ts`) — grid size, sequence length, buffer (defaults to sequence length + 2), lead-in picks, decoys and timers for the desktop and phone riddle.
+The repo is laid out as a platform for several web apps. `src/main.tsx` and `src/app.tsx` are the platform shell, and each app lives in `src/apps/<app>/`. The artbook is `src/apps/cyberpunk/` (imported as `@cyberpunk/...`), and for now it is the only app and owns every route.
+
+- **Reader shell** (`src/apps/cyberpunk/components/reader-shell/`) — the persistent HUD: wordmark, handle chip, spread counter, view-mode toggle, soundtrack transport and zoom. It never re-mounts on navigation.
+- **Spread transition** (`src/apps/cyberpunk/lib/spread-transition/`) — holds the rendered route back while the current spread turns away in 3D, then lets the next one settle in. Direction follows the spread registry, so paging back turns the other way.
+- **Sheet stack** (`src/apps/cyberpunk/lib/sheet-stack/`) — `SheetScene` is the perspective and parallax root, `SheetStack` the positioned region, `Sheet` a promotable page and `Plate` a fixed art layer. All geometry is derived in CSS from a single `--layer-depth` value per layer.
+- **Spread registry** (`src/apps/cyberpunk/content/spreads.ts`) — the ordered list of spreads behind the counter, prev/next, the map and turn direction. Each blog post is added as its own spread automatically.
+- **Pages** (`src/apps/cyberpunk/pages/`) — Map (`/`), Profile, Experience, Applications (`/experience/applications`, one page per app), Games (`/experience/games`, one playable page per game), Journal (`/blog`, the Archive on the Map), Article (`/blog/:slug`), Contact, and the Signal Lost 404. Every chapter is one entry in `SPREADS` (`src/apps/cyberpunk/content/spreads.ts`); applications and games are one file each under `src/apps/cyberpunk/content/applications/` and `src/apps/cyberpunk/content/games/`.
+- **Protected routes** (`src/apps/cyberpunk/content/breach.ts`) — list a path, a `'/prefix/*'` rule (everything under it) or a `'/prefix/**'` rule (the path and everything under it; the Journal uses `'/blog/**'`) in `PROTECTED_ROUTES` and it shows a playable Breach Protocol riddle at its own URL until the reader solves it; Retry builds a fresh matrix. It is a game gate, not access control: the content still ships to the browser.
+- **Breach balance** (`src/apps/cyberpunk/content/breach-game.ts`) — grid size, sequence length, buffer (defaults to sequence length + 2), lead-in picks, decoys and timers for the desktop and phone riddle.
 
 Keyboard: arrow keys page between spreads, `M` mutes, `+` / `-` zoom, `Escape` resets zoom or returns to the map.
 
 ## Writing a post
 
-Add a markdown file to `src/content/posts/`:
+Add a markdown file to `src/apps/cyberpunk/content/posts/`:
 
 ```markdown
 ---
@@ -50,7 +52,7 @@ Body in GitHub-flavoured markdown. Start sections at `##`.
 ## Artwork and audio
 
 - Art plates, textures and the decal live in `public/assets/art/`. The hero figure is a placeholder illustration; swap `profile-figure.webp` for a real portrait whenever you like.
-- The soundtrack playlist is defined in `src/content/soundtrack.ts` and plays files from `public/assets/audio/`. It starts muted and paused; tracks whose files are missing are detected and skipped.
+- The soundtrack playlist is defined in `src/apps/cyberpunk/content/soundtrack.ts` and plays files from `public/assets/audio/`. It starts muted and paused; tracks whose files are missing are detected and skipped.
 - Self-hosted fonts: Chakra Petch (display), Share Tech Mono (HUD), Source Sans 3 (body) and Line Awesome icons, under `public/assets/fonts/`.
 
 ## Hosting

@@ -2,7 +2,7 @@
 
 Use when adding or editing a blog post (a Journal entry). Follow [content rules](../rules/content.md).
 
-1. **Create the file.** `src/content/posts/<kebab-slug>.md` with frontmatter:
+1. **Create the file.** `src/apps/cyberpunk/content/posts/<kebab-slug>.md` with frontmatter:
 
    ```markdown
    ---

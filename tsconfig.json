@@ -23,7 +23,8 @@
     "esModuleInterop": true,
 
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@cyberpunk/*": ["./src/apps/cyberpunk/*"]
     }
   },
   "include": ["src"]

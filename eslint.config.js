@@ -9,7 +9,16 @@ import tseslint from 'typescript-eslint'
 
 export default defineConfig([
   {
-    ignores: ['dist', 'dist-*', '*.js', '*.cjs', '*.mjs', '*.d.ts', '*.d.mts', 'vite.config.ts'],
+    ignores: [
+      'dist',
+      'dist-*',
+      '*.js',
+      '*.cjs',
+      '*.mjs',
+      '*.d.ts',
+      '*.d.mts',
+      'vite.config.ts',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -55,8 +64,8 @@ export default defineConfig([
             // Side effect imports.
             ['^\\u0000'],
             // Absolute imports and other imports.
-            // Anything not matched in another group.
-            ['^'],
+            // Anything not matched in another group. App aliases must outrank `^@?\w` above.
+            ['^@cyberpunk/', '^'],
             // Relative imports.
             // Anything that starts with a dot.
             ['^\\.'],

@@ -1,3 +1,4 @@
+import { NETWATCH } from '@cyberpunk/content/netwatch'
 import {
   type PerkIcon,
   perkIconUrl,
@@ -29,8 +30,18 @@ export type MapStop = SiteStop & {
   lane?: number
 }
 
-/** A locked socket: board furniture with no spread behind it. */
-export type MapSocket = { id: string; x: number; y: number; parent: string; code: string }
+/** A route hidden behind a socket, live once the reader has solved its gate's breach rule. */
+export type SocketTrap = { path: string; gate: string }
+
+/** A locked socket: board furniture with no spread behind it, unless it hides a trap. */
+export type MapSocket = {
+  id: string
+  x: number
+  y: number
+  parent: string
+  code: string
+  trap?: SocketTrap
+}
 
 export type MapTrace = {
   from: string
@@ -96,31 +107,40 @@ const buildRoute = (): MapStop[] => {
 /** Every perk on the board, in reading order: the counter, prev/next and the map agree. */
 export const MAP_ROUTE: readonly MapStop[] = buildRoute()
 
-const SOCKET_CELLS: readonly Point[] = [
-  [616, 96],
-  [616, 200],
+type SocketSpot = { cell: Point; parent?: string; trap?: SocketTrap }
+
+const SOCKET_SPOTS: readonly SocketSpot[] = [
+  {
+    cell: [616, 96],
+    parent: NETWATCH.parent,
+    trap: { path: NETWATCH.path, gate: NETWATCH.gate },
+  },
+  { cell: [616, 200] },
 ]
 
-// Sockets fill open cells only, each wired to the closest tile to its left.
+// Sockets fill open cells only, each wired to its own parent or the closest tile to its left.
 const buildSockets = (): MapSocket[] => {
   const nodes: { id: string; x: number; y: number }[] = [...MAP_ROUTE]
   const sockets: MapSocket[] = []
 
-  SOCKET_CELLS.forEach(([x, y], index) => {
+  SOCKET_SPOTS.forEach(({ cell: [x, y], parent: pinned, trap }, index) => {
     if (nodes.some((node) => Math.hypot(node.x - x, node.y - y) < 90)) return
-    const parent = nodes
-      .filter((node) => node.x < x - 60)
-      .sort(
-        (a, b) =>
-          Math.abs(a.y - y) + (x - a.x) * 0.3 - (Math.abs(b.y - y) + (x - b.x) * 0.3),
-      )[0]
+    const parent =
+      nodes.find((node) => node.id === pinned) ??
+      nodes
+        .filter((node) => node.x < x - 60)
+        .sort(
+          (a, b) =>
+            Math.abs(a.y - y) + (x - a.x) * 0.3 - (Math.abs(b.y - y) + (x - b.x) * 0.3),
+        )[0]
     if (!parent) return
-    const socket = {
+    const socket: MapSocket = {
       id: `socket:${index}`,
       x,
       y,
       parent: parent.id,
       code: `PRK_${(0x0a10 + index * 0x37).toString(16).toUpperCase()}`,
+      ...(trap ? { trap } : {}),
     }
     sockets.push(socket)
     nodes.push(socket)

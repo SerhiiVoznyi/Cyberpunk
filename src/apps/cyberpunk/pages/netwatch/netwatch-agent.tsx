@@ -1,0 +1,90 @@
+import './netwatch-agent.sass'
+
+import { VisuallyHidden } from '@mantine/core'
+
+import { NETWATCH_AGENT } from '@cyberpunk/content/netwatch'
+import { cx } from '@cyberpunk/lib/cx'
+
+import { NetwatchLogo } from './netwatch-logo'
+import { useTyped } from './use-netwatch-fx'
+
+type NetwatchAgentProps = {
+  /** `live` is on the line and warning you; `lost` is the last transmission before the wall closed. */
+  state: 'live' | 'lost'
+  calm: boolean
+  /** When the message starts typing, so it can wait for an entrance to finish. */
+  delay?: number
+  className?: string
+}
+
+/** The Netwatch agent who answers the trap, as an incoming transmission. */
+export const NetwatchAgent = ({
+  state,
+  calm,
+  delay = 600,
+  className,
+}: NetwatchAgentProps) => {
+  const message = state === 'live' ? NETWATCH_AGENT.warning : NETWATCH_AGENT.farewell
+  const { shown } = useTyped(message, { speed: 22, delay, calm })
+
+  return (
+    <section
+      className={cx('netwatch-agent', `netwatch-agent--${state}`, className)}
+      aria-label="Netwatch agent">
+      <header className="netwatch-agent__head">
+        <span className="netwatch-agent__channel">
+          <span
+            className="netwatch-agent__dot"
+            aria-hidden="true"
+          />
+          {state === 'live' ? 'Incoming transmission' : 'Last transmission'}
+        </span>
+        <span aria-hidden="true">Encrypted // AES-Ω</span>
+      </header>
+
+      <div className="netwatch-agent__body">
+        <div
+          className="netwatch-agent__portrait"
+          aria-hidden="true">
+          <NetwatchLogo
+            tone={state === 'live' ? 'live' : 'corrupt'}
+            className="netwatch-agent__shield"
+          />
+          <span className="netwatch-agent__scan" />
+        </div>
+        <div className="netwatch-agent__id">
+          <h2 className="netwatch-agent__name">{NETWATCH_AGENT.name}</h2>
+          <dl>
+            <div>
+              <dt>Badge</dt>
+              <dd>{NETWATCH_AGENT.badge}</dd>
+            </div>
+            <div>
+              <dt>Division</dt>
+              <dd>{NETWATCH_AGENT.division}</dd>
+            </div>
+            <div>
+              <dt>Clearance</dt>
+              <dd>{NETWATCH_AGENT.clearance}</dd>
+            </div>
+            <div>
+              <dt>Station</dt>
+              <dd>{NETWATCH_AGENT.station}</dd>
+            </div>
+          </dl>
+          <p className="netwatch-agent__status">
+            {state === 'live' ? NETWATCH_AGENT.live : NETWATCH_AGENT.lost}
+          </p>
+        </div>
+      </div>
+
+      <blockquote className="netwatch-agent__message">
+        <VisuallyHidden>{message}</VisuallyHidden>
+        <span aria-hidden="true">
+          {shown}
+          <span className="netwatch-agent__caret" />
+        </span>
+      </blockquote>
+    </section>
+  )
+}

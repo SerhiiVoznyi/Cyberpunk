@@ -6,6 +6,16 @@ import express from 'express'
 const root = join(dirname(fileURLToPath(import.meta.url)), 'dist')
 const app = express()
 
+// Behind a host's load balancer set TRUST_PROXY (a hop count or a list of proxy addresses) so
+// req.ip reads the client from X-Forwarded-For instead of the proxy.
+const trustProxy = process.env.TRUST_PROXY ?? 'loopback, linklocal, uniquelocal'
+app.set('trust proxy', /^\d+$/.test(trustProxy) ? Number(trustProxy) : trustProxy)
+
+app.get('/api/client', (req, res) => {
+  res.set('Cache-Control', 'no-store')
+  res.json({ ip: (req.ip ?? '').replace(/^::ffff:/, '') || null })
+})
+
 app.use(express.static(root, { index: false }))
 
 app.use((req, res) => {

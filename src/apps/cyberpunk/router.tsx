@@ -2,11 +2,14 @@ import type { ReactNode } from 'react'
 import { type Location, Navigate, Route, Routes, useParams } from 'react-router-dom'
 
 import { protectedRuleFor } from './content/breach'
+import { NETWATCH } from './content/netwatch'
 import { SPREADS } from './content/spreads'
-import { useReader } from './lib/reader'
+import { useBreachGate, useReader } from './lib/reader'
 import {
   BreachMobile,
   BreachPage,
+  NetwatchMobile,
+  NetwatchPage,
   SignalLostMobile,
   SignalLostPage,
   SPREAD_PAGES,
@@ -47,6 +50,7 @@ type AppRouterProps = {
 
 export const AppRouter = ({ location, locked }: AppRouterProps) => {
   const { isPhone } = useReader()
+  const { isLocked } = useBreachGate()
   const rule = protectedRuleFor(location.pathname)
 
   if (locked && rule) {
@@ -105,6 +109,20 @@ export const AppRouter = ({ location, locked }: AppRouterProps) => {
           }
         />
       ))}
+      {/* Not a spread: the trap stays out of the reading order, the counter and the drawer. */}
+      <Route
+        path={NETWATCH.path}
+        element={
+          isLocked(NETWATCH.gate) ? (
+            <Navigate
+              to="/"
+              replace
+            />
+          ) : (
+            pick(isPhone, <NetwatchPage />, <NetwatchMobile />)
+          )
+        }
+      />
       <Route
         path="*"
         element={pick(isPhone, <SignalLostPage />, <SignalLostMobile />)}

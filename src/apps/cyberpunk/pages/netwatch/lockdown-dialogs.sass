@@ -1,0 +1,138 @@
+@use '../../styles/mixins' as *
+
+// Fake popups raining over the lockdown. Three skins: rogue.ai (Blackwall red), a browser warning
+// (cyan chrome) and an OS alert (grey). They stack, jitter, and never truly close.
+.lockdown-dialogs
+    position: absolute
+    inset: 0
+    z-index: 6
+    pointer-events: none
+
+.lockdown-dialog
+    position: absolute
+    left: var(--x)
+    top: var(--y)
+    z-index: calc(10 + var(--z))
+    width: min(23rem, 82vw)
+    background: rgba(12, 12, 14, 0.96)
+    border: 1px solid var(--app-color-void-line)
+    box-shadow: 7px 9px 0 rgba(0, 0, 0, 0.6), 0 0 34px rgba(0, 0, 0, 0.7)
+    animation: dialog-pop 220ms steps(3) both, dialog-nudge 0.4s steps(2) 220ms infinite
+
+    &[data-tone='rogue']
+        border-color: var(--app-color-blackwall)
+        box-shadow: 7px 9px 0 rgba(0, 0, 0, 0.6), 0 0 34px var(--app-color-blackwall-glow)
+
+    &[data-tone='browser']
+        border-color: var(--app-color-cyan-dim)
+
+    &[data-tone='os']
+        border-color: #8a8f98
+
+.lockdown-dialog__bar
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 1rem
+    padding: 0.4rem 0.3rem 0.4rem 0.6rem
+    @include hud-label
+    font-size: 0.62rem
+    color: var(--app-color-ink)
+    background: var(--app-color-cyan)
+
+    [data-tone='rogue'] &
+        color: #fff
+        background: var(--app-color-blackwall)
+
+    [data-tone='os'] &
+        color: #fff
+        background: #3a3f47
+
+.lockdown-dialog__title
+    display: inline-flex
+    align-items: center
+    gap: 0.4rem
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+
+    i
+        font-size: 0.9rem
+
+.lockdown-dialog__x
+    flex-shrink: 0
+    width: 1.3rem
+    height: 1.1rem
+    font-size: 0.7rem
+    color: inherit
+    background: rgba(0, 0, 0, 0.25)
+    border: 0
+    cursor: pointer
+
+.lockdown-dialog__body
+    margin: 0
+    padding: 0.8rem 0.85rem
+    font-family: var(--app-font-mono)
+    font-size: 0.78rem
+    line-height: 1.55
+    color: var(--app-text-color-main)
+
+    [data-tone='rogue'] &
+        color: #ffd9dd
+
+.lockdown-dialog__actions
+    display: flex
+    justify-content: flex-end
+    gap: 0.5rem
+    padding: 0 0.85rem 0.85rem
+
+.lockdown-dialog__button
+    padding: 0.35rem 0.85rem
+    font-family: var(--app-font-display)
+    font-size: 0.72rem
+    font-weight: 700
+    letter-spacing: 0.06em
+    text-transform: uppercase
+    color: var(--app-text-color-main)
+    background: transparent
+    border: 1px solid var(--app-color-void-line)
+    cursor: pointer
+
+    &[data-primary]
+        color: var(--app-color-ink)
+        background: var(--app-color-cyan)
+        border-color: transparent
+
+    [data-tone='rogue'] &[data-primary]
+        color: #fff
+        background: var(--app-color-blackwall)
+
+    [data-tone='os'] &[data-primary]
+        color: #fff
+        background: #3a3f47
+
+@media (prefers-reduced-motion: reduce)
+    .lockdown-dialog
+        animation: dialog-pop 1ms steps(1) both
+
+.blackwall-lockdown[data-calm] .lockdown-dialog
+    animation: none
+
+@keyframes dialog-pop
+    0%
+        opacity: 0
+        transform: scale(0.8) translateY(8px)
+    60%
+        opacity: 1
+        transform: scale(1.03)
+    100%
+        opacity: 1
+        transform: none
+
+@keyframes dialog-nudge
+    0%, 92%, 100%
+        transform: none
+    94%
+        transform: translate(-2px, 1px)
+    97%
+        transform: translate(2px, -1px)

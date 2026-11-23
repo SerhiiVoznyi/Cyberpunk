@@ -1,0 +1,79 @@
+@use '../../styles/mixins' as *
+
+// The trace readout, shared by the Netwatch warning and the Blackwall lockdown.
+.netwatch-dossier
+    position: relative
+    display: grid
+    grid-template-columns: max-content minmax(0, 1fr)
+    gap: 0.35rem 1.1rem
+    margin: 0
+    padding: 0.8rem 1rem
+    overflow: hidden
+    background: rgba(255, 42, 61, 0.06)
+    border-left: 3px solid var(--app-color-red)
+
+    // A read head sweeps the trace while it is being filed.
+    &::after
+        content: ''
+        position: absolute
+        inset: 0 0 auto
+        height: 2.2rem
+        background: linear-gradient(180deg, transparent, rgba(255, 42, 61, 0.22), transparent)
+        translate: 0 -100%
+        animation: dossier-sweep 3.6s linear infinite
+        pointer-events: none
+
+    > div
+        display: contents
+
+    dt,
+    dd
+        animation: dossier-decode 420ms steps(4) both
+        animation-delay: calc(0.35s + var(--i) * 0.09s)
+
+    dt
+        @include hud-label
+        font-size: 0.68rem
+        line-height: 1.6
+        color: var(--app-color-red)
+        opacity: 0.85
+
+    dd
+        margin: 0
+        font-family: var(--app-font-mono)
+        font-size: 0.78rem
+        line-height: 1.6
+        color: var(--app-text-color-main)
+        overflow-wrap: anywhere
+
+@media (prefers-reduced-motion: reduce)
+    .netwatch-dossier
+        &::after,
+        dt,
+        dd
+            animation: none
+
+body[data-fx='reduced'] .netwatch-dossier,
+[data-calm] .netwatch-dossier
+    &::after,
+    dt,
+    dd
+        animation: none
+
+@keyframes dossier-sweep
+    to
+        translate: 0 2000%
+
+@keyframes dossier-decode
+    0%
+        opacity: 0
+        filter: blur(3px)
+        transform: translateX(-6px)
+    50%
+        opacity: 1
+        color: var(--app-color-red)
+        transform: translateX(3px)
+    100%
+        opacity: 1
+        filter: none
+        transform: none

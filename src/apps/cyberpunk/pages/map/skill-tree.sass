@@ -161,6 +161,23 @@ button.skill-tree__tile
     .skill-tree__tile::after
         opacity: 0.3
 
+// A live trap keeps the dead socket's face; a red flicker and a red tip are the only tells.
+.skill-tree__perk--trap
+    pointer-events: auto
+
+    .skill-tree__art
+        animation: skill-tree-trap 4.2s steps(1) infinite
+
+    &:hover .skill-tree__art,
+    &:focus-within .skill-tree__art
+        animation: none
+
+    .skill-tree__tip
+        border-left-color: var(--app-color-red)
+
+    .skill-tree__tip-place
+        color: var(--app-color-red)
+
 // The glow sits on the unclipped wrapper, so it follows the chopped outline of the face.
 .skill-tree__perk--active,
 .skill-tree__perk--linked,
@@ -170,6 +187,14 @@ button.skill-tree__tile
 
     .skill-tree__face
         filter: brightness(1.18)
+
+.skill-tree__perk--trap:hover,
+.skill-tree__perk--trap:focus-within
+    filter: drop-shadow(0 0 calc(var(--u) * 8) rgba(255, 0, 60, 0.55))
+
+    .skill-tree__face
+        --face-line: var(--app-color-red)
+        --face-ink: var(--app-color-red)
 
 .skill-tree__perk--unlocked.skill-tree__perk--active,
 .skill-tree__perk--unlocked:hover,
@@ -332,9 +357,16 @@ button.skill-tree__tile
     50%
         filter: brightness(0.72)
 
+@keyframes skill-tree-trap
+    92%, 96%
+        background-color: var(--app-color-red)
+    94%
+        background-color: var(--face-ink)
+
 body[data-fx='reduced'] .skill-tree
     .skill-tree__strand,
-    .skill-tree__perk--armed .skill-tree__face
+    .skill-tree__perk--armed .skill-tree__face,
+    .skill-tree__perk--trap .skill-tree__art
         animation: none
 
     .skill-tree__perk
@@ -343,7 +375,8 @@ body[data-fx='reduced'] .skill-tree
 @media (prefers-reduced-motion: reduce)
     .skill-tree
         .skill-tree__strand,
-        .skill-tree__perk--armed .skill-tree__face
+        .skill-tree__perk--armed .skill-tree__face,
+        .skill-tree__perk--trap .skill-tree__art
             animation: none
 
         .skill-tree__tip,

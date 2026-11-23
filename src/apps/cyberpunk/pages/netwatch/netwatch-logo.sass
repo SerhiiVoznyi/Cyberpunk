@@ -1,0 +1,111 @@
+// The shield is white line art on black, used as a luminance mask: one file, any tint.
+.netwatch-logo
+    position: relative
+    display: block
+    flex-shrink: 0
+    aspect-ratio: 486 / 567
+
+.netwatch-logo__layer
+    position: absolute
+    inset: 0
+    background: currentColor
+    mask: var(--netwatch-logo) center / contain no-repeat
+    mask-mode: luminance
+
+    &--base
+        color: var(--app-text-color-main)
+
+    &--cyan
+        color: var(--app-color-cyan)
+        opacity: 0
+        mix-blend-mode: screen
+
+    &--red
+        color: var(--app-color-red)
+        opacity: 0
+        mix-blend-mode: screen
+
+.netwatch-logo--live
+    filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.25))
+
+    .netwatch-logo__layer--base
+        animation: netwatch-logo-breathe 4s ease-in-out infinite
+
+    .netwatch-logo__layer--cyan
+        animation: netwatch-logo-split-a 5.5s steps(1) infinite
+
+    .netwatch-logo__layer--red
+        animation: netwatch-logo-split-b 5.5s steps(1) infinite
+
+.netwatch-logo--corrupt
+    filter: drop-shadow(0 0 14px var(--app-color-blackwall-glow))
+
+    .netwatch-logo__layer--base
+        color: var(--app-color-blackwall)
+        animation: netwatch-logo-tear 2.4s steps(1) infinite
+
+    .netwatch-logo__layer--cyan
+        animation: netwatch-logo-split-a 1.7s steps(1) infinite
+
+    .netwatch-logo__layer--red
+        color: #fff
+        animation: netwatch-logo-split-b 2.3s steps(1) infinite
+
+@media (prefers-reduced-motion: reduce)
+    .netwatch-logo__layer
+        animation: none !important
+
+body[data-fx='reduced'] .netwatch-logo__layer,
+[data-calm] .netwatch-logo__layer
+    animation: none !important
+
+@keyframes netwatch-logo-breathe
+    50%
+        opacity: 0.82
+
+@keyframes netwatch-logo-split-a
+    0%, 100%
+        opacity: 0
+        transform: none
+        clip-path: none
+    88%
+        opacity: 0.9
+        transform: translate(-4px, 1px)
+        clip-path: inset(18% 0 52% 0)
+    91%
+        opacity: 0.9
+        transform: translate(5px, -1px)
+        clip-path: inset(60% 0 12% 0)
+    94%
+        opacity: 0
+
+@keyframes netwatch-logo-split-b
+    0%, 100%
+        opacity: 0
+        transform: none
+        clip-path: none
+    89%
+        opacity: 0.85
+        transform: translate(4px, 0)
+        clip-path: inset(38% 0 34% 0)
+    93%
+        opacity: 0.85
+        transform: translate(-3px, 2px)
+        clip-path: inset(8% 0 70% 0)
+    95%
+        opacity: 0
+
+@keyframes netwatch-logo-tear
+    0%, 100%
+        transform: none
+        clip-path: none
+    20%
+        transform: translateX(-3px)
+        clip-path: polygon(0 0, 100% 0, 100% 42%, 0 42%, 0 48%, 100% 48%, 100% 100%, 0 100%)
+    24%
+        transform: none
+        clip-path: none
+    62%
+        transform: translateX(4px) skewX(-6deg)
+    65%
+        transform: none

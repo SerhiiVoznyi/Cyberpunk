@@ -1,3 +1,4 @@
+export * from './client/client-info'
 export * from './posts/posts.service'
 export type {
   JournalManifest,

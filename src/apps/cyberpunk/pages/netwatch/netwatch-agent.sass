@@ -1,0 +1,162 @@
+@use '../../styles/mixins' as *
+
+// An incoming Netwatch call: cyan HUD while the agent is live, Blackwall red once the node is lost.
+.netwatch-agent
+    --agent-ink: var(--app-color-cyan)
+    --agent-dim: var(--app-color-cyan-dim)
+    position: relative
+    display: flex
+    flex-direction: column
+    gap: 0.75rem
+    padding: 0.85rem 1rem 1rem
+    background: linear-gradient(160deg, rgba(0, 240, 255, 0.08), transparent 55%), rgba(6, 12, 14, 0.82)
+    border: 1px solid var(--agent-dim)
+    @include notch-corner(14px)
+
+.netwatch-agent--lost
+    --agent-ink: var(--app-color-blackwall)
+    --agent-dim: rgba(255, 42, 61, 0.45)
+    background: linear-gradient(160deg, rgba(255, 42, 61, 0.1), transparent 55%), rgba(14, 3, 5, 0.85)
+
+.netwatch-agent__head
+    display: flex
+    justify-content: space-between
+    gap: 1rem
+    padding-bottom: 0.55rem
+    @include hud-label
+    font-size: 0.64rem
+    color: var(--agent-ink)
+    border-bottom: 1px dashed var(--agent-dim)
+
+.netwatch-agent__channel
+    display: inline-flex
+    align-items: center
+    gap: 0.5rem
+
+.netwatch-agent__dot
+    width: 0.5rem
+    height: 0.5rem
+    border-radius: 50%
+    background: var(--app-color-red)
+    box-shadow: 0 0 8px var(--app-color-red)
+    animation: agent-blink 1s steps(2) infinite
+
+.netwatch-agent__body
+    display: grid
+    grid-template-columns: 6.5rem minmax(0, 1fr)
+    gap: 1rem
+    align-items: start
+
+.netwatch-agent__portrait
+    position: relative
+    aspect-ratio: 4 / 5
+    display: grid
+    place-items: center
+    overflow: hidden
+    background: radial-gradient(ellipse at 50% 35%, rgba(0, 240, 255, 0.18), transparent 70%), #04090a
+    border: 1px solid var(--agent-dim)
+    @include notch-corner(10px)
+
+    .netwatch-agent--lost &
+        background: radial-gradient(ellipse at 50% 35%, rgba(255, 42, 61, 0.2), transparent 70%), #0a0203
+
+// The agency shield stands in for a face: agents do not show theirs.
+.netwatch-agent__shield
+    width: 72%
+
+.netwatch-agent__scan
+    position: absolute
+    inset: 0
+    background: linear-gradient(180deg, transparent 45%, var(--agent-dim) 50%, transparent 55%)
+    background-size: 100% 300%
+    opacity: 0.5
+    animation: agent-scan 3.6s linear infinite
+
+.netwatch-agent__id
+    display: flex
+    flex-direction: column
+    gap: 0.45rem
+    min-width: 0
+
+    dl
+        display: grid
+        grid-template-columns: max-content minmax(0, 1fr)
+        gap: 0.2rem 0.8rem
+        margin: 0
+
+        > div
+            display: contents
+
+    dt
+        @include hud-label
+        font-size: 0.62rem
+        line-height: 1.6
+        color: var(--agent-ink)
+        opacity: 0.75
+
+    dd
+        margin: 0
+        font-family: var(--app-font-mono)
+        font-size: 0.74rem
+        line-height: 1.6
+        overflow-wrap: anywhere
+
+.netwatch-agent__name
+    margin: 0
+    font-family: var(--app-font-display)
+    font-size: 1.25rem
+    font-weight: 700
+    letter-spacing: 0.04em
+    text-transform: uppercase
+    color: var(--agent-ink)
+
+.netwatch-agent__status
+    margin: 0
+    @include hud-label
+    font-size: 0.62rem
+    color: var(--app-color-red)
+
+.netwatch-agent__message
+    position: relative
+    min-height: 5.6em
+    margin: 0
+    padding: 0.7rem 0.85rem 0.7rem 1rem
+    font-family: var(--app-font-mono)
+    font-size: 0.8rem
+    line-height: 1.6
+    color: var(--app-text-color-main)
+    background: rgba(0, 0, 0, 0.35)
+    border-left: 3px solid var(--agent-ink)
+
+    &::before
+        content: '>> '
+        color: var(--agent-ink)
+
+.netwatch-agent__caret
+    display: inline-block
+    width: 0.55em
+    height: 1em
+    margin-left: 2px
+    vertical-align: -0.15em
+    background: var(--agent-ink)
+    animation: agent-blink 0.9s steps(2) infinite
+
+@media (max-width: 40rem)
+    .netwatch-agent__body
+        grid-template-columns: 4.8rem minmax(0, 1fr)
+
+@media (prefers-reduced-motion: reduce)
+    .netwatch-agent *
+        animation: none !important
+
+body[data-fx='reduced'] .netwatch-agent *,
+[data-calm] .netwatch-agent *
+    animation: none !important
+
+@keyframes agent-blink
+    50%
+        opacity: 0
+
+@keyframes agent-scan
+    to
+        background-position: 0 -300%

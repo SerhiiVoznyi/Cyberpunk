@@ -22,9 +22,11 @@ import {
   MAP_SOCKETS,
   MAP_TRACES,
   MAP_WIDTH,
+  type MapSocket,
   type MapStop,
   type PerkIcon,
   perkIconUrl,
+  type SocketTrap,
   toPercent,
 } from './map-nodes'
 
@@ -277,6 +279,65 @@ const Perk = ({
   )
 }
 
+const SocketTile = ({ socket }: { socket: MapSocket }) => (
+  <>
+    <span
+      className="skill-tree__readout"
+      aria-hidden="true">
+      <span className="skill-tree__code">{socket.code}</span>
+      <span className="skill-tree__level skill-tree__level--empty">0/1</span>
+    </span>
+    <span
+      className="skill-tree__face"
+      aria-hidden="true">
+      <PerkArt icon="locked" />
+    </span>
+  </>
+)
+
+const Socket = ({ socket }: { socket: MapSocket }) => {
+  const position = toPercent(socket)
+  return (
+    <span
+      className="skill-tree__perk skill-tree__perk--locked"
+      style={{ '--perk-x': position.x, '--perk-y': position.y } as CSSVars}>
+      <span className="skill-tree__tile">
+        <SocketTile socket={socket} />
+      </span>
+    </span>
+  )
+}
+
+// Still dressed as a dead socket: only the hover tip and a faint red flicker give it away.
+const TrapSocket = ({ socket }: { socket: MapSocket & { trap: SocketTrap } }) => {
+  const position = toPercent(socket)
+  return (
+    <span
+      className="skill-tree__perk skill-tree__perk--locked skill-tree__perk--trap skill-tree__perk--tip-left"
+      style={{ '--perk-x': position.x, '--perk-y': position.y } as CSSVars}>
+      <Link
+        to={socket.trap.path}
+        className="skill-tree__tile"
+        aria-label="Unregistered node">
+        <SocketTile socket={socket} />
+        <span className="skill-tree__tip">
+          <span
+            className="skill-tree__tip-head"
+            aria-hidden="true">
+            {`Socket // ${socket.code}`}
+          </span>
+          <span className="skill-tree__tip-place">Unregistered node</span>
+          <span
+            className="skill-tree__tip-teaser"
+            aria-hidden="true">
+            Traffic is moving through a socket that is on no map.
+          </span>
+        </span>
+      </Link>
+    </span>
+  )
+}
+
 /** The website map drawn as a perk tree: every spread is a perk, wired to the one it opens from. */
 export const SkillTree = () => {
   const { order, promote } = useSheetStack()
@@ -293,6 +354,8 @@ export const SkillTree = () => {
     if (briefing) promote(briefing)
   }
   const release = (id: string) => setAimed((current) => (current === id ? null : current))
+  const armed = (socket: MapSocket): socket is MapSocket & { trap: SocketTrap } =>
+    !!socket.trap && !isLocked(socket.trap.gate)
 
   return (
     <nav
@@ -305,25 +368,12 @@ export const SkillTree = () => {
       <div
         className="skill-tree__sockets"
         aria-hidden="true">
-        {MAP_SOCKETS.map((socket) => {
-          const position = toPercent(socket)
-          return (
-            <span
-              key={socket.id}
-              className="skill-tree__perk skill-tree__perk--locked"
-              style={{ '--perk-x': position.x, '--perk-y': position.y } as CSSVars}>
-              <span className="skill-tree__tile">
-                <span className="skill-tree__readout">
-                  <span className="skill-tree__code">{socket.code}</span>
-                  <span className="skill-tree__level skill-tree__level--empty">0/1</span>
-                </span>
-                <span className="skill-tree__face">
-                  <PerkArt icon="locked" />
-                </span>
-              </span>
-            </span>
-          )
-        })}
+        {MAP_SOCKETS.filter((socket) => !armed(socket)).map((socket) => (
+          <Socket
+            key={socket.id}
+            socket={socket}
+          />
+        ))}
       </div>
       <ol>
         {MAP_ROUTE.map((stop) => (
@@ -340,6 +390,12 @@ export const SkillTree = () => {
           />
         ))}
       </ol>
+      {MAP_SOCKETS.filter(armed).map((socket) => (
+        <TrapSocket
+          key={socket.id}
+          socket={socket}
+        />
+      ))}
     </nav>
   )
 }

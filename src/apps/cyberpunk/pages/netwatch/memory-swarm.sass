@@ -1,0 +1,179 @@
+@use '../../styles/mixins' as *
+
+// The allocator readout: a gauge pinned near the top, a grid filling red, and a status that
+// flips to "pinned". Bottom-left of the lockdown, above the chrome.
+.memory-swarm
+    position: absolute
+    left: 1rem
+    bottom: 3.2rem
+    z-index: 4
+    width: min(17rem, 42vw)
+    display: flex
+    flex-direction: column
+    gap: 0.4rem
+    padding: 0.7rem 0.8rem 0.8rem
+    font-family: var(--app-font-mono)
+    color: var(--app-color-blackwall)
+    background: rgba(10, 1, 3, 0.85)
+    border: 1px solid var(--app-color-blackwall)
+    box-shadow: 0 0 30px var(--app-color-blackwall-glow)
+    @include notch-corner(10px)
+    animation: swarm-in 500ms steps(4) both
+
+    &[data-critical]
+        animation: swarm-panic 0.3s steps(2) infinite
+
+.memory-swarm__head
+    display: flex
+    justify-content: space-between
+    gap: 0.6rem
+    @include hud-label
+    font-size: 0.58rem
+
+.memory-swarm__pct
+    color: #fff
+
+.memory-swarm__gauge
+    height: 0.7rem
+    background: rgba(255, 42, 61, 0.14)
+    outline: 1px solid rgba(255, 42, 61, 0.5)
+
+.memory-swarm__fill
+    display: block
+    width: var(--p)
+    height: 100%
+    background: repeating-linear-gradient(-45deg, var(--app-color-blackwall) 0 6px, #ff6b78 6px 12px)
+    box-shadow: 0 0 12px var(--app-color-blackwall)
+    transition: width 180ms linear
+
+    [data-critical] &
+        animation: swarm-thrash 0.22s steps(2) infinite
+
+.memory-swarm__readout
+    display: flex
+    justify-content: space-between
+    gap: 0.6rem
+    margin: 0
+    font-size: 0.72rem
+    color: #fff
+
+    span:last-child
+        color: var(--app-color-blackwall)
+        opacity: 0.75
+
+.memory-swarm__grid
+    display: grid
+    grid-template-columns: repeat(20, 1fr)
+    gap: 1px
+
+    span
+        aspect-ratio: 1
+        background: rgba(255, 42, 61, 0.08)
+        outline: 0.5px solid rgba(255, 42, 61, 0.15)
+
+        &[data-on]
+            background: var(--app-color-blackwall)
+            box-shadow: 0 0 4px var(--app-color-blackwall-glow)
+            animation: swarm-cell 320ms steps(2) both
+
+        &[data-on]:nth-child(7n)
+            background: #ff6b78
+
+        &[data-on]:nth-child(11n)
+            background: #fff
+
+.memory-swarm__status
+    margin: 0
+    @include hud-label
+    font-size: 0.56rem
+    color: #fff
+    text-shadow: 0 0 8px var(--app-color-blackwall)
+
+    [data-critical] &
+        animation: swarm-blink 0.5s steps(2) infinite
+
+// Allocation calls popping open across the screen as the heap fills.
+.memory-swarm__field
+    position: absolute
+    inset: 0
+    z-index: 3
+    pointer-events: none
+
+.memory-swarm__alloc
+    position: absolute
+    left: var(--x)
+    top: var(--y)
+    padding: 0.2rem 0.45rem
+    font-family: var(--app-font-mono)
+    font-size: calc(0.72rem * var(--s))
+    color: #fff
+    background: rgba(12, 1, 3, 0.9)
+    border: 1px solid var(--app-color-blackwall)
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.6), 0 0 18px var(--app-color-blackwall-glow)
+    text-shadow: -1px 0 var(--app-color-blackwall), 1px 0 var(--app-color-cyan)
+    animation: swarm-alloc 4.2s steps(1) both
+
+@media (max-width: 40rem)
+    .memory-swarm
+        width: min(13rem, 70vw)
+        bottom: 3.6rem
+
+    .memory-swarm__grid
+        grid-template-columns: repeat(20, 1fr)
+
+@media (prefers-reduced-motion: reduce)
+    .memory-swarm,
+    .memory-swarm *,
+    .memory-swarm__alloc
+        animation: none !important
+        transition: none !important
+
+.blackwall-lockdown[data-calm]
+    .memory-swarm,
+    .memory-swarm *,
+    .memory-swarm__alloc
+        animation: none !important
+        transition: none !important
+
+@keyframes swarm-in
+    from
+        opacity: 0
+        transform: translateY(10px)
+
+@keyframes swarm-cell
+    from
+        opacity: 0.2
+        transform: scale(0.4)
+
+@keyframes swarm-panic
+    0%, 100%
+        transform: none
+    50%
+        transform: translate(-2px, 1px)
+
+@keyframes swarm-thrash
+    0%
+        width: calc(var(--p) - 3%)
+    100%
+        width: var(--p)
+
+@keyframes swarm-blink
+    50%
+        opacity: 0.3
+
+@keyframes swarm-alloc
+    0%
+        opacity: 0
+        transform: scale(0.5)
+    6%
+        opacity: 1
+        transform: scale(1.08)
+    10%
+        transform: none
+    88%
+        opacity: 1
+    96%
+        opacity: 0.25
+        transform: translateY(6px)
+    100%
+        opacity: 0

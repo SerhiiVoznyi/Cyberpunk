@@ -1,0 +1,763 @@
+@use '../../styles/mixins' as *
+
+// The site after Proceed: the thing behind the Blackwall takes the client's screen. Full viewport,
+// no shell. Calm motion (`data-calm`) skips the takeover and freezes every layer.
+.blackwall-lockdown
+    position: fixed
+    inset: 0
+    z-index: 50
+    overflow: hidden
+    color: var(--app-text-color-main)
+    background: var(--app-color-blackwall-deep)
+    cursor: crosshair
+    animation: blackwall-crash 900ms steps(1) both
+
+.blackwall-lockdown__stage
+    position: absolute
+    inset: 0
+    display: flex
+    flex-direction: column
+
+    [data-stage='captured'] &
+        animation: blackwall-surge 9s steps(1) 2s infinite
+
+// A simulated "tab not responding": freeze every animation on the stage, skew and desaturate it
+// for a beat, then let it lurch back. No real work blocks the thread.
+.blackwall-lockdown[data-hang] .blackwall-lockdown__stage
+    animation: blackwall-hang 620ms steps(2) both
+
+.blackwall-lockdown[data-hang] .blackwall-lockdown__stage *
+    animation-play-state: paused !important
+
+// Backdrop
+.blackwall-lockdown__fx
+    position: absolute
+    inset: 0
+    pointer-events: none
+
+    > span
+        position: absolute
+        inset: 0
+
+    .blackwall-lockdown__streams
+        background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(255, 42, 61, 0.14) 22px 23px, transparent 23px 47px), repeating-linear-gradient(180deg, rgba(255, 42, 61, 0.1) 0 2px, transparent 2px 9px)
+        animation: blackwall-stream 9s linear infinite
+
+    .blackwall-lockdown__rain
+        overflow: hidden
+        mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent)
+
+        span
+            position: absolute
+            top: 0
+            left: var(--x)
+            font-family: var(--app-font-mono)
+            font-size: calc(0.95rem * var(--s))
+            line-height: 1.05
+            letter-spacing: 0.1em
+            writing-mode: vertical-rl
+            text-orientation: upright
+            color: transparent
+            background: linear-gradient(180deg, transparent, rgba(255, 42, 61, 0.55) 70%, #fff)
+            background-clip: text
+            opacity: calc(0.25 + var(--s) * 0.35)
+            translate: 0 -110%
+            animation: blackwall-rain var(--d) linear var(--delay) infinite
+
+    .blackwall-lockdown__eye
+        inset: auto
+        top: 50%
+        left: 50%
+        width: min(118vmin, 1150px)
+        aspect-ratio: 1
+        translate: -50% -50%
+        opacity: 0.55
+
+    .blackwall-lockdown__ring
+        position: absolute
+        border-radius: 50%
+
+        &--outer
+            inset: 0
+            border: 2px dashed rgba(255, 42, 61, 0.28)
+            animation: blackwall-spin 60s linear infinite
+
+        &--mid
+            inset: 14%
+            background: conic-gradient(from 0deg, rgba(255, 42, 61, 0.35) 0 8%, transparent 8% 25%, rgba(255, 42, 61, 0.35) 25% 33%, transparent 33% 50%, rgba(255, 42, 61, 0.35) 50% 58%, transparent 58% 75%, rgba(255, 42, 61, 0.35) 75% 83%, transparent 83%)
+            mask: radial-gradient(circle, transparent 66%, #000 67%, #000 70%, transparent 71%)
+            animation: blackwall-spin 24s linear infinite reverse
+
+        &--inner
+            inset: 30%
+            border: 1px solid rgba(255, 42, 61, 0.5)
+            box-shadow: 0 0 60px var(--app-color-blackwall-glow), inset 0 0 60px var(--app-color-blackwall-glow)
+            animation: blackwall-pulse 3.2s ease-in-out infinite
+
+    .blackwall-lockdown__pupil
+        position: absolute
+        inset: 43%
+        border-radius: 50%
+        background: radial-gradient(circle, #fff 0 8%, var(--app-color-blackwall) 18%, rgba(255, 42, 61, 0.2) 55%, transparent 70%)
+        filter: blur(1px)
+        translate: calc(var(--ex, 0) * 90%) calc(var(--ey, 0) * 90%)
+        transition: translate 600ms cubic-bezier(0.2, 0.7, 0.2, 1)
+        animation: blackwall-blink 7s steps(1) infinite
+
+    .blackwall-lockdown__blocks span
+        position: absolute
+        left: var(--x)
+        top: var(--y)
+        width: var(--w)
+        height: var(--h)
+        background: var(--app-color-blackwall)
+        mix-blend-mode: screen
+        opacity: 0
+        animation: blackwall-block var(--d) steps(1) var(--delay) infinite
+
+        &:nth-child(3n)
+            background: #fff
+
+        &:nth-child(4n)
+            background: var(--app-color-cyan)
+
+    .blackwall-lockdown__scan
+        bottom: auto
+        height: 22%
+        background: linear-gradient(180deg, transparent, var(--app-color-blackwall-glow), transparent)
+        translate: 0 -100%
+        animation: blackwall-scan 4.5s linear infinite
+
+    .blackwall-lockdown__tear
+        top: 34%
+        bottom: auto
+        height: 4%
+        background: rgba(255, 42, 61, 0.45)
+        mix-blend-mode: screen
+        opacity: 0
+        animation: blackwall-tear 2.6s steps(1) infinite
+
+        &--late
+            top: 68%
+            height: 2%
+            animation-delay: 1.1s
+
+    .blackwall-lockdown__noise
+        opacity: 0.1
+        background: repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.4) 0 1px, transparent 1px 3px)
+        animation: blackwall-noise 0.4s steps(2) infinite
+
+    .blackwall-lockdown__vignette
+        background: radial-gradient(ellipse at 50% 55%, transparent 30%, rgba(5, 0, 1, 0.92) 100%), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 1px, transparent 1px 3px)
+
+// Dead chrome
+.blackwall-lockdown__chrome
+    position: relative
+    display: flex
+    align-items: center
+    gap: 1.5rem
+    padding: 0.7rem 1.4rem
+    @include hud-label
+    color: var(--app-color-blackwall)
+    border-bottom: 1px solid var(--app-color-blackwall)
+    background: rgba(26, 3, 6, 0.8)
+    filter: blur(0.3px)
+    animation: blackwall-jitter 3.4s steps(1) infinite
+
+    &--bottom
+        order: 3
+        margin-top: auto
+        border-top: 1px solid var(--app-color-blackwall)
+        border-bottom: 0
+        opacity: 0.7
+        animation-delay: 1.3s
+
+.blackwall-lockdown__brand
+    font-family: var(--app-font-display)
+    font-weight: 700
+    @include rgb-split(2px)
+
+.blackwall-lockdown__links
+    display: flex
+    gap: 1.1rem
+    margin-left: auto
+    opacity: 0.5
+    text-decoration: line-through
+
+    span
+        animation: blackwall-flicker 1.8s steps(1) infinite
+        animation-delay: calc(var(--i) * 0.27s)
+
+.blackwall-lockdown__status
+    padding: 0.15rem 0.5rem
+    color: var(--app-color-blackwall-deep)
+    background: var(--app-color-blackwall)
+    animation: blackwall-flicker 1.1s steps(1) infinite
+
+// Takeover
+.blackwall-lockdown__intrusion
+    position: absolute
+    inset: 0
+    z-index: 4
+    display: grid
+    place-items: center
+    background: rgba(10, 1, 3, 0.55)
+    pointer-events: none
+
+.blackwall-lockdown__slices
+    position: absolute
+    inset: 0
+    display: flex
+    flex-direction: column
+
+    span
+        flex: 1
+        background: repeating-linear-gradient(90deg, rgba(255, 42, 61, 0.22) 0 3px, transparent 3px 11px), linear-gradient(90deg, transparent, rgba(255, 42, 61, 0.18), transparent)
+        mix-blend-mode: screen
+        animation: blackwall-slice 0.42s steps(2) infinite alternate
+        animation-delay: calc(var(--i) * -0.07s)
+
+        &:nth-child(even)
+            animation-duration: 0.31s
+            animation-direction: alternate-reverse
+
+.blackwall-lockdown__hex
+    position: absolute
+    top: 0
+    left: 1.2rem
+    margin: 0
+    font-family: var(--app-font-mono)
+    font-size: 0.7rem
+    line-height: 1.5
+    color: rgba(255, 42, 61, 0.55)
+    animation: blackwall-hex 1.4s linear infinite
+
+.blackwall-lockdown__terminal
+    position: relative
+    width: min(38rem, calc(100% - 2rem))
+    padding: 1.2rem 1.4rem
+    font-family: var(--app-font-mono)
+    font-size: 0.8rem
+    line-height: 1.7
+    color: var(--app-color-blackwall)
+    background: rgba(8, 0, 2, 0.92)
+    border: 1px solid var(--app-color-blackwall)
+    box-shadow: 0 0 80px var(--app-color-blackwall-glow)
+    @include notch-corner(14px)
+    animation: blackwall-shake 0.18s steps(2) infinite
+
+    ol
+        margin: 0.6rem 0 1rem
+        padding: 0
+        list-style: none
+
+    li
+        opacity: 0
+        animation: blackwall-line 120ms steps(2) forwards
+        animation-delay: calc(0.25s + var(--i) * 0.42s)
+
+        &::before
+            content: '> '
+            opacity: 0.6
+
+        &:last-child
+            color: #fff
+            text-shadow: 0 0 10px var(--app-color-blackwall)
+
+.blackwall-lockdown__alert
+    margin: 0
+    font-family: var(--app-font-display)
+    font-size: clamp(1.4rem, 4vw, 2.4rem)
+    font-weight: 700
+    text-transform: uppercase
+    color: #fff
+    text-shadow: 0 0 18px var(--app-color-blackwall)
+    animation: blackwall-flicker 0.5s steps(1) infinite
+
+.blackwall-lockdown__progress
+    display: grid
+    grid-template-columns: max-content 1fr max-content
+    align-items: center
+    gap: 0.8rem
+    @include hud-label
+    font-size: 0.66rem
+
+.blackwall-lockdown__bar
+    height: 0.6rem
+    background: rgba(255, 42, 61, 0.15)
+    outline: 1px solid rgba(255, 42, 61, 0.5)
+
+    span
+        display: block
+        width: var(--p)
+        height: 100%
+        background: repeating-linear-gradient(-45deg, var(--app-color-blackwall) 0 6px, #ff6b78 6px 12px)
+        box-shadow: 0 0 12px var(--app-color-blackwall)
+
+.blackwall-lockdown__flash
+    position: absolute
+    inset: 0
+    background: #fff
+    opacity: 0
+    animation: blackwall-flash 500ms steps(3) 3.75s forwards
+
+// Captured
+.blackwall-lockdown__panel
+    position: relative
+    z-index: 1
+    width: min(70rem, calc(100% - 1.5rem))
+    max-height: calc(100% - 6.5rem)
+    margin: auto
+    display: grid
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr)
+    gap: 1.3rem
+    padding: 1.4rem 1.6rem
+    overflow-y: auto
+    overscroll-behavior: contain
+    scrollbar-color: var(--app-color-blackwall) transparent
+    background: repeating-linear-gradient(0deg, rgba(255, 42, 61, 0.06) 0 1px, transparent 1px 3px), rgba(10, 2, 3, 0.86)
+    border: 1px solid var(--app-color-blackwall)
+    box-shadow: 0 0 60px var(--app-color-blackwall-glow), inset 0 0 40px rgba(255, 42, 61, 0.16)
+    backdrop-filter: blur(2px)
+    @include notch-corner(18px)
+    animation: blackwall-panel-in 900ms steps(8) both
+
+.blackwall-lockdown__main,
+.blackwall-lockdown__side
+    display: flex
+    flex-direction: column
+    gap: 0.9rem
+    min-width: 0
+
+.blackwall-lockdown__head
+    display: flex
+    align-items: center
+    gap: 1.1rem
+
+.blackwall-lockdown__logo
+    width: clamp(3.4rem, 6vw, 5rem)
+
+.blackwall-lockdown__kicker
+    margin: 0 0 0.35rem
+    @include hud-label
+    color: var(--app-color-blackwall)
+
+.blackwall-lockdown__title
+    margin: 0
+    font-family: var(--app-font-display)
+    font-size: clamp(2.2rem, 5.4vw, 4.6rem)
+    font-weight: 700
+    line-height: 0.88
+    text-transform: uppercase
+    color: var(--app-color-blackwall)
+    text-shadow: 0 0 18px var(--app-color-blackwall-glow)
+
+    &:focus
+        outline: none
+
+.blackwall-lockdown__lead
+    margin: 0
+    font-size: var(--app-text-body)
+    line-height: 1.6
+
+.blackwall-lockdown__escape
+    display: flex
+    gap: 0.6rem
+    align-items: flex-start
+    margin: 0
+    padding: 0.7rem 0.9rem
+    @include hud-label
+    font-size: 0.75rem
+    line-height: 1.6
+    text-transform: none
+    letter-spacing: 0.04em
+    color: var(--app-color-ink)
+    background: var(--app-color-yellow)
+    animation: blackwall-escape 6s steps(1) infinite
+
+    i
+        font-size: 1.2rem
+
+    strong
+        text-transform: uppercase
+
+.blackwall-lockdown__log
+    margin: 0
+    padding: 0.7rem 0.9rem
+    list-style: none
+    font-family: var(--app-font-mono)
+    font-size: 0.75rem
+    line-height: 1.7
+    color: var(--app-color-blackwall)
+    background: rgba(0, 0, 0, 0.35)
+    border: 1px dashed rgba(255, 42, 61, 0.4)
+
+    li
+        opacity: 0
+        animation: blackwall-line 240ms steps(2) forwards
+        animation-delay: calc(0.9s + var(--i) * 0.22s)
+
+        &::before
+            content: '> '
+            opacity: 0.6
+
+.blackwall-lockdown__trace-head
+    margin: 0
+    @include hud-label
+    font-size: 0.64rem
+    color: var(--app-color-blackwall)
+
+.blackwall-lockdown .netwatch-dossier
+    background: rgba(255, 42, 61, 0.08)
+
+// AI windows
+.blackwall-lockdown__whispers
+    position: absolute
+    inset: 0
+    z-index: 3
+    pointer-events: none
+
+.blackwall-lockdown__whisper
+    position: absolute
+    left: var(--x)
+    top: var(--y)
+    width: min(19rem, 80vw)
+    display: flex
+    flex-direction: column
+    background: rgba(12, 1, 3, 0.94)
+    border: 1px solid var(--app-color-blackwall)
+    box-shadow: 0 0 30px var(--app-color-blackwall-glow), 6px 8px 0 rgba(0, 0, 0, 0.6)
+    animation: blackwall-whisper 5.4s steps(1) both
+
+.blackwall-lockdown__whisper-bar
+    display: flex
+    justify-content: space-between
+    padding: 0.25rem 0.55rem
+    @include hud-label
+    font-size: 0.6rem
+    color: var(--app-color-blackwall-deep)
+    background: var(--app-color-blackwall)
+
+.blackwall-lockdown__whisper-text
+    padding: 0.6rem 0.7rem 0.75rem
+    font-family: var(--app-font-mono)
+    font-size: 0.85rem
+    line-height: 1.5
+    color: #fff
+    text-shadow: -1px 0 var(--app-color-blackwall), 1px 0 var(--app-color-cyan)
+
+// Target lock that trails the pointer
+.blackwall-lockdown__reticle
+    position: absolute
+    top: 0
+    left: 0
+    z-index: 5
+    width: 4.5rem
+    height: 4.5rem
+    margin: -2.25rem 0 0 -2.25rem
+    border: 1px solid var(--app-color-blackwall)
+    border-radius: 50%
+    opacity: 0
+    pointer-events: none
+    translate: var(--px, 50vw) var(--py, 50vh)
+    transition: translate 220ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 300ms ease
+    box-shadow: 0 0 18px var(--app-color-blackwall-glow)
+
+    [data-tracking] &
+        opacity: 1
+
+    &::before,
+    &::after
+        content: ''
+        position: absolute
+        background: var(--app-color-blackwall)
+
+    &::before
+        top: 50%
+        left: -30%
+        right: -30%
+        height: 1px
+
+    &::after
+        left: 50%
+        top: -30%
+        bottom: -30%
+        width: 1px
+
+.blackwall-lockdown__reticle-label
+    position: absolute
+    top: calc(100% + 0.5rem)
+    left: 70%
+    display: flex
+    flex-direction: column
+    width: max-content
+    padding: 0.2rem 0.45rem
+    @include hud-label
+    font-size: 0.58rem
+    color: var(--app-color-blackwall)
+    background: rgba(10, 1, 3, 0.85)
+    border-left: 2px solid var(--app-color-blackwall)
+
+@media (max-width: 52rem)
+    .blackwall-lockdown__panel
+        grid-template-columns: minmax(0, 1fr)
+
+@media (max-width: 40rem)
+    .blackwall-lockdown__chrome
+        gap: 0.8rem
+        padding: 0.6rem 0.9rem
+
+    .blackwall-lockdown__links
+        display: none
+
+    .blackwall-lockdown__panel
+        padding: 1.2rem 1rem
+        max-height: calc(100% - 6rem)
+
+    .blackwall-lockdown__hex
+        display: none
+
+    .blackwall-lockdown .netwatch-dossier
+        grid-template-columns: minmax(0, 1fr)
+        gap: 0.1rem
+
+        dd
+            margin-bottom: 0.4rem
+
+@media (hover: none)
+    .blackwall-lockdown__reticle
+        display: none
+
+@media (prefers-reduced-motion: reduce)
+    .blackwall-lockdown,
+    .blackwall-lockdown *,
+    .blackwall-lockdown *::before,
+    .blackwall-lockdown *::after
+        animation: none !important
+        transition: none !important
+
+    .blackwall-lockdown__log li
+        opacity: 1
+
+.blackwall-lockdown[data-calm]
+    &,
+    *,
+    *::before,
+    *::after
+        animation: none !important
+        transition: none !important
+
+    .blackwall-lockdown__log li
+        opacity: 1
+
+    .blackwall-lockdown__rain span
+        translate: 0 10%
+
+@keyframes blackwall-crash
+    0%
+        filter: invert(1) hue-rotate(160deg)
+        transform: translate(-12px, 4px) skewX(8deg)
+    12%
+        filter: none
+        transform: translate(10px, -6px) skewX(-6deg)
+    24%
+        filter: brightness(3) saturate(0)
+        transform: translate(-4px, 0) scaleY(1.04)
+    36%
+        filter: none
+        transform: translate(6px, 2px)
+    52%
+        filter: contrast(2)
+        transform: translate(-2px, -1px)
+    70%, 100%
+        filter: none
+        transform: none
+
+@keyframes blackwall-surge
+    0%, 100%
+        filter: none
+        transform: none
+    90%
+        filter: hue-rotate(-25deg) saturate(1.6)
+        transform: translate(-9px, 3px) skewX(3deg)
+    91.5%
+        filter: invert(1) hue-rotate(180deg)
+        transform: translate(7px, -4px)
+    93%
+        filter: contrast(2.2) brightness(1.3)
+        transform: translate(-3px, 1px) scaleY(1.02)
+    94.5%
+        filter: none
+        transform: none
+
+@keyframes blackwall-hang
+    0%
+        filter: grayscale(0.7) brightness(0.8) contrast(1.2)
+        transform: skewX(-0.6deg) translateY(2px)
+    70%
+        filter: grayscale(0.7) brightness(0.72)
+        transform: skewX(-0.6deg) translateY(2px)
+    82%
+        filter: brightness(1.4) contrast(1.5)
+        transform: skewX(1.2deg) translate(-6px, -3px) scaleY(1.01)
+    100%
+        filter: none
+        transform: none
+
+@keyframes blackwall-stream
+    to
+        background-position: 0 0, 0 180px
+
+@keyframes blackwall-rain
+    to
+        translate: 0 110vh
+
+@keyframes blackwall-spin
+    to
+        rotate: 1turn
+
+@keyframes blackwall-pulse
+    50%
+        scale: 1.06
+        opacity: 0.6
+
+@keyframes blackwall-blink
+    0%, 100%
+        scale: 1
+    96%
+        scale: 1 0.1
+    97.5%
+        scale: 1
+
+@keyframes blackwall-block
+    0%, 100%
+        opacity: 0
+    6%
+        opacity: 0.55
+        transform: translateX(-12%)
+    9%
+        opacity: 0.3
+        transform: translateX(8%)
+    12%
+        opacity: 0
+
+@keyframes blackwall-scan
+    to
+        translate: 0 560%
+
+@keyframes blackwall-tear
+    0%, 100%
+        opacity: 0
+        transform: none
+    8%
+        opacity: 1
+        transform: translateX(-4%)
+    12%
+        opacity: 0.6
+        transform: translateX(3%)
+    16%
+        opacity: 0
+
+@keyframes blackwall-noise
+    50%
+        background-position: 3px -2px
+
+@keyframes blackwall-jitter
+    0%, 100%
+        transform: none
+    40%
+        transform: translateX(-3px)
+    42%
+        transform: translateX(4px) skewX(-4deg)
+    44%
+        transform: none
+
+@keyframes blackwall-flicker
+    0%, 100%
+        opacity: 1
+    30%
+        opacity: 0.2
+    34%
+        opacity: 1
+    70%
+        opacity: 0.5
+
+@keyframes blackwall-line
+    to
+        opacity: 1
+
+@keyframes blackwall-slice
+    from
+        transform: translateX(-3%)
+    to
+        transform: translateX(4%)
+
+@keyframes blackwall-hex
+    to
+        translate: 0 -3em
+
+@keyframes blackwall-shake
+    0%
+        transform: translate(-2px, 1px)
+    100%
+        transform: translate(2px, -1px)
+
+@keyframes blackwall-flash
+    0%
+        opacity: 0.9
+    50%
+        opacity: 0.6
+        background: var(--app-color-blackwall)
+    100%
+        opacity: 0
+        background: var(--app-color-blackwall)
+
+@keyframes blackwall-panel-in
+    0%
+        opacity: 0
+        clip-path: inset(49% 0 49% 0)
+        filter: brightness(3)
+    30%
+        opacity: 1
+        clip-path: inset(46% 0 46% 0)
+    60%
+        clip-path: inset(10% 0 12% 0)
+        filter: hue-rotate(40deg)
+    100%
+        clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px))
+        filter: none
+
+@keyframes blackwall-escape
+    0%, 100%
+        filter: none
+    94%
+        filter: invert(1)
+    96%
+        filter: none
+
+@keyframes blackwall-whisper
+    0%
+        opacity: 0
+        transform: scale(0.6, 0.05)
+    4%
+        opacity: 1
+        transform: scale(1.05, 0.2)
+    8%
+        transform: translateX(-6px)
+        filter: hue-rotate(60deg)
+    11%
+        transform: none
+        filter: none
+    60%
+        transform: none
+    62%
+        transform: translateX(5px) skewX(-8deg)
+    64%
+        transform: none
+    92%
+        opacity: 1
+    96%
+        opacity: 0.3
+        transform: scale(1, 0.1)
+    100%
+        opacity: 0

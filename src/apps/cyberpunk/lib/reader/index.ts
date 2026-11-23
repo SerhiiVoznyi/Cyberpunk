@@ -1,5 +1,6 @@
 export * from './reader-context'
 export * from './reader-provider'
+export * from './use-blackwall-gate'
 export * from './use-breach-gate'
 export * from './use-reader'
 export * from './use-spread-navigation'

@@ -10,15 +10,23 @@ import './lib/spread-transition/spread-transition.sass'
 import './styles/content.sass'
 import './app.sass'
 
-import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useMatch,
+  useParams,
+} from 'react-router-dom'
 import { createTheme, MantineProvider } from '@mantine/core'
 
 import { DisclaimerPanel } from './components/disclaimer-panel/disclaimer-panel'
 import { ReaderShell } from './components/reader-shell/reader-shell'
+import { NETWATCH } from './content/netwatch'
 import { entryPath, READ_MODE_ROUTE } from './content/spreads'
 import { AudioProvider } from './lib/audio'
-import { ReaderProvider, useBreachGate } from './lib/reader'
-import { ReadModePage } from './pages'
+import { ReaderProvider, useBlackwallGate, useBreachGate } from './lib/reader'
+import { BlackwallLockdown, ReadModePage } from './pages'
 import { AppRouter } from './router'
 
 const theme = createTheme({
@@ -65,11 +73,15 @@ const ReadModeRoute = () => {
 }
 
 // Read mode is a plain document outside the artbook: no reader chrome, sheets or page turns.
-export const CyberpunkApp = () => (
-  <MantineProvider
-    theme={theme}
-    forceColorScheme="dark">
-    <BrowserRouter>
+// Past the Netwatch warning the Blackwall replaces the Netwatch route; the rest of the site stays open.
+const Site = () => {
+  const { breached } = useBlackwallGate()
+  const onNetwatch = useMatch(NETWATCH.path) !== null
+
+  if (breached && onNetwatch) return <BlackwallLockdown />
+
+  return (
+    <>
       <Routes>
         <Route
           path={READ_MODE_ROUTE}
@@ -81,6 +93,16 @@ export const CyberpunkApp = () => (
         />
       </Routes>
       <DisclaimerPanel />
+    </>
+  )
+}
+
+export const CyberpunkApp = () => (
+  <MantineProvider
+    theme={theme}
+    forceColorScheme="dark">
+    <BrowserRouter>
+      <Site />
     </BrowserRouter>
   </MantineProvider>
 )

@@ -68,10 +68,9 @@ export const FOCUS: readonly string[] = [
 ]
 
 export const CREDENTIALS: readonly string[] = [
+  'Claude Certified Solution Architect',
   'Certified Technical Interviewer',
   'Lead .NET (L4) assessment passed',
-  'Senior .NET (L3) assessment passed',
-  'AI Advocate · AI-assisted SDLC',
 ]
 
 export const TOOLCHAIN: readonly string[] = [

@@ -16,7 +16,7 @@ The generated overrides read the query's "AI transformation" as an AI chat produ
 ### Layout Overrides
 
 - **Max Width:** 72rem (`--landing-max`) for sections; text blocks keep the 42rem reading measure
-- **Layout:** Multi-column from 1024px (hero plus credentials panel, card grids, horizontal stepper); single column below 768px
+- **Layout:** Multi-column from 1024px (card grids, horizontal stepper, hero facts row); the hero copy keeps one column over a full-width photo; single column below 768px
 - **Sections:** Hero (mission and credibility) > Proof (attributed metrics) > Services > Selected work > Approach > Writing > Contact
 
 ### Spacing Overrides
@@ -40,5 +40,5 @@ The generated overrides read the query's "AI transformation" as an AI chat produ
 
 ## Page-Specific Components
 
-- Availability and credentials panel in the hero
+- Hero after the user's LinkedIn banner: "AI Champion" headline, availability pill, four pillars on a night stage in every theme (per-breakpoint images of data mountains, code-drawn stars and satellites with a scroll parallax, a scrim in the theme's band tint; text contrast measured over the image), then the motto and the facts row (experience, cloud, AI toolchain, credentials)
 - Metric grid, service cards, case-study cards with stack chips, numbered stepper, contact band

@@ -1,0 +1,114 @@
+// Stars over the hero's night image. The mask uses the photo's crop (custom properties on
+// .hero__visual) in container units, so the stars fade out just above the highest peak at any size.
+.hero-sky
+    position: absolute
+    inset: 0
+    overflow: hidden
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(var(--hero-horizon) - 14%), transparent var(--hero-horizon))
+    mask-size: 100cqw max(100cqh, 100cqw * var(--hero-photo-ratio))
+    mask-position: var(--hero-photo-position)
+    mask-repeat: no-repeat
+
+// --hero-sky-depth is the share of the scroll a layer lags by (far stars lag most); --hero-sky-lean
+// how far it leans from the pointer. Layers reach above and beside the stage, so neither shows an edge.
+.hero-sky__layer
+    --hero-sky-depth: 0.6
+    --hero-sky-lean: 5px
+    position: absolute
+    top: calc(var(--hero-sky-depth) * -100vh)
+    left: -1rem
+    width: calc(100% + 2rem)
+    height: calc(100% + var(--hero-sky-depth) * 100vh)
+
+    &--far
+        --hero-sky-depth: 0.7
+        --hero-sky-lean: 3px
+        opacity: 0.75
+
+    &--mid
+        --hero-sky-depth: 0.6
+        --hero-sky-lean: 5px
+        opacity: 0.9
+
+    &--near
+        --hero-sky-depth: 0.5
+        --hero-sky-lean: 8px
+
+.hero-sky__stars
+    &--cool
+        fill: var(--landing-night-star-cool)
+
+    &--white
+        fill: var(--landing-night-star)
+
+    &--warm
+        fill: var(--landing-night-star-warm)
+
+    &--dim
+        fill-opacity: 0.45
+
+    &--soft
+        fill-opacity: 0.7
+
+    &--bright
+        fill-opacity: 0.95
+
+    &--halo
+        fill-opacity: 0.08
+
+.hero-sky__twinkle
+    position: absolute
+    width: var(--hero-twinkle-size)
+    height: var(--hero-twinkle-size)
+    background: var(--landing-night-star)
+    border-radius: 50%
+    box-shadow: 0 0 6px 1px color-mix(in srgb, var(--landing-night-star-cool) 55%, transparent)
+
+    @media (prefers-reduced-motion: no-preference)
+        animation: hero-twinkle var(--hero-twinkle-duration) ease-in-out var(--hero-twinkle-delay) infinite alternate
+
+@keyframes hero-twinkle
+    from
+        opacity: 1
+
+    to
+        opacity: 0.35
+
+// Satellites shine steadily (no twinkle), cross slowly and fade out as they enter Earth's shadow;
+// each cycle keeps them out of sight for a while.
+.hero-sky__satellite
+    position: absolute
+    left: -1%
+    width: 2px
+    height: 2px
+    background: var(--landing-night-star)
+    border-radius: 50%
+    opacity: 0
+    animation: hero-satellite var(--hero-satellite-duration) linear var(--hero-satellite-delay) infinite
+
+    @media (prefers-reduced-motion: reduce)
+        display: none
+
+@keyframes hero-satellite
+    0%
+        translate: 0 0
+        opacity: 0
+
+    3%
+        opacity: 0.85
+
+    48%
+        opacity: 0.85
+
+    55%
+        translate: 102vw var(--hero-satellite-rise)
+        opacity: 0
+
+    100%
+        translate: 102vw var(--hero-satellite-rise)
+        opacity: 0
+
+// Parallax, fed by use-hero-parallax.ts (see home-hero.sass for the text and mountains).
+@media (prefers-reduced-motion: no-preference)
+    .hero-sky__layer
+        translate: calc(var(--hero-pointer-x) * var(--hero-sky-lean) * -1) calc(var(--hero-scroll) * var(--hero-sky-depth) * 1px + var(--hero-pointer-y) * var(--hero-sky-lean) * -0.6)

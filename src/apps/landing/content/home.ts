@@ -45,24 +45,78 @@ export const NAV = [
   { label: 'Approach', id: SECTIONS.approach },
 ] as const
 
+export type HeroIcon =
+  'brain' | 'bulb' | 'users' | 'target' | 'briefcase' | 'cloud' | 'chip' | 'shield'
+
+const nightImage = (variant: string, width: number, height: number, extra: number) => {
+  const file = (size: number) => `/assets/brand/hero-night-${variant}-${size}.webp`
+  return {
+    src: file(extra),
+    srcSet: `${file(extra)} ${extra}w, ${file(width)} ${width}w`,
+    width,
+    height,
+  }
+}
+
+/** Text with one highlighted word, as in the banner's "with AI". */
+type Accented = { before: string; accent: string; after: string }
+
 export const HERO = {
   kicker: `${PROFILE_FACTS.name} · ${PROFILE_FACTS.role}`,
-  headline: 'AI transformation that ships to production',
+  title: { accent: 'AI', rest: 'Champion' },
+  label: 'AI Champion',
+  tagline: {
+    before: 'Driving impactful solutions with ',
+    accent: 'AI',
+    after: '',
+  } satisfies Accented,
   pitch: PROFILE_FACTS.summary,
+  status: PROFILE_FACTS.availability.status,
   secondary: { label: 'See selected work', id: SECTIONS.work },
-  panel: {
-    label: 'At a glance',
-    status: PROFILE_FACTS.availability.status,
-    /** Each value item stays on one line; items wrap between each other. */
-    rows: [
-      { term: 'Experience', value: [`${PROFILE_FACTS.experience} in the field`] },
-      { term: 'AI toolchain', value: TOOLCHAIN },
-      { term: 'Cloud', value: CLOUD },
-      { term: 'Industries', value: DOMAINS },
-      { term: 'Based in', value: [PROFILE_FACTS.location] },
+  pillars: [
+    {
+      icon: 'brain',
+      title: 'AI strategist',
+      body: 'Turning vision into intelligent solutions',
+    },
+    {
+      icon: 'bulb',
+      title: 'Innovator',
+      body: 'Solving complex problems with AI ingenuity',
+    },
+    { icon: 'users', title: 'Enabler', body: 'Empowering teams and driving adoption' },
+    {
+      icon: 'target',
+      title: 'Results driven',
+      body: 'Delivering measurable business impact',
+    },
+  ] satisfies readonly { icon: HeroIcon; title: string; body: string }[],
+  motto: {
+    before: 'Championing responsible ',
+    accent: 'AI',
+    after: ' to create value, accelerate innovation, and shape the future.',
+  } satisfies Accented,
+  factsLabel: 'At a glance',
+  /** Each value item stays on one line; items wrap between each other. */
+  facts: [
+    {
+      icon: 'briefcase',
+      term: 'Experience',
+      value: [`${PROFILE_FACTS.experience} in the field`, ...DOMAINS],
+    },
+    { icon: 'cloud', term: 'Cloud', value: CLOUD },
+    { icon: 'chip', term: 'AI toolchain', value: TOOLCHAIN },
+    { icon: 'shield', term: 'Credentials', value: CREDENTIALS },
+  ] satisfies readonly { icon: HeroIcon; term: string; value: readonly string[] }[],
+  /** One composition per breakpoint; files and sizes come from scripts/hero-image.mjs. */
+  photo: {
+    sizes: '100vw',
+    sources: [
+      { media: '(min-width: 1920px)', ...nightImage('desktop', 3840, 2160, 2560) },
+      { media: '(min-width: 1180px)', ...nightImage('laptop', 2560, 1440, 1600) },
+      { media: '(min-width: 768px)', ...nightImage('tablet', 2048, 1536, 1280) },
     ],
-    credentialsLabel: 'Credentials',
-    credentials: CREDENTIALS,
+    fallback: nightImage('phone', 1440, 2560, 960),
   },
 } as const
 

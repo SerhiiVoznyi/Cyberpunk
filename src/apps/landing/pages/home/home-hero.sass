@@ -1,37 +1,50 @@
-// A faint grid fading out from the top right, plus one soft accent glow: depth without imagery.
+// After the user's LinkedIn banner: copy and pillars on a night stage of data mountains and stars,
+// then the motto and the facts row on the themed page.
 .hero
+    // The copy column's width.
+    --hero-copy: min(40rem, 48vw)
+    // Parallax inputs, written by use-hero-parallax.ts: pixels scrolled into the hero, and the
+    // pointer from the hero's centre (-1 to 1).
+    --hero-scroll: 0
+    --hero-pointer-x: 0
+    --hero-pointer-y: 0
     position: relative
     isolation: isolate
     overflow: hidden
-    padding-block: clamp(3rem, 9vh, 6.5rem) clamp(3.5rem, 9vh, 6rem)
+    padding-bottom: clamp(2.5rem, 6vh, 4rem)
     border-bottom: 1px solid var(--landing-color-border)
 
-    &::before,
-    &::after
-        content: ''
-        position: absolute
-        inset: 0
-        z-index: -1
-        pointer-events: none
-
-    &::before
-        background-image: linear-gradient(var(--landing-color-border) 1px, transparent 1px), linear-gradient(90deg, var(--landing-color-border) 1px, transparent 1px)
-        background-size: 48px 48px
-        mask-image: radial-gradient(ellipse 80% 70% at 85% 0%, #000 0%, transparent 70%)
-        opacity: 0.7
-
-    &::after
-        background: radial-gradient(40rem 28rem at 90% -10%, color-mix(in srgb, var(--landing-color-accent) 16%, transparent), transparent 70%)
+// Night in every theme: the semantic tokens point at the theme's band palette (the proof band's), so
+// the buttons, pill and links need no night variants. The stage colour is the band mixed into a fixed
+// night tone: every theme keeps its tint, and even the lightest custom band (accent mixed 72% toward
+// black, always under light text) stays a night sky.
+.hero__stage
+    --hero-night: color-mix(in srgb, var(--landing-color-band) 50%, var(--landing-night-sky))
+    --landing-color-text: var(--landing-color-on-band)
+    --landing-color-text-muted: var(--landing-color-band-muted)
+    --landing-color-accent: var(--landing-color-band-accent)
+    --landing-color-accent-hover: color-mix(in srgb, var(--landing-color-band-accent) 78%, var(--landing-color-on-band))
+    --landing-color-on-accent: var(--landing-color-band)
+    --landing-color-focus: var(--landing-color-band-accent)
+    --landing-color-border: var(--landing-color-band-border)
+    --landing-color-surface: color-mix(in srgb, var(--hero-night) 86%, var(--landing-color-on-band))
+    --landing-color-surface-muted: color-mix(in srgb, var(--hero-night) 80%, var(--landing-color-on-band))
+    position: relative
+    padding-block: clamp(2.5rem, 7vh, 5rem) clamp(3rem, 8vh, 5rem)
+    color: var(--landing-color-text)
+    background: var(--hero-night)
 
 .hero__inner
+    position: relative
+    z-index: 1
     display: grid
-    grid-template-columns: minmax(0, 1fr)
-    gap: clamp(2.5rem, 5vw, 4rem)
-    align-items: center
+    gap: clamp(2rem, 4vw, 2.75rem)
 
-    // Two columns only once the headline keeps its three-line shape beside the panel.
     @media (min-width: 1180px)
-        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr)
+        grid-template-columns: var(--hero-copy) minmax(0, 1fr)
+
+        > *
+            grid-column: 1
 
 .hero__copy
     animation: hero-enter 520ms var(--landing-ease) both
@@ -44,33 +57,68 @@
         opacity: 0
         transform: translateY(12px)
 
+@keyframes hero-photo-enter
+    from
+        opacity: 0
+        transform: scale(1.04)
+
+.hero__accent
+    color: var(--landing-color-accent)
+
 .hero__kicker
-    display: inline-flex
+    display: flex
+    align-items: center
+    gap: 0.625rem
     margin: 0 0 1.25rem
-    padding: 0.375rem 0.75rem
     font-size: 0.8125rem
     font-weight: 700
-    letter-spacing: 0.06em
+    letter-spacing: 0.1em
     text-transform: uppercase
-    color: var(--landing-color-accent)
-    background: color-mix(in srgb, var(--landing-color-accent) 9%, transparent)
-    border: 1px solid color-mix(in srgb, var(--landing-color-accent) 24%, transparent)
-    border-radius: 999px
+    color: var(--landing-color-text-muted)
+
+    // Crown, then a short rule, then the text (an anonymous flex item at order 0).
+    svg
+        order: -2
+        flex: none
+        width: 22px
+        height: 22px
+        color: var(--landing-color-accent)
+
+    &::before
+        content: ''
+        order: -1
+        flex: none
+        width: 2.5rem
+        height: 1px
+        background: var(--landing-color-accent)
+
+.hero__heading
+    width: fit-content
+    max-width: 100%
 
 .hero__title
-    max-width: 14ch
     margin: 0
     font-family: var(--landing-font-heading)
-    font-size: clamp(2.5rem, 6.4vw, 4.5rem)
+    font-size: clamp(2.75rem, 7.2vw, 5rem)
     font-weight: 800
-    line-height: 1.04
-    letter-spacing: -0.035em
-    text-wrap: balance
+    line-height: 1
+    letter-spacing: -0.01em
+    text-transform: uppercase
+
+.hero__tagline
+    margin: 1rem 0 0
+    padding-top: 0.875rem
+    font-size: clamp(0.8125rem, 1.4vw, 0.9375rem)
+    font-weight: 700
+    letter-spacing: 0.16em
+    text-transform: uppercase
+    color: var(--landing-color-text)
+    border-top: 1px solid color-mix(in srgb, var(--landing-color-accent) 45%, var(--landing-color-border))
 
 .hero__pitch
     max-width: 38rem
     margin: 1.5rem 0 0
-    font-size: clamp(1.0625rem, 1.6vw, 1.25rem)
+    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem)
     line-height: 1.6
     color: var(--landing-color-text-muted)
 
@@ -78,13 +126,32 @@
     display: flex
     flex-wrap: wrap
     gap: 0.75rem
-    margin-top: 2.25rem
+    margin-top: 2rem
+
+.hero__meta
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 0.25rem 1.5rem
+    margin-top: 1rem
+
+.hero__status
+    display: inline-flex
+    align-items: center
+    gap: 0.6rem
+    margin: 0
+    padding: 0.375rem 0.75rem 0.375rem 0.625rem
+    font-size: 0.875rem
+    font-weight: 700
+    color: var(--landing-color-text)
+    background: var(--landing-color-surface-muted)
+    border-radius: 999px
 
 .hero__profiles
     display: flex
     flex-wrap: wrap
-    gap: 0.25rem 1.25rem
-    margin: 1.25rem 0 0
+    gap: 0 1.25rem
+    margin: 0
     padding: 0
     list-style: none
 
@@ -106,93 +173,238 @@
         width: 16px
         height: 16px
 
-// The credentials panel: a raised card beside the pitch.
-.hero-panel
-    padding: clamp(1.5rem, 3vw, 2rem)
-    background: var(--landing-color-surface)
-    border: 1px solid var(--landing-color-border)
-    border-radius: var(--landing-radius-lg)
-    box-shadow: var(--landing-shadow)
+// Four pillars split by hairlines, as on the banner.
+.hero-pillars
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 1.5rem 0
+    margin: 0
+    padding: 0
+    list-style: none
     animation: hero-enter 520ms 120ms var(--landing-ease) both
 
     @media (prefers-reduced-motion: reduce)
         animation: none
 
-.hero-panel__status
-    display: inline-flex
+    @media (min-width: 640px)
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+
+.hero-pillars__item
+    display: flex
+    flex-direction: column
     align-items: center
-    gap: 0.6rem
-    margin: 0 0 1.5rem
-    padding: 0.375rem 0.75rem 0.375rem 0.625rem
-    font-size: 0.875rem
-    font-weight: 700
-    color: var(--landing-color-text)
-    background: var(--landing-color-surface-muted)
-    border-radius: 999px
+    padding-inline: 0.75rem
+    text-align: center
 
-.hero-panel__label
-    margin: 0 0 0.75rem
-    font-size: 0.75rem
-    font-weight: 700
-    letter-spacing: 0.12em
-    text-transform: uppercase
-    color: var(--landing-color-text-muted)
+    & + &
+        border-left: 1px solid var(--landing-color-border)
 
-.hero-panel__facts
+    // In two columns the third item starts a row, so it drops its divider.
+    @media (max-width: 639px)
+        &:nth-child(3)
+            border-left: 0
+
+.hero-pillars__icon
     display: grid
-    margin: 0 0 1.5rem
-
-.hero-panel__row
-    display: grid
-    grid-template-columns: 7.5rem minmax(0, 1fr)
-    gap: 0.75rem
-    padding-block: 0.625rem
-    border-top: 1px solid var(--landing-color-border)
-
-    &:last-child
-        border-bottom: 1px solid var(--landing-color-border)
-
-    dt
-        font-size: 0.875rem
-        color: var(--landing-color-text-muted)
-
-    dd
-        margin: 0
-        font-size: 0.9375rem
-        font-weight: 600
-
-.hero-panel__item
-    white-space: nowrap
-
-.hero-panel__credentials
-    display: grid
-    gap: 0.5rem
-    margin: 0
-    padding: 0
-    list-style: none
-
-    li
-        display: flex
-        align-items: flex-start
-        gap: 0.5rem
-        font-size: 0.9375rem
+    place-items: center
+    width: 2.75rem
+    height: 2.75rem
+    margin-bottom: 0.625rem
+    color: var(--landing-color-accent)
 
     svg
-        flex: none
-        width: 18px
-        height: 18px
-        margin-top: 0.15rem
-        color: var(--landing-color-accent)
+        width: 30px
+        height: 30px
+        stroke-width: 1.5
+
+.hero-pillars__title
+    margin: 0
+    font-size: 0.75rem
+    font-weight: 800
+    letter-spacing: 0.06em
+    text-transform: uppercase
+
+.hero-pillars__body
+    margin: 0.25rem 0 0
+    font-size: 0.8125rem
+    line-height: 1.4
+    color: var(--landing-color-text-muted)
+
+// The night image (one composition per breakpoint) fills the stage, with the stars over it and a scrim
+// in the band colour on top for text contrast: one even veil while the copy spans the width, then
+// strong behind the copy column and clear over the peaks from 1180px.
+// The photo's crop is shared with the star mask (hero-sky.sass), so the mask follows the ridge line:
+// --hero-photo-ratio is the image's height over its width, --hero-horizon the top of its highest peak.
+.hero__visual
+    --hero-photo-position: 50% 70%
+    --hero-photo-ratio: 16 / 9
+    --hero-horizon: 68%
+    --hero-scrim-strong: 72%
+    --hero-scrim-mid: 68%
+    --hero-scrim-even: 74%
+    position: absolute
+    z-index: 0
+    inset: 0
+    overflow: hidden
+    container-type: size
+    pointer-events: none
+
+    @media (min-width: 768px)
+        --hero-photo-ratio: 3 / 4
+        --hero-horizon: 55%
+
+    @media (min-width: 1180px)
+        --hero-photo-ratio: 9 / 16
+        --hero-horizon: 51%
+
+    &::after
+        content: ''
+        position: absolute
+        inset: 0
+        background: color-mix(in srgb, var(--hero-night) var(--hero-scrim-even), transparent)
+
+        @media (min-width: 1180px)
+            background: linear-gradient(to right, color-mix(in srgb, var(--hero-night) var(--hero-scrim-strong), transparent) 34%, color-mix(in srgb, var(--hero-night) var(--hero-scrim-mid), transparent) 56%, transparent 78%)
+
+    picture
+        display: contents
+
+.hero__photo
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: cover
+    object-position: var(--hero-photo-position)
+    // A soft fade into the stage colour at the bottom edge.
+    mask-image: linear-gradient(to top, transparent, #000 16%)
+    animation: hero-photo-enter 900ms 80ms var(--landing-ease) both
+
+    @media (prefers-reduced-motion: reduce)
+        animation: none
+
+// Parallax by depth. On scroll the text pulls ahead and fades a little while the mountains (and,
+// further back, the stars in hero-sky.sass) lag behind; every layer moves less than the scroll, so no
+// edge ever shows at the top. With a mouse each layer leans away from the pointer, the nearest most;
+// the mountains are scaled up slightly so their lean never shows an edge.
+@media (prefers-reduced-motion: no-preference)
+    .hero__inner
+        translate: calc(var(--hero-pointer-x) * -18px) calc(var(--hero-scroll) * -0.18px + var(--hero-pointer-y) * -10px)
+        opacity: max(0.4, 1 - var(--hero-scroll) / 900)
+
+    .hero__photo
+        translate: calc(var(--hero-pointer-x) * -12px) calc(var(--hero-scroll) * 0.35px + var(--hero-pointer-y) * -7px)
+        scale: 1.05
+        transform-origin: var(--hero-photo-position)
+
+// Motto and facts, on the plain page below the photo.
+.hero__footer
+    position: relative
+    z-index: 1
+    margin-top: clamp(2rem, 5vh, 3rem)
+
+.hero__motto
+    display: flex
+    align-items: center
+    justify-content: center
+    gap: 1.25rem
+    margin: 0
+    font-size: clamp(1rem, 1.6vw, 1.1875rem)
+    font-weight: 500
+    text-align: center
+
+    // Hairlines either side, only where the motto fits on one line.
+    @media (min-width: 1024px)
+        &::before,
+        &::after
+            content: ''
+            flex: 1 1 0
+            min-width: 2rem
+            height: 1px
+            background: var(--landing-color-border)
+
+.hero__motto-text
+    text-wrap: balance
+
+.hero__quote
+    font-family: var(--landing-font-heading)
+    font-size: 1.75em
+    font-weight: 800
+    line-height: 0
+    vertical-align: -0.3em
+    color: var(--landing-color-accent)
+
+    &:first-child
+        margin-right: 0.35em
+
+    &:last-child
+        margin-left: 0.3em
+
+.hero-facts
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: 1.25rem
+    margin: 2rem 0 0
+    padding-top: 1.75rem
+    border-top: 1px solid var(--landing-color-border)
+
+    @media (min-width: 640px)
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+
+    @media (min-width: 1180px)
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+        gap: 0
+
+.hero-facts__item
+    position: relative
+    padding-left: 2.75rem
+
+    @media (min-width: 1180px)
+        padding-inline: 3.5rem 1rem
+
+        & + &
+            border-left: 1px solid var(--landing-color-border)
+
+        &:first-child
+            padding-left: 2.75rem
+
+    dt
+        font-size: 0.75rem
+        font-weight: 800
+        letter-spacing: 0.08em
+        text-transform: uppercase
+
+    dd
+        margin: 0.125rem 0 0
+        font-size: 0.875rem
+        line-height: 1.5
+        color: var(--landing-color-text-muted)
+
+.hero-facts__icon
+    position: absolute
+    top: 0
+    left: 0
+    color: var(--landing-color-accent)
+
+    @media (min-width: 1180px)
+        .hero-facts__item + .hero-facts__item &
+            left: 1rem
+
+    svg
+        width: 28px
+        height: 28px
+        stroke-width: 1.5
+
+// Lines break between values first; a value longer than the column still wraps inside itself.
+.hero-facts__value
+    display: inline-block
 
 @media (max-width: 480px)
     .hero__kicker
         font-size: 0.6875rem
-        letter-spacing: 0.04em
-        border-radius: var(--landing-radius)
+        letter-spacing: 0.06em
+
+        &::before
+            display: none
 
     .hero__actions .landing-button
         width: 100%
-
-    .hero-panel__row
-        grid-template-columns: minmax(0, 1fr)
-        gap: 0.125rem

@@ -125,3 +125,78 @@ export const CheckIcon = (props: IconProps) => (
     <path d="m5 12.5 4.5 4.5L19 7.5" />
   </StrokeIcon>
 )
+
+export const CrownIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="m3 7 4.5 4L12 5l4.5 6L21 7l-2 11H5L3 7Z" />
+  </StrokeIcon>
+)
+
+export const BrainIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M12 5a3 3 0 0 0-5.8-1A3 3 0 0 0 4 8.5a3.5 3.5 0 0 0 .5 6.5A3 3 0 0 0 9 19.5a3 3 0 0 0 3-1.5Z" />
+    <path d="M12 5a3 3 0 0 1 5.8-1A3 3 0 0 1 20 8.5a3.5 3.5 0 0 1-.5 6.5 3 3 0 0 1-4.5 4.5 3 3 0 0 1-3-1.5Z" />
+    <path d="M12 5v13M8 9.5h2M14 9.5h2M8.5 14H10M14 14h1.5" />
+  </StrokeIcon>
+)
+
+export const BulbIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3Z" />
+  </StrokeIcon>
+)
+
+export const TargetIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <circle
+      cx="12"
+      cy="12"
+      r="9"
+    />
+    <circle
+      cx="12"
+      cy="12"
+      r="5"
+    />
+    <path d="M12 12 21 3M17 3h4v4" />
+  </StrokeIcon>
+)
+
+export const BriefcaseIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <rect
+      x="3"
+      y="7"
+      width="18"
+      height="13"
+      rx="2"
+    />
+    <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18" />
+  </StrokeIcon>
+)
+
+export const CloudIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M7 19a5 5 0 0 1-.8-9.9A6 6 0 0 1 17.7 8 4.5 4.5 0 0 1 17.5 19H7Z" />
+  </StrokeIcon>
+)
+
+export const ChipIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <rect
+      x="6"
+      y="6"
+      width="12"
+      height="12"
+      rx="2"
+    />
+    <path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+  </StrokeIcon>
+)
+
+export const ShieldCheckIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" />
+    <path d="m8.5 12 2.5 2.5 4.5-5" />
+  </StrokeIcon>
+)

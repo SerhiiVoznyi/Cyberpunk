@@ -32,7 +32,7 @@
       content="AI transformation that ships to production: strategy, AI-ready architecture on AWS and Azure, and AI-assisted engineering teams." />
     <meta
       property="og:image"
-      content="/assets/og/site-card.png" />
+      content="/assets/og/site-card.jpg" />
     <meta
       property="og:image:width"
       content="1200" />
@@ -41,7 +41,7 @@
       content="630" />
     <meta
       property="og:image:alt"
-      content="Serhii Voznyi, Principal AI-Driven Engineer: AI transformation that ships to production." />
+      content="AI Champion: driving impactful solutions with AI. A Claude Certified Solution Architect badge beside a climber on a summit above the clouds." />
     <meta
       name="twitter:card"
       content="summary_large_image" />
@@ -139,6 +139,28 @@
             root.setAttribute('data-landing-theme', 'serpent')
           } else {
             scheme = preset === 'light' || preset === 'dark' ? preset : system
+          }
+          // The home hero's night image, requested before the app bundle loads. Variants, widths and
+          // breakpoints match HERO.photo in src/apps/landing/content/home.ts.
+          if (location.pathname === '/') {
+            ;[
+              ['desktop', 2560, 3840, '(min-width: 1920px)'],
+              ['laptop', 1600, 2560, '(min-width: 1180px) and (max-width: 1919.98px)'],
+              ['tablet', 1280, 2048, '(min-width: 768px) and (max-width: 1179.98px)'],
+              ['phone', 960, 1440, '(max-width: 767.98px)'],
+            ].forEach(function (image) {
+              var file = function (width) {
+                return '/assets/brand/hero-night-' + image[0] + '-' + width + '.webp'
+              }
+              var link = document.createElement('link')
+              link.rel = 'preload'
+              link.as = 'image'
+              link.media = image[3]
+              link.setAttribute('imagesrcset', file(image[1]) + ' ' + image[1] + 'w, ' + file(image[2]) + ' ' + image[2] + 'w')
+              link.setAttribute('imagesizes', '100vw')
+              link.setAttribute('fetchpriority', 'high')
+              document.head.appendChild(link)
+            })
           }
         }
         root.setAttribute('data-mantine-color-scheme', scheme)

@@ -5,7 +5,7 @@ const EASE = 0.12
 /**
  * Feeds the hero's parallax: `--hero-scroll` (pixels scrolled into the hero, unitless) and
  * `--hero-pointer-x` / `--hero-pointer-y` (-1 to 1 from the hero's centre, eased toward the pointer).
- * The layers in home-hero.sass and hero-sky.sass turn them into offsets. Runs only while the hero is
+ * The star layers in hero-sky.sass turn them into offsets; the text and mountains stay still. Runs only while the hero is
  * on screen and motion is allowed; the pointer is followed only on devices that hover.
  */
 export const useHeroParallax = (ref: RefObject<HTMLElement | null>) => {

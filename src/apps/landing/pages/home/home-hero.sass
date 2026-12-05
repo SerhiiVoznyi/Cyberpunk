@@ -281,21 +281,6 @@
 
     @media (prefers-reduced-motion: reduce)
         animation: none
-
-// Parallax by depth. On scroll the text pulls ahead and fades a little while the mountains (and,
-// further back, the stars in hero-sky.sass) lag behind; every layer moves less than the scroll, so no
-// edge ever shows at the top. With a mouse each layer leans away from the pointer, the nearest most;
-// the mountains are scaled up slightly so their lean never shows an edge.
-@media (prefers-reduced-motion: no-preference)
-    .hero__inner
-        translate: calc(var(--hero-pointer-x) * -18px) calc(var(--hero-scroll) * -0.18px + var(--hero-pointer-y) * -10px)
-        opacity: max(0.4, 1 - var(--hero-scroll) / 900)
-
-    .hero__photo
-        translate: calc(var(--hero-pointer-x) * -12px) calc(var(--hero-scroll) * 0.35px + var(--hero-pointer-y) * -7px)
-        scale: 1.05
-        transform-origin: var(--hero-photo-position)
-
 // Motto and facts, on the plain page below the photo.
 .hero__footer
     position: relative

@@ -3,8 +3,8 @@ import './hero-sky.sass'
 import type { CSSProperties } from 'react'
 
 /**
- * The hero's night sky: three star layers at different depths, a few twinkling stars and passing
- * satellites. Stars are drawn here, not in the photo, so they stay sharp at any size and can move
+ * The hero's night sky: three star layers at different depths, twinkling stars, passing satellites
+ * and the odd shooting star. Stars are drawn here, not in the photo, so they stay sharp at any size and can move
  * on their own for the parallax. Positions come from a fixed seed, so every load draws the same sky.
  */
 
@@ -26,9 +26,9 @@ const LAYERS: readonly {
   count: number
   radius: [number, number]
 }[] = [
-  { depth: 'far', tile: 420, count: 110, radius: [0.35, 0.8] },
-  { depth: 'mid', tile: 640, count: 60, radius: [0.5, 1.15] },
-  { depth: 'near', tile: 920, count: 18, radius: [0.8, 1.7] },
+  { depth: 'far', tile: 420, count: 240, radius: [0.35, 0.8] },
+  { depth: 'mid', tile: 640, count: 130, radius: [0.5, 1.15] },
+  { depth: 'near', tile: 920, count: 34, radius: [0.8, 1.7] },
 ]
 
 const TINTS: readonly Tint[] = ['cool', 'cool', 'white', 'white', 'white', 'warm']
@@ -68,7 +68,7 @@ const drawLayer = (
 const STAR_LAYERS = LAYERS.map((layer, index) => drawLayer(layer, 7 + index * 31))
 
 const twinkleRandom = seeded(97)
-const TWINKLES = Array.from({ length: 12 }, () => ({
+const TWINKLES = Array.from({ length: 22 }, () => ({
   left: `${(twinkleRandom() * 100).toFixed(2)}%`,
   top: `${(twinkleRandom() * 100).toFixed(2)}%`,
   '--hero-twinkle-size': `${(1.6 + twinkleRandom() * 1.4).toFixed(2)}px`,
@@ -97,6 +97,28 @@ const SATELLITES = [
     '--hero-satellite-rise': '5vh',
   },
 ]
+
+/**
+ * Shooting stars: a short flight down and to the left, then a long wait. `angle` is the heading in
+ * degrees (0 points right, 90 down); the streak is drawn along it, head first.
+ */
+const METEORS = [
+  { left: 78, top: 8, angle: 152, distance: 300, duration: 9, delay: 2 },
+  { left: 92, top: 22, angle: 158, distance: 260, duration: 13, delay: 7 },
+  { left: 62, top: 4, angle: 148, distance: 340, duration: 17, delay: 12 },
+  { left: 85, top: 34, angle: 160, distance: 220, duration: 23, delay: 4 },
+].map(({ left, top, angle, distance, duration, delay }) => {
+  const radians = (angle * Math.PI) / 180
+  return {
+    left: `${left}%`,
+    top: `${top}%`,
+    '--hero-meteor-angle': `${angle}deg`,
+    '--hero-meteor-dx': `${(Math.cos(radians) * distance).toFixed(1)}px`,
+    '--hero-meteor-dy': `${(Math.sin(radians) * distance).toFixed(1)}px`,
+    '--hero-meteor-duration': `${duration}s`,
+    '--hero-meteor-delay': `${delay}s`,
+  }
+})
 
 export const HeroSky = () => (
   <div
@@ -144,6 +166,15 @@ export const HeroSky = () => (
           key={satellite.top}
           className="hero-sky__satellite"
           style={satellite as CSSProperties}
+        />
+      ))}
+    </div>
+    <div className="hero-sky__meteors">
+      {METEORS.map((meteor) => (
+        <span
+          key={`${meteor.left}-${meteor.top}`}
+          className="hero-sky__meteor"
+          style={meteor as CSSProperties}
         />
       ))}
     </div>

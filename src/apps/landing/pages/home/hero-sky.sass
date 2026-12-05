@@ -108,7 +108,59 @@
         translate: 102vw var(--hero-satellite-rise)
         opacity: 0
 
-// Parallax, fed by use-hero-parallax.ts (see home-hero.sass for the text and mountains).
+// Shooting stars: a streak with a bright head, rotated to its heading. Each flies for 6% of its cycle
+// (about half a second to a second and a half) and is out of sight the rest of the time. They sit
+// under the sky's horizon mask, so none crosses a mountain.
+.hero-sky__meteors
+    position: absolute
+    inset: 0
+
+.hero-sky__meteor
+    position: absolute
+    width: 140px
+    height: 1.5px
+    background: linear-gradient(to right, transparent, color-mix(in srgb, var(--landing-night-star-cool) 70%, transparent) 70%, var(--landing-night-star))
+    border-radius: 999px
+    transform-origin: 100% 50%
+    rotate: var(--hero-meteor-angle)
+    opacity: 0
+    animation: hero-meteor var(--hero-meteor-duration) cubic-bezier(0.3, 0, 0.7, 1) var(--hero-meteor-delay) infinite
+
+    &::after
+        content: ''
+        position: absolute
+        top: 50%
+        right: 0
+        width: 3px
+        height: 3px
+        background: var(--landing-night-star)
+        border-radius: 50%
+        box-shadow: 0 0 6px 2px color-mix(in srgb, var(--landing-night-star-cool) 70%, transparent)
+        translate: 0 -50%
+
+    @media (prefers-reduced-motion: reduce)
+        display: none
+
+@keyframes hero-meteor
+    0%
+        translate: 0 0
+        opacity: 0
+
+    1%
+        opacity: 1
+
+    5%
+        opacity: 0.9
+
+    6%
+        translate: var(--hero-meteor-dx) var(--hero-meteor-dy)
+        opacity: 0
+
+    100%
+        translate: var(--hero-meteor-dx) var(--hero-meteor-dy)
+        opacity: 0
+
+// Parallax, fed by use-hero-parallax.ts: only the stars move; the text and mountains stay still.
 @media (prefers-reduced-motion: no-preference)
     .hero-sky__layer
         translate: calc(var(--hero-pointer-x) * var(--hero-sky-lean) * -1) calc(var(--hero-scroll) * var(--hero-sky-depth) * 1px + var(--hero-pointer-y) * var(--hero-sky-lean) * -0.6)

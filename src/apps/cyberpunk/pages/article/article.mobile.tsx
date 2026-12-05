@@ -2,7 +2,7 @@ import './article.sass'
 import './article.mobile.sass'
 
 import { Suspense, use } from 'react'
-import { useParams } from 'react-router-dom'
+import { useHref, useParams } from 'react-router-dom'
 
 import { CyanPill, MobileHeader } from '@cyberpunk/components'
 import { readModePath } from '@cyberpunk/content/spreads'
@@ -37,6 +37,7 @@ const ArticleLoadingMobile = () => (
 
 const ArticleContentMobile = ({ slug }: { slug: string }) => {
   const post = use(fetchPost(slug))
+  const readModeHref = useHref(readModePath(slug))
   if (!post) return <SignalLostMobile />
 
   const { total } = getJournalManifest()
@@ -66,7 +67,7 @@ const ArticleContentMobile = ({ slug }: { slug: string }) => {
                 {post.readingMinutes} min read
               </p>
               <CyanPill
-                href={readModePath(slug)}
+                href={readModeHref}
                 newTab
                 icon="la-book-open">
                 Read mode

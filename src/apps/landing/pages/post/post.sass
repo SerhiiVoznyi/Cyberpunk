@@ -1,0 +1,128 @@
+.post
+    padding-top: clamp(1.25rem, 4vh, 2.5rem)
+    padding-bottom: 4rem
+
+.post__back
+    display: inline-flex
+    align-items: center
+    min-height: 44px
+    font-weight: 600
+    text-underline-offset: 0.2em
+
+.post__header
+    margin-top: 0.5rem
+
+.post__meta
+    margin: 0
+    font-size: 0.9375rem
+    color: var(--landing-color-text-muted)
+
+.post__title
+    margin: 0.5rem 0 0
+    font-family: var(--landing-font-heading)
+    font-size: clamp(2rem, 5vw, 3rem)
+    font-weight: 700
+    line-height: 1.12
+    letter-spacing: -0.02em
+    overflow-wrap: break-word
+
+.post__lead
+    margin: 1rem 0 0
+    font-size: 1.25rem
+    line-height: 1.55
+    color: var(--landing-color-text-muted)
+
+.post__tags
+    display: flex
+    flex-wrap: wrap
+    gap: 0.5rem
+    margin: 1.25rem 0 0
+    padding: 0
+    list-style: none
+
+.post__tag
+    display: inline-flex
+    align-items: center
+    min-height: 32px
+    padding: 0 0.75rem
+    font-size: 0.875rem
+    font-weight: 600
+    color: var(--landing-color-text)
+    text-decoration: none
+    border: 1px solid var(--landing-color-border)
+    border-radius: 999px
+
+    // A link chip keeps a 44px tap height without growing the visible pill.
+    &[href]
+        position: relative
+
+        &::after
+            content: ''
+            position: absolute
+            inset: -6px 0
+
+        &:hover
+            border-color: var(--landing-color-accent)
+
+// Covers vary in height; the box is reserved up front so the text below never jumps.
+.post__cover
+    display: block
+    width: 100%
+    aspect-ratio: 16 / 9
+    margin: 2rem 0
+    object-fit: cover
+    background: var(--landing-color-surface)
+    border-radius: var(--landing-radius)
+
+.post__edition
+    margin: 2.5rem 0 0
+    padding-top: 1.5rem
+    border-top: 1px solid var(--landing-color-border)
+
+.post__edition-link
+    display: inline-flex
+    align-items: center
+    gap: 0.35rem
+    min-height: 44px
+    font-weight: 600
+    text-underline-offset: 0.2em
+
+.post__pager
+    display: flex
+    flex-wrap: wrap
+    gap: 0.75rem
+    margin-top: 1.5rem
+
+.post__older
+    margin-left: auto
+
+.post__related
+    margin-top: 3rem
+
+.post__related-title
+    margin: 0 0 1rem
+    font-family: var(--landing-font-heading)
+    font-size: 1.5rem
+
+.post__related-list
+    display: grid
+    gap: 1rem
+    margin: 0
+    padding: 0
+    list-style: none
+
+.post--loading
+    display: grid
+    gap: 1rem
+
+.post__bar
+    height: 1rem
+    background: var(--landing-color-border)
+    border-radius: var(--landing-radius)
+
+    &--short
+        width: 30%
+
+    &--title
+        height: 2.5rem
+        width: 85%

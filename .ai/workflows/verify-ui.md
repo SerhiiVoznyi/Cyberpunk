@@ -1,6 +1,6 @@
 # Verify UI
 
-Run after any change to spreads, sheets, chrome, styles or effects.
+Run after any change to spreads, sheets, chrome, styles or effects (steps 1–8), to the landing page (steps 1, 9, 10), or to routing (steps 1, 10). The artbook lives under `/cyberpunk`, so every artbook URL below carries that prefix.
 
 1. **Static checks.** `npm run lint` (zero warnings), `npm run build`, and `npx prettier --check --end-of-line auto "src/**/*.{ts,tsx}"`.
 2. **Spread view at 1280×720.** For every affected spread, confirm that:
@@ -32,3 +32,14 @@ Run after any change to spreads, sheets, chrome, styles or effects.
    - With `prefers-reduced-motion: reduce` emulated, the turn collapses to a short fade and parallax is off.
    - With the power (FX) toggle on, grain, glitch, blur and tilt are off.
 8. **Clean up.** Clear `sv:*` localStorage keys and any device emulation you set, and remove temporary test files (for example test audio).
+9. **Landing page (`/`).**
+   - Check every preset in the Appearance popup (System with each system preference, Light, Dark, Serpent) at 1280×720, 375 and 360 wide. Also check Custom with extreme picks (white, black, mid-grey, all three colours the same). Reload after each choice: there must be no flash of another theme. A custom theme must survive a reload but not a new browser session.
+   - The popup works by keyboard: Tab reaches the checked theme, arrow keys change it, Escape closes the popup and focus returns to the Appearance button.
+   - No horizontal overflow; text contrast at least 4.5:1, measured in each theme separately; one `h1`; every control has an accessible name; targets at least 44×44px; Tab order follows the visual order with a visible focus outline.
+   - Under `prefers-reduced-motion: reduce` the hero entrance and hover motion are off.
+   - Walk sections 1–3 and 5–7 of the skill's [`quick-reference.md`](../skills/ui-ux-pro-max/references/quick-reference.md) (`pro-rules.md` is for native apps).
+   - Cyberpunk is untouched: `git diff --stat -- src/apps/cyberpunk` shows nothing from this change, and if shared code changed, the affected `/cyberpunk` routes look and behave as before ([app scope](../rules/app-scope.md)).
+10. **Routing, against `npm start` with reloads.**
+    - `/profile` → `/cyberpunk/profile`; `/games/<slug>` → `/cyberpunk/experience/games/<slug>`; `/Cyberpunk/blog` → `/cyberpunk/blog`; `/home` → `/`; `/blog/<slug>/read` → `/blog/<slug>` on the landing blog; an unknown path shows the landing not-found page, and an unknown post slug the "Post not found" page.
+    - Landing blog: "Load more" adds 12 and disappears at the end; a tag chip filters, `/blog?tag=<key>` deep-links, and Back undoes the filter; a post page links its tags, its newer/older posts, related posts and its artbook twin.
+    - Read mode links on journal cards and articles open `/cyberpunk/blog/<slug>/read`; the "Main site" link in the toolbar and phone drawer opens `/`; Back and Forward work across the two apps.

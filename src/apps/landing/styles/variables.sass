@@ -1,0 +1,86 @@
+// Semantic tokens for the landing page. Values follow design-system/landing/MASTER.md (light) and
+// the dark run recorded in .ai/rules/landing-design.md; components read only these names.
+:root
+    --landing-font-heading: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif
+    --landing-font-body: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif
+    --landing-font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace
+    --landing-measure: 42rem
+    --landing-wide: 56rem
+    --landing-max: 72rem
+    --landing-gutter: clamp(1.25rem, 5vw, 3rem)
+    --landing-section-space: clamp(4rem, 10vw, 7rem)
+    --landing-header-height: 4.5rem
+    --landing-radius: 0.5rem
+    --landing-radius-lg: 0.75rem
+    --landing-ease: cubic-bezier(0.2, 0.7, 0.2, 1)
+    --landing-duration: 200ms
+    // The footer's Cyberpunk edition strip borrows the artbook's palette and type; the same in every theme.
+    --landing-edition-void: #0a0a0b
+    --landing-edition-yellow: #fcee0a
+    --landing-edition-cyan: #00f0ff
+    --landing-edition-red: #ff003c
+    --landing-edition-paper-muted: #a9a59b
+    --landing-edition-font-display: 'Landing Edition Display', var(--landing-font-heading)
+    --landing-edition-font-mono: 'Landing Edition Mono', var(--landing-font-mono)
+
+:root[data-mantine-color-scheme='light']
+    color-scheme: light
+    --landing-color-bg: #f8fafc
+    --landing-color-surface: #ffffff
+    --landing-color-surface-muted: #e8ecf1
+    --landing-color-text: #0f172a
+    --landing-color-text-muted: #475569
+    --landing-color-border: #e2e8f0
+    --landing-color-accent: #0369a1
+    --landing-color-accent-hover: #075985
+    --landing-color-on-accent: #ffffff
+    --landing-color-focus: #0369a1
+    --landing-color-success: #16a34a
+    --landing-color-band: #0f172a
+    --landing-color-on-band: #f8fafc
+    --landing-color-band-muted: #cbd5e1
+    --landing-color-band-accent: #7dd3fc
+    --landing-color-band-border: #1e293b
+    --landing-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px rgb(15 23 42 / 0.06)
+
+:root[data-mantine-color-scheme='dark']
+    color-scheme: dark
+    --landing-color-bg: #0f172a
+    --landing-color-surface: #1e293b
+    --landing-color-surface-muted: #172033
+    --landing-color-text: #f8fafc
+    --landing-color-text-muted: #cbd5e1
+    --landing-color-border: #334155
+    --landing-color-accent: #38bdf8
+    --landing-color-accent-hover: #7dd3fc
+    --landing-color-on-accent: #0f172a
+    --landing-color-focus: #38bdf8
+    --landing-color-success: #22c55e
+    --landing-color-band: #020617
+    --landing-color-on-band: #f8fafc
+    --landing-color-band-muted: #cbd5e1
+    --landing-color-band-accent: #7dd3fc
+    --landing-color-band-border: #1e293b
+    --landing-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25)
+
+// Serpent: the logo's palette (see .ai/rules/landing-design.md). Runs on the dark Mantine scheme and
+// comes after the dark block, so it wins at equal specificity. A custom theme sets these inline instead.
+:root[data-landing-theme='serpent']
+    color-scheme: dark
+    --landing-color-bg: #10083b
+    --landing-color-surface: #260757
+    --landing-color-surface-muted: #1a0a4a
+    --landing-color-text: #e9e8ea
+    --landing-color-text-muted: #c4bcd6
+    --landing-color-border: #57228d
+    --landing-color-accent: #bd70e0
+    --landing-color-accent-hover: #d49aec
+    --landing-color-on-accent: #10083b
+    --landing-color-focus: #bd70e0
+    --landing-color-success: #659388
+    --landing-color-band: #0e2568
+    --landing-color-on-band: #e9e8ea
+    --landing-color-band-muted: #c7cde3
+    --landing-color-band-accent: #c688e2
+    --landing-color-band-border: #284b8b
+    --landing-shadow: 0 1px 2px rgb(16 8 59 / 0.4), 0 8px 24px rgb(16 8 59 / 0.35)

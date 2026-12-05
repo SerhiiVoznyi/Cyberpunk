@@ -1,0 +1,91 @@
+// Sticky bar across the full width; its row aligns with the home sections at --landing-max.
+.site-header
+    position: sticky
+    top: 0
+    z-index: 10
+    background: color-mix(in srgb, var(--landing-color-bg) 86%, transparent)
+    border-bottom: 1px solid var(--landing-color-border)
+    backdrop-filter: saturate(1.4) blur(12px)
+
+.site-header__row
+    display: flex
+    align-items: center
+    gap: 1rem
+    min-height: var(--landing-header-height)
+
+.site-header__mark
+    display: inline-flex
+    align-items: center
+    gap: 0.75rem
+    min-height: 44px
+    margin-right: auto
+    color: var(--landing-color-text)
+    text-decoration: none
+    border-radius: var(--landing-radius)
+
+// The serpent S; its white sticker outline reads on both themes.
+.site-header__logo
+    display: block
+    flex: none
+    width: 2.5rem
+    height: 2.5rem
+
+.site-header__name
+    font-weight: 700
+    letter-spacing: -0.01em
+    white-space: nowrap
+
+    // The section anchors need the room on tablets; the monogram and the link's label remain.
+    @media (min-width: 768px) and (max-width: 1023px)
+        display: none
+
+.site-header__links
+    display: flex
+    align-items: center
+    gap: 0.25rem
+    margin: 0
+    padding: 0
+    list-style: none
+
+.site-header__link
+    display: inline-flex
+    align-items: center
+    min-height: 44px
+    padding: 0 0.75rem
+    font-weight: 600
+    color: var(--landing-color-text-muted)
+    text-decoration: none
+    border-radius: var(--landing-radius)
+    transition: color var(--landing-duration) ease
+
+    &:hover,
+    &[aria-current]
+        color: var(--landing-color-text)
+
+    &[aria-current]
+        text-decoration: underline
+        text-decoration-color: var(--landing-color-accent)
+        text-decoration-thickness: 2px
+        text-underline-offset: 0.4em
+
+    @media (prefers-reduced-motion: reduce)
+        transition: none
+
+.site-header__actions
+    display: flex
+    align-items: center
+    gap: 0.5rem
+
+@media (max-width: 767px)
+    .site-header__item--section
+        display: none
+
+@media (max-width: 479px)
+    .site-header__name
+        display: none
+
+    .site-header__row
+        gap: 0.5rem
+
+    .site-header__link
+        padding: 0 0.5rem

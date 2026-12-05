@@ -1,0 +1,74 @@
+.post-card
+    position: relative
+    padding: 1.25rem 1.25rem 1.375rem
+    background: var(--landing-color-surface)
+    border: 1px solid var(--landing-color-border)
+    border-radius: var(--landing-radius)
+    transition: border-color var(--landing-duration) ease
+
+    &:hover
+        border-color: var(--landing-color-accent)
+
+    // The whole card is the title link's hit area; focus still outlines the card.
+    &:focus-within
+        outline: 2px solid var(--landing-color-focus)
+        outline-offset: 3px
+
+    @media (prefers-reduced-motion: reduce)
+        transition: none
+
+.post-card__meta
+    margin: 0
+    font-size: 0.875rem
+    color: var(--landing-color-text-muted)
+
+.post-card__title
+    margin: 0.375rem 0 0
+    font-family: var(--landing-font-heading)
+    font-size: 1.25rem
+    font-weight: 700
+    line-height: 1.3
+
+.post-card__link
+    color: var(--landing-color-text)
+    text-decoration: none
+
+    &::after
+        content: ''
+        position: absolute
+        inset: 0
+
+    &:focus-visible
+        outline: none
+
+.post-card__summary
+    margin: 0.5rem 0 0
+    color: var(--landing-color-text-muted)
+
+.post-card__tags
+    display: flex
+    flex-wrap: wrap
+    gap: 0.375rem
+    margin: 0.875rem 0 0
+    padding: 0
+    list-style: none
+
+    li
+        padding: 0.125rem 0.5rem
+        font-size: 0.8125rem
+        font-weight: 600
+        color: var(--landing-color-text-muted)
+        border: 1px solid var(--landing-color-border)
+        border-radius: 999px
+
+.post-card--skeleton
+    display: grid
+    gap: 0.75rem
+
+.post-card__bar
+    height: 0.875rem
+    background: var(--landing-color-border)
+    border-radius: var(--landing-radius)
+
+    &--short
+        width: 40%

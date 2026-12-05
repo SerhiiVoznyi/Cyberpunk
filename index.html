@@ -5,29 +5,43 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Serhii Voznyi — Lead Software Engineer</title>
+    <title>Serhii Voznyi — Principal AI-Driven Engineer</title>
     <meta
       name="description"
-      content="Serhii Voznyi — Lead Software Engineer and .NET / AWS architect. Notes on distributed systems, cloud architecture and engineering leadership." />
+      content="Serhii Voznyi — principal AI-driven engineer helping businesses with AI transformation: strategy, AI-ready architecture on AWS and Azure, and AI-assisted engineering teams." />
     <meta
       name="theme-color"
-      content="#0a0a0b" />
+      media="(prefers-color-scheme: light)"
+      content="#f8fafc" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#0f172a" />
     <meta
       name="color-scheme"
-      content="dark" />
+      content="light dark" />
 
     <meta
       property="og:type"
       content="website" />
     <meta
       property="og:title"
-      content="Serhii Voznyi — Lead Software Engineer" />
+      content="Serhii Voznyi — Principal AI-Driven Engineer" />
     <meta
       property="og:description"
-      content="Distributed systems, cloud architecture and engineering leadership, filed as an artbook." />
+      content="AI transformation that ships to production: strategy, AI-ready architecture on AWS and Azure, and AI-assisted engineering teams." />
     <meta
       property="og:image"
-      content="/assets/art/og-cover.jpg" />
+      content="/assets/og/site-card.png" />
+    <meta
+      property="og:image:width"
+      content="1200" />
+    <meta
+      property="og:image:height"
+      content="630" />
+    <meta
+      property="og:image:alt"
+      content="Serhii Voznyi, Principal AI-Driven Engineer: AI transformation that ships to production." />
     <meta
       name="twitter:card"
       content="summary_large_image" />
@@ -63,25 +77,87 @@
       rel="stylesheet"
       type="text/css"
       href="/assets/fonts/line-awesome/css/line-awesome.min.css" />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="/assets/fonts/chakra-petch/chakra-petch-latin-700-normal.woff2"
-      crossorigin />
+    <style>
+      html[data-mantine-color-scheme='light'] {
+        background: #f8fafc;
+      }
+      html[data-mantine-color-scheme='dark'] {
+        background: #0f172a;
+      }
+      html[data-landing-theme='serpent'] {
+        background: #10083b;
+      }
+      html[data-app='cyberpunk'] {
+        background: #0a0a0b;
+      }
+    </style>
 
     <script>
       ;(function () {
         var redirect = sessionStorage.getItem('sv:redirect')
-        if (!redirect) return
-        sessionStorage.removeItem('sv:redirect')
-        if (redirect !== location.pathname) history.replaceState(null, '', redirect)
+        if (redirect) {
+          sessionStorage.removeItem('sv:redirect')
+          if (redirect !== location.pathname) history.replaceState(null, '', redirect)
+        }
+
+        // Paint the right scheme before the app loads: the artbook is always dark. The landing page
+        // applies a custom theme active this session, else the stored preset, else the system.
+        // Keys and values match src/apps/landing/lib/theme/.
+        var root = document.documentElement
+        var artbook = /^\/cyberpunk(\/|$)/i.test(location.pathname)
+        var scheme = 'dark'
+        if (artbook) {
+          root.setAttribute('data-app', 'cyberpunk')
+        } else {
+          var preset = null
+          var custom = null
+          try {
+            preset =
+              localStorage.getItem('landing-theme') ||
+              localStorage.getItem('mantine-color-scheme-value')
+          } catch (error) {}
+          try {
+            custom = JSON.parse(sessionStorage.getItem('landing-theme-custom') || 'null')
+          } catch (error) {}
+          var system = matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light'
+          if (
+            custom &&
+            custom.active === true &&
+            custom.tokens &&
+            (custom.scheme === 'light' || custom.scheme === 'dark')
+          ) {
+            scheme = custom.scheme
+            root.setAttribute('data-landing-theme', 'custom')
+            for (var name in custom.tokens) {
+              if (/^--landing-/.test(name))
+                root.style.setProperty(name, String(custom.tokens[name]))
+            }
+            root.style.backgroundColor = String(custom.tokens['--landing-color-bg'] || '')
+          } else if (preset === 'serpent') {
+            root.setAttribute('data-landing-theme', 'serpent')
+          } else {
+            scheme = preset === 'light' || preset === 'dark' ? preset : system
+          }
+        }
+        root.setAttribute('data-mantine-color-scheme', scheme)
+
+        if (artbook) {
+          var font = document.createElement('link')
+          font.rel = 'preload'
+          font.as = 'font'
+          font.type = 'font/woff2'
+          font.href = '/assets/fonts/chakra-petch/chakra-petch-latin-700-normal.woff2'
+          font.crossOrigin = ''
+          document.head.appendChild(font)
+        }
       })()
     </script>
   </head>
   <body>
     <noscript
-      >Serhii Voznyi — Lead Software Engineer. This site needs JavaScript to
+      >Serhii Voznyi — Principal AI-Driven Engineer. This site needs JavaScript to
       render.</noscript
     >
     <div id="root"></div>

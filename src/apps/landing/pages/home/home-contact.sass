@@ -1,0 +1,71 @@
+// The closing call to action on the navy band; a faint accent glow ties it back to the hero.
+.contact
+    position: relative
+    isolation: isolate
+    overflow: hidden
+
+    &::after
+        content: ''
+        position: absolute
+        inset: 0
+        z-index: -1
+        background: radial-gradient(36rem 24rem at 100% 100%, color-mix(in srgb, var(--landing-color-band-accent) 14%, transparent), transparent 70%)
+        pointer-events: none
+
+.contact__inner
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: 2.5rem 4rem
+    align-items: center
+
+    @media (min-width: 1024px)
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr)
+
+.contact__statement
+    max-width: var(--landing-measure)
+    margin: 1.25rem 0 0
+    font-size: 1.1875rem
+    font-weight: 600
+    color: var(--landing-color-on-band)
+
+.contact__invitation
+    max-width: var(--landing-measure)
+    margin: 0.75rem 0 0
+    font-size: 1.0625rem
+    color: var(--landing-color-band-muted)
+
+.contact__actions
+    display: grid
+    gap: 1rem
+    justify-items: start
+    padding: clamp(1.5rem, 3vw, 2rem)
+    border: 1px solid var(--landing-color-band-border)
+    border-radius: var(--landing-radius-lg)
+    background: color-mix(in srgb, var(--landing-color-on-band) 4%, transparent)
+
+    > .landing-button
+        width: 100%
+
+.contact__status
+    display: inline-flex
+    align-items: center
+    gap: 0.6rem
+    margin: 0
+    font-size: 0.875rem
+    font-weight: 700
+
+.contact__profiles
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 0.75rem
+    width: 100%
+
+.contact__email
+    margin: 0
+    font-size: 0.9375rem
+    color: var(--landing-color-band-muted)
+    overflow-wrap: anywhere
+
+    a
+        font-weight: 600
+        text-underline-offset: 0.2em

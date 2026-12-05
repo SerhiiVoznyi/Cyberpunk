@@ -1,0 +1,44 @@
+# Home Page Overrides
+
+> **PROJECT:** Landing
+> **Generated:** 2026-12-05 13:16:14, then verified by hand
+> **Page Type:** Landing / Marketing (B2B service)
+
+> ⚠️ **IMPORTANT:** Rules in this file **override** the Master file (`design-system/landing/MASTER.md`).
+> Only deviations from the Master are documented here. For all other rules, refer to the Master.
+
+The generated overrides read the query's "AI transformation" as an AI chat product (voice UI, streamed responses, "Regenerate" buttons) and forced an 800px single column. Those rows did not fit a B2B service page and were replaced with the verified rules below.
+
+---
+
+## Page-Specific Rules
+
+### Layout Overrides
+
+- **Max Width:** 72rem (`--landing-max`) for sections; text blocks keep the 42rem reading measure
+- **Layout:** Multi-column from 1024px (hero plus credentials panel, card grids, horizontal stepper); single column below 768px
+- **Sections:** Hero (mission and credibility) > Proof (attributed metrics) > Services > Selected work > Approach > Writing > Contact
+
+### Spacing Overrides
+
+- **Content Density:** Low; section padding `clamp(4rem, 10vw, 7rem)`
+
+### Typography Overrides
+
+- Metrics use tabular numerals (`--landing-font-mono` stack)
+
+### Color Overrides
+
+- Proof and contact bands use the navy band tokens (`--landing-color-band`, `--landing-color-on-band`); the accent stays reserved for calls to action and links
+
+### Component Overrides
+
+- Never present results as guarantees: every metric carries its source line
+- No logo carousel (client names are under NDA); proof is metrics, case studies and credentials
+
+---
+
+## Page-Specific Components
+
+- Availability and credentials panel in the hero
+- Metric grid, service cards, case-study cards with stack chips, numbered stepper, contact band

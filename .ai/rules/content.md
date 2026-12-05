@@ -2,17 +2,20 @@
 
 ## Copy
 
-- Profile facts (name, role, location, experience, focus, stack, links) come only from `src/apps/cyberpunk/content/profile.ts`; employers, projects and metrics from `src/apps/cyberpunk/content/career.ts`. Do not invent biography, employers, metrics or quotes; if copy needs a fact that is not there, ask.
+- Profile facts both apps show (name, role, title, location, experience, summary, availability, links) come only from `src/shared/profile.ts`. The artbook's `src/apps/cyberpunk/content/profile.ts` spreads them and adds artbook-only fields (handle, about, focus, stack, glance and the rest); employers, projects and metrics come from `src/apps/cyberpunk/content/career.ts`. Do not invent biography, employers, metrics or quotes; if copy needs a fact that is not there, ask.
+- Landing page phrasing (hero labels, calls to action) lives in `src/apps/landing/content/`; the facts it shows still come from `src/shared/profile.ts`.
+- The landing page's proof (metrics, credentials, NDA-safe case studies) comes from `src/shared/track-record.ts`, copied from the artbook's `career.ts` and `profile.ts`, which keep their own copies. When a fact changes, change both. Case studies there are described by domain only: no employer or customer names, and no corp aliases.
+- After changing the shared role or headline, rerun `node scripts/og-card.mjs` so the link-preview card matches.
 - **Company names are under NDA.** Real employer and customer names, client contact names, office addresses and client-identifying project codenames never enter the repository — not in code, comments, posts, commit messages or alt text. Use the Cyberpunk 2077 corp aliases in `src/apps/cyberpunk/content/corps.ts` and always render them through `CorpName` (marker plus NDA tooltip); any sheet that shows a corp name also renders `NdaNote`. Everything else in the career data is real and stays accurate.
 - Blog posts are written in Serhii's voice and are his to approve. Agents may draft posts on request but must say they are drafts.
 
 ## Blog posts
 
-- One file per post in `src/apps/cyberpunk/content/posts/`, kebab-case name, frontmatter with `title`, `date` (ISO), `summary`, `tags` (lowercase), optional `slug`, `cover`, `altCover`, `draft`.
+- One file per post in `src/shared/content/posts/`, kebab-case name. Every post appears in both apps: the landing blog (`/blog/<slug>`) and the artbook Journal (`/cyberpunk/blog/<slug>`). Each post has frontmatter with `title`, `date` (ISO), `summary`, `tags` (lowercase), optional `slug`, `cover`, `altCover`, `draft`.
 - `cover` is the article plate (WebP). Optional `altCover` is card-only art on journal / related plates; when set, cards prefer it over `cover` (GIF allowed for motion).
-- Posts are compiled at build time by `plugins/journal.ts`, never bundled: the bundle carries only a small manifest (`virtual:journal-manifest`), and everything else is static JSON under `/journal/` (24-entry index, tag and month pages, one file per entry with its html and neighbours, search shards). Client code reads it through the async, cached API in `src/apps/cyberpunk/services/posts/posts.service.ts`; do not import markdown into the client.
+- Posts are compiled at build time by `plugins/journal.ts`, never bundled: the bundle carries only a small manifest (`virtual:journal-manifest`), and everything else is static JSON under `/journal/` (24-entry index, tag and month pages, one file per entry with its html and neighbours, search shards). Client code reads it through the async, cached API in `src/shared/posts/posts.service.ts` (imported from the `@/shared/posts` barrel); do not import markdown, `frontmatter.ts` or `markdown.ts` into the client.
 - `JOURNAL_FIXTURES=<n> npm run build -- --outDir dist-fixtures` adds `n` synthetic entries for load testing. Never deploy that output or commit generated fixtures; delete `dist-fixtures` afterwards.
-- Start sections at `##`; the renderer shifts post headings below the sheet's `h2`.
+- Start sections at `##`; the renderer compiles them as `h3`, below the artbook sheet's `h2`. The landing post page shifts them back to `h2` under its `h1` with `shiftHeadings`.
 - Post HTML is rendered without sanitizing because posts are first-party repository content. Never route user-supplied or remote markdown through `renderMarkdown`.
 - Use `draft: true` for unfinished posts; drafts are hidden in production builds.
 

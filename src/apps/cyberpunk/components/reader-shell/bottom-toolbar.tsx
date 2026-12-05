@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { NETWATCH } from '@cyberpunk/content/netwatch'
 import { useSpreadNavigation } from '@cyberpunk/lib/reader'
 
+import { HudLink } from '../hud-button/hud-button'
 import { SoundtrackControls } from './soundtrack-controls'
 import { SpreadCounter } from './spread-counter'
 import { ViewModeToggle } from './view-mode-toggle'
@@ -24,6 +25,11 @@ export const BottomToolbar = () => {
         <ViewModeToggle />
         <SoundtrackControls />
         <ZoomControls />
+        <HudLink
+          href="/"
+          icon="la-sign-out-alt"
+          label="Main site"
+        />
       </div>
     </footer>
   )

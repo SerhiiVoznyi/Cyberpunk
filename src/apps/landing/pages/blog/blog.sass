@@ -1,0 +1,52 @@
+.blog
+    padding-top: clamp(1.5rem, 5vh, 3.5rem)
+    padding-bottom: 4rem
+
+.blog__header
+    max-width: var(--landing-measure)
+    margin-bottom: 2rem
+
+.blog__title
+    margin: 0
+    font-family: var(--landing-font-heading)
+    font-size: clamp(2.25rem, 5vw, 3.25rem)
+    font-weight: 700
+    line-height: 1.1
+    letter-spacing: -0.02em
+
+.blog__intro
+    margin: 0.75rem 0 0
+    font-size: 1.125rem
+    color: var(--landing-color-text-muted)
+
+.blog__list
+    display: grid
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr))
+    gap: 1rem
+    margin: 2rem 0 0
+    padding: 0
+    list-style: none
+
+.blog__more
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    justify-content: space-between
+    gap: 1rem
+    margin-top: 2rem
+
+.blog__status
+    margin: 0
+    color: var(--landing-color-text-muted)
+
+.blog__empty
+    display: grid
+    justify-items: start
+    gap: 1rem
+    margin-top: 2rem
+    padding: 1.5rem
+    border: 1px dashed var(--landing-color-border)
+    border-radius: var(--landing-radius)
+
+    p
+        margin: 0

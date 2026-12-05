@@ -1,0 +1,39 @@
+// Floating bottom-right; `visibility` takes it out of the tab order and the accessibility tree while hidden.
+.back-to-top
+    position: fixed
+    right: max(1rem, env(safe-area-inset-right))
+    bottom: max(1rem, env(safe-area-inset-bottom))
+    z-index: 20
+    display: grid
+    place-items: center
+    width: 48px
+    height: 48px
+    padding: 0
+    color: var(--landing-color-text)
+    background: var(--landing-color-surface)
+    border: 1px solid var(--landing-color-border)
+    border-radius: 999px
+    box-shadow: var(--landing-shadow)
+    cursor: pointer
+
+    &:hover
+        color: var(--landing-color-accent)
+        border-color: var(--landing-color-accent)
+
+    &[data-visible='false']
+        visibility: hidden
+        opacity: 0
+
+@media (prefers-reduced-motion: no-preference)
+    .back-to-top
+        transition: color var(--landing-duration) var(--landing-ease), border-color var(--landing-duration) var(--landing-ease), opacity var(--landing-duration) var(--landing-ease), transform var(--landing-duration) var(--landing-ease), visibility 0s linear 0s
+
+        svg
+            transition: transform var(--landing-duration) var(--landing-ease)
+
+        &:hover svg
+            transform: translateY(-2px)
+
+        &[data-visible='false']
+            transform: translateY(0.75rem)
+            transition: opacity var(--landing-duration) var(--landing-ease), transform var(--landing-duration) var(--landing-ease), visibility 0s linear var(--landing-duration)

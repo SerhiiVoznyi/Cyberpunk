@@ -4,29 +4,23 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Plugin } from 'vite'
 
-import {
-  type FrontmatterValue,
-  parseFrontmatter,
-} from '../src/apps/cyberpunk/services/posts/frontmatter'
-import {
-  estimateReadingMinutes,
-  renderMarkdown,
-} from '../src/apps/cyberpunk/services/posts/markdown'
+import { type FrontmatterValue, parseFrontmatter } from '../src/shared/posts/frontmatter'
+import { estimateReadingMinutes, renderMarkdown } from '../src/shared/posts/markdown'
 import type {
   JournalManifest,
   MonthEntry,
   PostDetail,
   PostSummary,
   TagEntry,
-} from '../src/apps/cyberpunk/services/posts/posts.types'
+} from '../src/shared/posts/posts.types'
 import {
   shardOf,
   tagToken,
   TOKEN_POSITION_CAP,
   tokenize,
-} from '../src/apps/cyberpunk/services/posts/search-tokens'
+} from '../src/shared/posts/search-tokens'
 
-const POSTS_DIR = 'src/apps/cyberpunk/content/posts'
+const POSTS_DIR = 'src/shared/content/posts'
 const VIRTUAL_ID = 'virtual:journal-manifest'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`
 const ROUTE = '/journal/'

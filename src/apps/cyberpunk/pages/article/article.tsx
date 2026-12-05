@@ -1,7 +1,7 @@
 import './article.sass'
 
 import { Suspense, use } from 'react'
-import { useParams } from 'react-router-dom'
+import { useHref, useParams } from 'react-router-dom'
 
 import { BackToMap, CyanPill, DisplayTitle } from '@cyberpunk/components'
 import { readModePath } from '@cyberpunk/content/spreads'
@@ -45,6 +45,7 @@ const ArticleLoading = () => (
 
 const ArticleContent = ({ slug }: { slug: string }) => {
   const post = use(fetchPost(slug))
+  const readModeHref = useHref(readModePath(slug))
   if (!post) return <SignalLostPage />
 
   const { total } = getJournalManifest()
@@ -74,7 +75,7 @@ const ArticleContent = ({ slug }: { slug: string }) => {
           />
           <span className="article__read">
             <CyanPill
-              href={readModePath(slug)}
+              href={readModeHref}
               newTab
               icon="la-book-open">
               Read mode

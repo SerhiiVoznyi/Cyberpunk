@@ -1,6 +1,8 @@
-# Design system
+# Design system (Cyberpunk artbook)
 
-The site is a Cyberpunk 2077 artbook reader drawn as a comic: dark-first, hard-edged, inked paper over neon city art. New UI must read as part of that book, not as a generic web app.
+Scope: the artbook app in `src/apps/cyberpunk/`, mounted at `/cyberpunk`. The landing page at `/` has its own rule, [`landing-design.md`](landing-design.md); nothing here applies to it. Change the artbook only when the user directly asks for it ([`app-scope.md`](app-scope.md)). The UI/UX catalog's styles, palettes and fonts never apply here; only its UX and accessibility rules may ([`ui-ux`](../skills/ui-ux/SKILL.md)).
+
+The artbook is a Cyberpunk 2077 artbook reader drawn as a comic: dark-first, hard-edged, inked paper over neon city art. New artbook UI must read as part of that book, not as a generic web app.
 
 ## Visual language
 
@@ -9,7 +11,7 @@ The site is a Cyberpunk 2077 artbook reader drawn as a comic: dark-first, hard-e
 - **Shapes** — hard corners only (`defaultRadius: 0`). Use `notch-corner` / `notch-corner-right` for chopped corners, `hazard-stripe` for rules, `ink-edge` or drop-shadow offsets for lifted sheets. No rounded cards or soft gradient "glass" surfaces.
 - **Sheet treatments** — `paper` (bone stock, ink text), `ink` (dark HUD panel, cyan hairline), `yellow` (yellow stock, ink text). Edges: `clean`, `torn`, `notched`.
 - **Art** — full-bleed plates sit at the back of a spread; text placed over art needs a dark backing panel (`rgba(10, 10, 11, 0.8)` plus a yellow edge rule) to keep contrast.
-- **No light theme.** The aesthetic is dark by design; do not add a color-scheme toggle.
+- **No light theme in the artbook.** The aesthetic is dark by design; do not add a color-scheme toggle to it. (The landing page has two themes; that is its own rule.)
 - **Labels** — navigation uses plain, self-explanatory names (Map, Profile, Experience, Journal, Contact, Signal Lost; sections are "chapters"). Thematic flavor lives in kickers and copy, never in the names people navigate by. URLs stay conventional (`/blog`).
 
 ## Chapter themes
@@ -33,5 +35,5 @@ Collection chapters may carry their own visual world, set by `Shelf.theme` and s
 ## Accessibility floor
 
 - Yellow, cyan and paper-on-ink combinations are chosen for contrast; do not place yellow text directly on light or yellow art.
-- Every icon-only control uses `HudButton` (accessible name + tooltip on hover and focus). Toggles use `pressed` with a constant label.
+- Every icon-only control uses `HudButton` (accessible name + tooltip on hover and focus). Toggles use `pressed` with a constant label. An icon-only link to a document outside the artbook's router (such as the "Main site" exit to `/`) uses `HudLink`, its anchor twin.
 - Visible focus is the cyan outline from `base.sass`; do not remove it except on programmatically focused headings.

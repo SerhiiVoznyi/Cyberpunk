@@ -15,7 +15,7 @@ import { useSpreadNavigation } from '@cyberpunk/lib/reader'
 
 import { DisplayTitle } from '../display-title/display-title'
 import { FxToggle } from '../fx-toggle/fx-toggle'
-import { HudButton } from '../hud-button/hud-button'
+import { HudButton, HudLink } from '../hud-button/hud-button'
 import { SiteMapList } from './site-map-list'
 import { SoundtrackControls } from './soundtrack-controls'
 import { SpreadCounter } from './spread-counter'
@@ -88,6 +88,11 @@ export const NavDrawer = () => {
               />
             </Link>
             <FxToggle />
+            <HudLink
+              href="/"
+              icon="la-sign-out-alt"
+              label="Main site"
+            />
             <HudButton
               icon="la-times"
               label="Close navigation"

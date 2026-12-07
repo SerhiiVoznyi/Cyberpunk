@@ -11,6 +11,7 @@
   "include": [
     "vite.config.ts",
     "plugins",
+    "src/shared/profile.ts",
     "src/shared/posts/frontmatter.ts",
     "src/shared/posts/markdown.ts",
     "src/shared/posts/posts.types.ts",

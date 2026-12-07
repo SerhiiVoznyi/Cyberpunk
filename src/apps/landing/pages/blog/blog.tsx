@@ -11,6 +11,7 @@ import {
   type TagEntry,
 } from '@/shared/posts'
 import { ErrorBoundary } from '@landing/components/error-boundary/error-boundary'
+import { useCanonical } from '@landing/components/page-meta/use-canonical'
 import { useMetaDescription } from '@landing/components/page-meta/use-meta-description'
 import { PageShell } from '@landing/components/page-shell/page-shell'
 import { PostCard, PostCardSkeleton } from '@landing/components/post-card/post-card'
@@ -132,6 +133,7 @@ export const BlogPage = () => {
   const tag = params.get('tag')
   const chips = chipsFor(tag)
   useMetaDescription(BLOG.description)
+  useCanonical('/blog')
 
   // Each choice is a history entry, so Back undoes a filter step.
   const select: SelectTag = (key) => setParams(key ? { tag: key } : {})

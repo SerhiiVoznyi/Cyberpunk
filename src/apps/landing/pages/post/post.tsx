@@ -11,6 +11,7 @@ import {
 } from '@/shared/posts'
 import { ErrorBoundary } from '@landing/components/error-boundary/error-boundary'
 import { ArrowRightIcon } from '@landing/components/icons/icons'
+import { useCanonical } from '@landing/components/page-meta/use-canonical'
 import { useMetaDescription } from '@landing/components/page-meta/use-meta-description'
 import { PageShell } from '@landing/components/page-shell/page-shell'
 import { PostCard } from '@landing/components/post-card/post-card'
@@ -64,9 +65,10 @@ const TagLinks = ({ tags }: { tags: readonly string[] }) => {
   )
 }
 
-// A component, so the hook runs only once the post (and its summary) has loaded.
-const PostDescription = ({ summary }: { summary: string }) => {
+// A component, so the hooks run only once the post (and its summary) has loaded.
+const PostMeta = ({ slug, summary }: { slug: string; summary: string }) => {
   useMetaDescription(summary)
+  useCanonical(postPath(slug))
   return null
 }
 
@@ -108,7 +110,10 @@ const PostContent = ({ slug }: { slug: string }) => {
   return (
     <article className="post landing-column">
       <title>{`${post.title} — Serhii Voznyi`}</title>
-      <PostDescription summary={post.summary} />
+      <PostMeta
+        slug={post.slug}
+        summary={post.summary}
+      />
       <Link
         to="/blog"
         className="post__back">

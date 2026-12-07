@@ -53,6 +53,7 @@ design-system/**/preview.html
 # Misc
 *.tgz
 *.zip
+!public/downloads/*.zip
 
 # Optional: Docker
 docker-compose.override.yml

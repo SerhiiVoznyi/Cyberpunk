@@ -3,9 +3,10 @@ import { defineConfig } from 'vite'
 
 import { clientAddress } from './plugins/client-address'
 import { journal } from './plugins/journal'
+import { siteIndex } from './plugins/site-index'
 
 const config = defineConfig({
-  plugins: [react(), journal(), clientAddress()],
+  plugins: [react(), journal(), siteIndex(), clientAddress()],
   resolve: {
     tsconfigPaths: true,
   },

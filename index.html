@@ -21,9 +21,24 @@
       name="color-scheme"
       content="light dark" />
 
+    <link
+      rel="canonical"
+      href="https://serhiivoznyi.com/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="/llms.txt"
+      title="Site guide for language models" />
+
     <meta
       property="og:type"
       content="website" />
+    <meta
+      property="og:site_name"
+      content="Serhii Voznyi" />
+    <meta
+      property="og:url"
+      content="https://serhiivoznyi.com/" />
     <meta
       property="og:title"
       content="Serhii Voznyi — Principal AI-Driven Engineer" />
@@ -32,7 +47,7 @@
       content="AI transformation that ships to production: strategy, AI-ready architecture on AWS and Azure, and AI-assisted engineering teams." />
     <meta
       property="og:image"
-      content="/assets/og/site-card.jpg" />
+      content="https://serhiivoznyi.com/assets/og/site-card.jpg" />
     <meta
       property="og:image:width"
       content="1200" />
@@ -45,6 +60,54 @@
     <meta
       name="twitter:card"
       content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://serhiivoznyi.com/#website",
+            "url": "https://serhiivoznyi.com/",
+            "name": "Serhii Voznyi",
+            "description": "Serhii Voznyi — principal AI-driven engineer helping businesses with AI transformation: strategy, AI-ready architecture on AWS and Azure, and AI-assisted engineering teams.",
+            "inLanguage": "en",
+            "author": { "@id": "https://serhiivoznyi.com/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://serhiivoznyi.com/#person",
+            "name": "Serhii Voznyi",
+            "givenName": "Serhii",
+            "familyName": "Voznyi",
+            "jobTitle": "Principal AI-Driven Engineer",
+            "url": "https://serhiivoznyi.com/",
+            "image": "https://serhiivoznyi.com/assets/og/site-card.jpg",
+            "email": "mailto:serhiivoznyi@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Wrocław",
+              "addressCountry": "PL"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/in/serhii-voznyi/",
+              "https://github.com/SerhiiVoznyi",
+              "https://t.me/serhii_voznyi"
+            ],
+            "knowsAbout": [
+              "AI transformation",
+              "AI adoption strategy",
+              "AI-assisted software engineering",
+              "Software architecture",
+              "Amazon Web Services",
+              "Microsoft Azure",
+              ".NET",
+              "Fintech and banking"
+            ]
+          }
+        ]
+      }
+    </script>
 
     <link
       rel="icon"
@@ -104,6 +167,11 @@
         // applies a custom theme active this session, else the stored preset, else the system.
         // Keys and values match src/apps/landing/lib/theme/.
         var root = document.documentElement
+        // Each page is its own canonical URL; the landing pages refine it with useCanonical.
+        var canonical = document.querySelector('link[rel="canonical"]')
+        if (canonical) {
+          canonical.href = 'https://serhiivoznyi.com' + location.pathname.replace(/(.)\/+$/, '$1')
+        }
         var artbook = /^\/cyberpunk(\/|$)/i.test(location.pathname)
         var scheme = 'dark'
         if (artbook) {
@@ -201,10 +269,25 @@
     </script>
   </head>
   <body>
-    <noscript
-      >Serhii Voznyi — Principal AI-Driven Engineer. This site needs JavaScript to
-      render.</noscript
-    >
+    <noscript>
+      <h1>Serhii Voznyi — Principal AI-Driven Engineer</h1>
+      <p>
+        I help businesses turn AI into working delivery: AI adoption strategy, AI-ready
+        architecture on AWS and Azure, and AI-assisted engineering teams, backed by 12+ years in
+        fintech and banking. Based in Wrocław, Poland.
+      </p>
+      <p>
+        This site needs JavaScript to render. Without it, read the
+        <a href="/llms.txt">plain-text site guide</a>, which links every blog post as markdown,
+        or browse the <a href="/sitemap.xml">sitemap</a>.
+      </p>
+      <p>
+        Contact: <a href="mailto:serhiivoznyi@gmail.com">serhiivoznyi@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/serhii-voznyi/">LinkedIn</a> ·
+        <a href="https://github.com/SerhiiVoznyi">GitHub</a> ·
+        <a href="https://t.me/serhii_voznyi">Telegram</a>
+      </p>
+    </noscript>
     <div id="root"></div>
     <script
       type="module"

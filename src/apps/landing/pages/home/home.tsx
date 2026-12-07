@@ -1,3 +1,4 @@
+import { useCanonical } from '@landing/components/page-meta/use-canonical'
 import { useMetaDescription } from '@landing/components/page-meta/use-meta-description'
 import { PageShell } from '@landing/components/page-shell/page-shell'
 import { HOME_META } from '@landing/content/home'
@@ -12,6 +13,7 @@ import { HomeWriting } from './home-writing'
 
 export const HomePage = () => {
   useMetaDescription(HOME_META.description)
+  useCanonical('/')
 
   return (
     <PageShell className="home">

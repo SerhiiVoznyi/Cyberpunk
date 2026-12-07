@@ -20,7 +20,7 @@ import {
   tokenize,
 } from '../src/shared/posts/search-tokens'
 
-const POSTS_DIR = 'src/shared/content/posts'
+export const POSTS_DIR = 'src/shared/content/posts'
 const VIRTUAL_ID = 'virtual:journal-manifest'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`
 const ROUTE = '/journal/'
@@ -32,7 +32,7 @@ const TOP_TAGS = 200
 const RELATED = 3
 const RELATED_WINDOW = 8
 
-type Source = {
+export type Source = {
   file: string
   slug: string
   title: string
@@ -55,7 +55,7 @@ const asList = (value: FrontmatterValue | undefined) => {
   return typeof value === 'string' && value ? [value] : []
 }
 
-const readSources = (dir: string): Source[] => {
+export const readSources = (dir: string): Source[] => {
   let names: string[]
   try {
     names = readdirSync(dir).filter((name) => name.endsWith('.md'))

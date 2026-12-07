@@ -1,3 +1,5 @@
+@use '../../styles/motion' as *
+
 // The doorway to the Cyberpunk edition, in the language of cyberpunk.net: a signal-yellow field with heavy
 // black display type and a cut-corner button, closed by a razor-edged black bar. It reads only the fixed
 // --landing-edition-* tokens, so it looks the same in every landing theme.
@@ -14,21 +16,54 @@
     background: var(--landing-edition-yellow)
     border-top: 2px solid var(--landing-edition-void)
 
-// Oversized outlined numerals bleeding off the right edge.
+// Outlined words behind the copy at three depths, kept to the side gutters so none crosses the centre
+// column: oversized numerals bleeding off the right edge, a city name off the top-left corner, and two
+// smaller words, one sinking behind the hills.
+.edition__stamps
+    position: absolute
+    inset: 0
+    z-index: -1
+    pointer-events: none
+    user-select: none
+
 .edition__stamp
     position: absolute
-    right: -0.04em
-    bottom: -0.22em
-    z-index: -1
     font-family: var(--landing-edition-font-display)
-    font-size: clamp(5.5rem, 15vw, 11rem)
     font-weight: 700
     line-height: 1
     letter-spacing: -0.02em
+    text-transform: uppercase
+    white-space: nowrap
     color: transparent
     -webkit-text-stroke: 2px color-mix(in srgb, var(--landing-edition-void) 14%, transparent)
-    pointer-events: none
-    user-select: none
+
+.edition__stamp--year
+    right: -0.04em
+    bottom: -0.22em
+    font-size: clamp(5.5rem, 15vw, 11rem)
+
+.edition__stamp--city
+    top: -0.2em
+    left: -0.04em
+    font-size: clamp(2.5rem, 6vw, 4.5rem)
+
+.edition__stamp--netrunner
+    top: clamp(1.25rem, 3vw, 2rem)
+    right: 3vw
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem)
+
+.edition__stamp--edgerunner
+    bottom: 0.12em
+    left: 5vw
+    font-size: clamp(2rem, 4.5vw, 3.5rem)
+
+@media (max-width: 767px)
+    .edition__stamp--netrunner,
+    .edition__stamp--edgerunner
+        display: none
+
+    .edition__stamp--city
+        font-size: 2.25rem
 
 .edition__inner
     display: grid
@@ -121,8 +156,8 @@
     text-transform: uppercase
     color: var(--landing-edition-paper-muted)
 
-@media (prefers-reduced-motion: no-preference)
-    .edition__cta
+.edition__cta
+    +motion-ok
         transition: color var(--landing-duration) var(--landing-ease), background-color var(--landing-duration) var(--landing-ease)
 
         svg

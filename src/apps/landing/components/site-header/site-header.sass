@@ -1,3 +1,5 @@
+@use '../../styles/motion' as *
+
 // Sticky bar across the full width; its row aligns with the home sections at --landing-max.
 .site-header
     position: sticky
@@ -68,7 +70,7 @@
         text-decoration-thickness: 2px
         text-underline-offset: 0.4em
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         transition: none
 
 .site-header__actions

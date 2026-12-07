@@ -84,8 +84,8 @@
       html[data-mantine-color-scheme='dark'] {
         background: #0f172a;
       }
-      html[data-landing-theme='serpent'] {
-        background: #10083b;
+      html[data-landing-theme='cyberpunk'] {
+        background: #0a0a0b;
       }
       html[data-app='cyberpunk'] {
         background: #0a0a0b;
@@ -135,10 +135,33 @@
                 root.style.setProperty(name, String(custom.tokens[name]))
             }
             root.style.backgroundColor = String(custom.tokens['--landing-color-bg'] || '')
-          } else if (preset === 'serpent') {
-            root.setAttribute('data-landing-theme', 'serpent')
+          } else if (preset === 'cyberpunk' || preset === 'serpent') {
+            root.setAttribute('data-landing-theme', 'cyberpunk')
           } else {
             scheme = preset === 'light' || preset === 'dark' ? preset : system
+          }
+          // Text and layout settings, as data-landing-<key> attributes. Keys and values match
+          // DISPLAY_OPTIONS in src/apps/landing/lib/theme/display.ts; the first value of each list
+          // here is its DEFAULT_DISPLAY value.
+          var display = null
+          try {
+            display = JSON.parse(localStorage.getItem('landing-display') || 'null')
+          } catch (error) {}
+          var fonts = ['theme', 'jakarta', 'source', 'chakra', 'system']
+          var options = {
+            size: ['md', 'sm', 'lg', 'xl'],
+            heading: fonts,
+            body: fonts,
+            leading: ['normal', 'compact', 'relaxed'],
+            corners: ['theme', 'rounded', 'soft', 'sharp'],
+            motion: ['system', 'reduce'],
+          }
+          for (var key in options) {
+            var value = display && display[key]
+            root.setAttribute(
+              'data-landing-' + key,
+              options[key].indexOf(value) >= 0 ? value : options[key][0],
+            )
           }
           // The home hero's night image, requested before the app bundle loads. Variants, widths and
           // breakpoints match HERO.photo in src/apps/landing/content/home.ts.

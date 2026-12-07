@@ -26,9 +26,9 @@ const LAYERS: readonly {
   count: number
   radius: [number, number]
 }[] = [
-  { depth: 'far', tile: 420, count: 240, radius: [0.35, 0.8] },
-  { depth: 'mid', tile: 640, count: 130, radius: [0.5, 1.15] },
-  { depth: 'near', tile: 920, count: 34, radius: [0.8, 1.7] },
+  { depth: 'far', tile: 420, count: 500, radius: [0.35, 0.8] },
+  { depth: 'mid', tile: 640, count: 260, radius: [0.5, 1.15] },
+  { depth: 'near', tile: 920, count: 56, radius: [0.8, 1.7] },
 ]
 
 const TINTS: readonly Tint[] = ['cool', 'cool', 'white', 'white', 'white', 'warm']
@@ -68,7 +68,7 @@ const drawLayer = (
 const STAR_LAYERS = LAYERS.map((layer, index) => drawLayer(layer, 7 + index * 31))
 
 const twinkleRandom = seeded(97)
-const TWINKLES = Array.from({ length: 22 }, () => ({
+const TWINKLES = Array.from({ length: 32 }, () => ({
   left: `${(twinkleRandom() * 100).toFixed(2)}%`,
   top: `${(twinkleRandom() * 100).toFixed(2)}%`,
   '--hero-twinkle-size': `${(1.6 + twinkleRandom() * 1.4).toFixed(2)}px`,
@@ -100,18 +100,54 @@ const SATELLITES = [
 
 /**
  * Shooting stars: a short flight down and to the left, then a long wait. `angle` is the heading in
- * degrees (0 points right, 90 down); the streak is drawn along it, head first.
+ * degrees (0 points right, 90 down); the streak is drawn along it, head first. `color` names one of
+ * the --landing-night-meteor-* tokens.
  */
-const METEORS = [
-  { left: 78, top: 8, angle: 152, distance: 300, duration: 9, delay: 2 },
-  { left: 92, top: 22, angle: 158, distance: 260, duration: 13, delay: 7 },
-  { left: 62, top: 4, angle: 148, distance: 340, duration: 17, delay: 12 },
-  { left: 85, top: 34, angle: 160, distance: 220, duration: 23, delay: 4 },
-].map(({ left, top, angle, distance, duration, delay }) => {
+const METEORS = (
+  [
+    {
+      left: 78,
+      top: 8,
+      angle: 152,
+      distance: 300,
+      duration: 9,
+      delay: 2,
+      color: 'white',
+    },
+    {
+      left: 92,
+      top: 22,
+      angle: 158,
+      distance: 260,
+      duration: 13,
+      delay: 7,
+      color: 'blue',
+    },
+    {
+      left: 62,
+      top: 4,
+      angle: 148,
+      distance: 340,
+      duration: 17,
+      delay: 12,
+      color: 'orange',
+    },
+    {
+      left: 85,
+      top: 34,
+      angle: 160,
+      distance: 220,
+      duration: 23,
+      delay: 4,
+      color: 'blue',
+    },
+  ] as const
+).map(({ left, top, angle, distance, duration, delay, color }) => {
   const radians = (angle * Math.PI) / 180
   return {
     left: `${left}%`,
     top: `${top}%`,
+    '--hero-meteor-color': `var(--landing-night-meteor-${color})`,
     '--hero-meteor-angle': `${angle}deg`,
     '--hero-meteor-dx': `${(Math.cos(radians) * distance).toFixed(1)}px`,
     '--hero-meteor-dy': `${(Math.sin(radians) * distance).toFixed(1)}px`,

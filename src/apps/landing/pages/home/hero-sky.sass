@@ -1,3 +1,5 @@
+@use '../../styles/motion' as *
+
 // Stars over the hero's night image. The mask uses the photo's crop (custom properties on
 // .hero__visual) in container units, so the stars fade out just above the highest peak at any size.
 .hero-sky
@@ -64,7 +66,7 @@
     border-radius: 50%
     box-shadow: 0 0 6px 1px color-mix(in srgb, var(--landing-night-star-cool) 55%, transparent)
 
-    @media (prefers-reduced-motion: no-preference)
+    +motion-ok
         animation: hero-twinkle var(--hero-twinkle-duration) ease-in-out var(--hero-twinkle-delay) infinite alternate
 
 @keyframes hero-twinkle
@@ -86,7 +88,7 @@
     opacity: 0
     animation: hero-satellite var(--hero-satellite-duration) linear var(--hero-satellite-delay) infinite
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         display: none
 
 @keyframes hero-satellite
@@ -115,11 +117,14 @@
     position: absolute
     inset: 0
 
+// --hero-meteor-color (set per meteor in hero-sky.tsx) tints the trail and glow; the head is a
+// whiter core of the same colour.
 .hero-sky__meteor
+    --hero-meteor-color: var(--landing-night-meteor-white)
     position: absolute
     width: 140px
     height: 1.5px
-    background: linear-gradient(to right, transparent, color-mix(in srgb, var(--landing-night-star-cool) 70%, transparent) 70%, var(--landing-night-star))
+    background: linear-gradient(to right, transparent, color-mix(in srgb, var(--hero-meteor-color) 75%, transparent) 70%, color-mix(in srgb, var(--hero-meteor-color) 70%, var(--landing-night-star)))
     border-radius: 999px
     transform-origin: 100% 50%
     rotate: var(--hero-meteor-angle)
@@ -133,12 +138,12 @@
         right: 0
         width: 3px
         height: 3px
-        background: var(--landing-night-star)
+        background: color-mix(in srgb, var(--hero-meteor-color) 45%, var(--landing-night-star))
         border-radius: 50%
-        box-shadow: 0 0 6px 2px color-mix(in srgb, var(--landing-night-star-cool) 70%, transparent)
+        box-shadow: 0 0 6px 2px color-mix(in srgb, var(--hero-meteor-color) 75%, transparent)
         translate: 0 -50%
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         display: none
 
 @keyframes hero-meteor
@@ -161,6 +166,6 @@
         opacity: 0
 
 // Parallax, fed by use-hero-parallax.ts: only the stars move; the text and mountains stay still.
-@media (prefers-reduced-motion: no-preference)
-    .hero-sky__layer
+.hero-sky__layer
+    +motion-ok
         translate: calc(var(--hero-pointer-x) * var(--hero-sky-lean) * -1) calc(var(--hero-scroll) * var(--hero-sky-depth) * 1px + var(--hero-pointer-y) * var(--hero-sky-lean) * -0.6)

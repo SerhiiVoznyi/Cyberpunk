@@ -1,24 +1,39 @@
 import { type ReactNode, useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import { useMantineColorScheme } from '@mantine/core'
+import { useMediaQuery } from '@mantine/hooks'
 
 import { derivePalette, THEME_TOKEN_NAMES } from './custom-palette'
+import {
+  DEFAULT_DISPLAY,
+  DISPLAY_KEYS,
+  displayAttribute,
+  type DisplayKey,
+  type DisplaySettings,
+} from './display'
 import { LandingThemeContext } from './theme-context'
-import { readCustom, readPreset, writeCustom, writePreset } from './theme-storage'
+import {
+  readCustom,
+  readDisplay,
+  readPreset,
+  writeCustom,
+  writeDisplay,
+  writePreset,
+} from './theme-storage'
 import {
   type CustomColors,
   type CustomRole,
+  CYBERPUNK_COLORS,
   PRESET_SCHEME,
   type PresetId,
-  SERPENT_COLORS,
   type ThemeId,
 } from './themes'
 
 /** Browser chrome colour per theme; `system` keeps the light and dark pair from index.html. */
-const THEME_COLOR = { light: '#f8fafc', dark: '#0f172a', serpent: '#10083b' } as const
+const THEME_COLOR = { light: '#f8fafc', dark: '#0f172a', cyberpunk: '#0a0a0b' } as const
 
 /**
- * Owns the landing theme: the preset (localStorage), the custom palette (sessionStorage), Mantine's
- * colour scheme, and what lands on `<html>`. The inline script in index.html applies the same
+ * Owns the landing theme: the preset (localStorage), the custom palette (sessionStorage), the
+ * display settings (localStorage), Mantine's colour scheme, and what lands on `<html>`. The inline script in index.html applies the same
  * choice before first paint; this keeps it in sync afterwards.
  */
 export const LandingThemeProvider = ({ children }: { children: ReactNode }) => {
@@ -27,8 +42,26 @@ export const LandingThemeProvider = ({ children }: { children: ReactNode }) => {
   const [custom, setCustom] = useState(readCustom)
   const palette = useMemo(() => derivePalette(custom.colors), [custom.colors])
 
+  const [display, setDisplayState] = useState<DisplaySettings>(readDisplay)
+  const deviceReducesMotion = useMediaQuery(
+    '(prefers-reduced-motion: reduce)',
+    undefined,
+    {
+      getInitialValueInEffect: false,
+    },
+  )
+
   const theme: ThemeId = custom.active ? 'custom' : preset
   const scheme = custom.active ? palette.scheme : PRESET_SCHEME[preset]
+  const reduceMotion = deviceReducesMotion || display.motion === 'reduce'
+
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    for (const key of DISPLAY_KEYS) root.setAttribute(displayAttribute(key), display[key])
+    return () => {
+      for (const key of DISPLAY_KEYS) root.removeAttribute(displayAttribute(key))
+    }
+  }, [display])
 
   useLayoutEffect(() => {
     if (colorScheme !== scheme) setColorScheme(scheme)
@@ -36,7 +69,7 @@ export const LandingThemeProvider = ({ children }: { children: ReactNode }) => {
 
   useLayoutEffect(() => {
     const root = document.documentElement
-    if (theme === 'serpent' || theme === 'custom')
+    if (theme === 'cyberpunk' || theme === 'custom')
       root.setAttribute('data-landing-theme', theme)
     if (theme === 'custom') {
       for (const name of THEME_TOKEN_NAMES)
@@ -99,7 +132,22 @@ export const LandingThemeProvider = ({ children }: { children: ReactNode }) => {
     [applyCustom, custom.colors],
   )
 
-  const resetCustom = useCallback(() => applyCustom(SERPENT_COLORS), [applyCustom])
+  const resetCustom = useCallback(() => applyCustom(CYBERPUNK_COLORS), [applyCustom])
+
+  const setDisplay = useCallback(
+    <K extends DisplayKey>(key: K, value: DisplaySettings[K]) =>
+      setDisplayState((current) => {
+        const next = { ...current, [key]: value }
+        writeDisplay(next)
+        return next
+      }),
+    [],
+  )
+
+  const resetDisplay = useCallback(() => {
+    writeDisplay(DEFAULT_DISPLAY)
+    setDisplayState(DEFAULT_DISPLAY)
+  }, [])
 
   const value = useMemo(
     () => ({
@@ -109,8 +157,23 @@ export const LandingThemeProvider = ({ children }: { children: ReactNode }) => {
       setTheme,
       setCustomColor,
       resetCustom,
+      display,
+      setDisplay,
+      resetDisplay,
+      reduceMotion,
     }),
-    [theme, custom.colors, palette, setTheme, setCustomColor, resetCustom],
+    [
+      theme,
+      custom.colors,
+      palette,
+      setTheme,
+      setCustomColor,
+      resetCustom,
+      display,
+      setDisplay,
+      resetDisplay,
+      reduceMotion,
+    ],
   )
 
   return (

@@ -1,3 +1,5 @@
+@use '../../styles/motion' as *
+
 .post-card
     position: relative
     padding: 1.25rem 1.25rem 1.375rem
@@ -14,7 +16,7 @@
         outline: 2px solid var(--landing-color-focus)
         outline-offset: 3px
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         transition: none
 
 .post-card__meta

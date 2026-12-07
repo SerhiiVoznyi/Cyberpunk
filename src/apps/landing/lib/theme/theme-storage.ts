@@ -1,10 +1,12 @@
 import { isHexColor, type ThemeTokens } from './custom-palette'
+import { type DisplaySettings, parseDisplay } from './display'
 import {
   type ColorScheme,
   type CustomColors,
+  CYBERPUNK_COLORS,
   type PresetId,
   PRESETS,
-  SERPENT_COLORS,
+  RETIRED_SERPENT,
   THEME_STORAGE,
 } from './themes'
 
@@ -36,6 +38,7 @@ const write = (storage: () => Storage, key: string, value: string) => {
 export const readPreset = (): PresetId => {
   const stored = read(() => localStorage, THEME_STORAGE.preset)
   if (PRESETS.includes(stored as PresetId)) return stored as PresetId
+  if (stored === RETIRED_SERPENT) return 'cyberpunk'
   const legacy = read(() => localStorage, THEME_STORAGE.legacy)
   return legacy === 'light' || legacy === 'dark' ? legacy : 'system'
 }
@@ -62,8 +65,32 @@ export const readCustom = (): { active: boolean; colors: CustomColors } => {
   } catch {
     // Malformed JSON: start from the defaults below.
   }
-  return { active: false, colors: SERPENT_COLORS }
+  return { active: false, colors: CYBERPUNK_COLORS }
 }
 
 export const writeCustom = (custom: StoredCustom) =>
   write(() => sessionStorage, THEME_STORAGE.custom, JSON.stringify(custom))
+
+export const readDisplay = (): DisplaySettings => {
+  try {
+    return parseDisplay(
+      JSON.parse(read(() => localStorage, THEME_STORAGE.display) ?? 'null'),
+    )
+  } catch {
+    return parseDisplay(null)
+  }
+}
+
+export const writeDisplay = (display: DisplaySettings) =>
+  write(() => localStorage, THEME_STORAGE.display, JSON.stringify(display))
+
+/** Whether the "try a theme" callout was already dismissed; a failed read counts as seen, so it stays away. */
+export const readHintSeen = () => {
+  try {
+    return localStorage.getItem(THEME_STORAGE.hint) === 'seen'
+  } catch {
+    return true
+  }
+}
+
+export const writeHintSeen = () => write(() => localStorage, THEME_STORAGE.hint, 'seen')

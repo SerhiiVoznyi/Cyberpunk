@@ -1,3 +1,5 @@
+@use '../../styles/motion' as *
+
 // Closing frame on a tinted field: brand, explore and connect columns over the Cyberpunk edition strip.
 .site-footer
     background: var(--landing-color-surface-muted)
@@ -84,7 +86,7 @@
     border-radius: var(--landing-radius)
     transition: color var(--landing-duration) var(--landing-ease), border-color var(--landing-duration) var(--landing-ease), background-color var(--landing-duration) var(--landing-ease)
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         transition: none
 
 // Underline grows from the left on hover and keyboard focus.
@@ -104,7 +106,7 @@
         transform-origin: left
         transition: transform var(--landing-duration) var(--landing-ease)
 
-        @media (prefers-reduced-motion: reduce)
+        +motion-reduce
             transition: none
 
     &:hover,
@@ -123,7 +125,7 @@
         color: var(--landing-color-text-muted)
         transition: color var(--landing-duration) var(--landing-ease), transform var(--landing-duration) var(--landing-ease)
 
-        @media (prefers-reduced-motion: reduce)
+        +motion-reduce
             transition: none
 
     &:hover
@@ -132,7 +134,7 @@
         svg
             color: var(--landing-color-accent)
 
-    @media (prefers-reduced-motion: no-preference)
+    +motion-ok
         &[target='_blank']:hover svg
             transform: translate(2px, -2px)
 
@@ -171,11 +173,11 @@
     &[data-state='done']
         color: var(--landing-color-accent)
 
-    @media (prefers-reduced-motion: no-preference)
+    +motion-ok
         &[data-state='done'] svg
             animation: site-footer-pop 240ms var(--landing-ease)
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         transition: none
 
 .site-footer__copy-error

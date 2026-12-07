@@ -12,12 +12,11 @@ import {
   CloudIcon,
   CrownIcon,
   ExternalIcon,
-  MailIcon,
   ShieldCheckIcon,
   TargetIcon,
   UsersIcon,
 } from '@landing/components/icons/icons'
-import { CONTACT, HERO, type HeroIcon, PROFILES, TELEGRAM } from '@landing/content/home'
+import { HERO, type HeroIcon, PROFILES, TELEGRAM } from '@landing/content/home'
 
 import { HeroSky } from './hero-sky'
 import { useHeroParallax } from './use-hero-parallax'
@@ -73,16 +72,10 @@ export const HomeHero = () => {
             </div>
             <p className="hero__pitch">{HERO.pitch}</p>
             <div className="hero__actions">
-              <a
-                href={CONTACT.href}
-                className="landing-button landing-button--primary">
-                <MailIcon />
-                {CONTACT.label}
-              </a>
               <Link
-                to={{ pathname: '/', hash: `#${HERO.secondary.id}` }}
-                className="landing-button landing-button--secondary">
-                {HERO.secondary.label}
+                to={{ pathname: '/', hash: `#${HERO.action.id}` }}
+                className="landing-button landing-button--primary">
+                {HERO.action.label}
                 <ArrowRightIcon />
               </Link>
             </div>

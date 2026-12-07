@@ -1,31 +1,139 @@
+import type { CSSProperties } from 'react'
 import { Modal } from '@mantine/core'
 import { useMediaQuery } from '@mantine/hooks'
 
 import { APPEARANCE } from '@landing/content/appearance'
 import {
+  DISPLAY_KEYS,
+  type DisplayKey,
+  type DisplaySettings,
+  optionsFor,
+  THEME_FONTS,
+} from '@landing/lib/theme/display'
+import {
   type CustomRole,
+  swatchesFor,
   THEME_IDS,
-  THEME_SWATCHES,
   type ThemeId,
 } from '@landing/lib/theme/themes'
 import { useLandingTheme } from '@landing/lib/theme/use-landing-theme'
 
-import { CheckIcon } from '../icons/icons'
+import { CheckIcon, ChevronDownIcon } from '../icons/icons'
+import { ThemeSwatches } from './theme-swatches'
 
 const ROLES: readonly CustomRole[] = ['background', 'primary', 'accent']
 
-const Swatches = ({ colors }: { colors: readonly string[] }) => (
-  <span
-    className="appearance__swatches"
-    aria-hidden="true">
-    {colors.map((color, index) => (
-      <span
-        key={`${color}-${index}`}
-        style={{ background: color }}
-      />
-    ))}
-  </span>
-)
+/** Text size options preview their own scale. */
+const SIZE_PREVIEW: Record<DisplaySettings['size'], string> = {
+  sm: '0.9em',
+  md: '1em',
+  lg: '1.125em',
+  xl: '1.25em',
+}
+
+/** Corner options draw a small corner in their own radius. */
+const CORNER_PREVIEW: Record<DisplaySettings['corners'], string> = {
+  theme: 'var(--landing-theme-radius)',
+  rounded: '0.5rem',
+  soft: '1rem',
+  sharp: '0',
+}
+
+const isFontKey = (key: DisplayKey): key is 'heading' | 'body' =>
+  key === 'heading' || key === 'body'
+
+/** One display setting as a row of radio chips; each option previews itself. */
+const DisplayGroup = <K extends DisplayKey>({
+  name,
+  theme,
+}: {
+  name: K
+  theme: ThemeId
+}) => {
+  const { display, setDisplay } = useLandingTheme()
+  const group = APPEARANCE.display.groups[name]
+  const labels: Record<string, string> = group.options
+
+  const preview = (value: string): CSSProperties | undefined => {
+    if (isFontKey(name)) {
+      const font = value === 'theme' ? THEME_FONTS[theme][name] : value
+      return { fontFamily: `var(--landing-font-${font})` }
+    }
+    if (name === 'size')
+      return { fontSize: SIZE_PREVIEW[value as DisplaySettings['size']] }
+    return undefined
+  }
+
+  const label = (value: string) =>
+    isFontKey(name) && value === 'theme'
+      ? APPEARANCE.display.themeDefault(THEME_FONTS[theme][name])
+      : labels[value]
+
+  return (
+    <fieldset className="appearance__group">
+      <legend className="appearance__group-legend">{group.legend}</legend>
+      <div className="appearance__chips">
+        {optionsFor(name).map((value) => (
+          <label
+            key={value}
+            className="appearance__chip">
+            <input
+              type="radio"
+              name={`landing-display-${name}`}
+              value={value}
+              className="visually-hidden"
+              checked={display[name] === value}
+              onChange={() => setDisplay(name, value)}
+            />
+            {name === 'corners' ? (
+              <span
+                className="appearance__corner"
+                style={{
+                  borderTopLeftRadius:
+                    CORNER_PREVIEW[value as DisplaySettings['corners']],
+                }}
+                aria-hidden="true"
+              />
+            ) : null}
+            <span style={preview(value)}>{label(value)}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+const DisplayPanel = () => {
+  const { theme, resetDisplay } = useLandingTheme()
+
+  // Collapsed by default, so the popup opens on the themes; each setting row is its own fieldset.
+  return (
+    <details className="appearance__display">
+      <summary className="appearance__display-summary">
+        <span className="appearance__display-heading">
+          <span className="appearance__display-title">{APPEARANCE.display.legend}</span>
+          <span className="appearance__session">{APPEARANCE.display.intro}</span>
+        </span>
+        <ChevronDownIcon className="appearance__display-chevron" />
+      </summary>
+      {DISPLAY_KEYS.map((key) => (
+        <DisplayGroup
+          key={key}
+          name={key}
+          theme={theme}
+        />
+      ))}
+      <div className="appearance__footer">
+        <button
+          type="button"
+          className="landing-button landing-button--secondary"
+          onClick={resetDisplay}>
+          {APPEARANCE.display.reset}
+        </button>
+      </div>
+    </details>
+  )
+}
 
 const CustomColorsPanel = () => {
   const { custom, palette, setCustomColor, resetCustom } = useLandingTheme()
@@ -85,17 +193,12 @@ type AppearanceDialogProps = {
 }
 
 /**
- * The Appearance dialog: preset themes and a custom three-colour palette. Loaded on first open, so
+ * The Appearance dialog: preset themes, a custom three-colour palette, and text and layout settings. Loaded on first open, so
  * it mounts already open and Mantine's own focus return never sees the opener; `onClosed` covers it.
  */
 const AppearanceDialog = ({ opened, onClose, onClosed }: AppearanceDialogProps) => {
   const fullScreen = useMediaQuery('(max-width: 480px)')
   const { theme, custom, setTheme } = useLandingTheme()
-
-  const swatchesFor = (id: ThemeId) =>
-    id === 'custom'
-      ? [custom.background, custom.primary, custom.accent]
-      : THEME_SWATCHES[id]
 
   return (
     <Modal
@@ -133,7 +236,7 @@ const AppearanceDialog = ({ opened, onClose, onClosed }: AppearanceDialogProps) 
                 onChange={() => setTheme(id)}
                 data-autofocus={theme === id ? true : undefined}
               />
-              <Swatches colors={swatchesFor(id)} />
+              <ThemeSwatches colors={swatchesFor(id, custom)} />
               <span className="appearance__label">{APPEARANCE.themes[id].label}</span>
               <span className="appearance__description">
                 {APPEARANCE.themes[id].description}
@@ -144,6 +247,7 @@ const AppearanceDialog = ({ opened, onClose, onClosed }: AppearanceDialogProps) 
         </div>
       </fieldset>
       {theme === 'custom' ? <CustomColorsPanel /> : null}
+      <DisplayPanel />
     </Modal>
   )
 }

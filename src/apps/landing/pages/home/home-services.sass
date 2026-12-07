@@ -1,3 +1,5 @@
+@use '../../styles/motion' as *
+
 .services__grid
     display: grid
     grid-template-columns: minmax(0, 1fr)
@@ -25,7 +27,7 @@
         border-color: color-mix(in srgb, var(--landing-color-accent) 45%, var(--landing-color-border))
         box-shadow: var(--landing-shadow)
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         transition: none
 
 .service-card__icon

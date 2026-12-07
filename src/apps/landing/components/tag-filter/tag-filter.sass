@@ -1,3 +1,5 @@
+@use '../../styles/motion' as *
+
 .tag-filter
     display: flex
     flex-wrap: wrap
@@ -30,7 +32,7 @@
         background: var(--landing-color-accent)
         border-color: var(--landing-color-accent)
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         transition: none
 
 .tag-filter__count

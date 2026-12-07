@@ -1,19 +1,23 @@
 import { type RefObject, useEffect } from 'react'
 
+import { useLandingTheme } from '@landing/lib/theme/use-landing-theme'
+
 const EASE = 0.12
 
 /**
  * Feeds the hero's parallax: `--hero-scroll` (pixels scrolled into the hero, unitless) and
  * `--hero-pointer-x` / `--hero-pointer-y` (-1 to 1 from the hero's centre, eased toward the pointer).
  * The star layers in hero-sky.sass turn them into offsets; the text and mountains stay still. Runs only while the hero is
- * on screen and motion is allowed; the pointer is followed only on devices that hover.
+ * on screen and motion is allowed (by the device and the Appearance popup); the pointer is followed
+ * only on devices that hover.
  */
 export const useHeroParallax = (ref: RefObject<HTMLElement | null>) => {
+  const { reduceMotion } = useLandingTheme()
+
   useEffect(() => {
     const hero = ref.current
-    if (!hero) return
+    if (!hero || reduceMotion) return
 
-    const motion = matchMedia('(prefers-reduced-motion: no-preference)')
     const hover = matchMedia('(hover: hover) and (pointer: fine)')
     const target = { x: 0, y: 0 }
     const current = { x: 0, y: 0 }
@@ -67,23 +71,10 @@ export const useHeroParallax = (ref: RefObject<HTMLElement | null>) => {
         hero.style.removeProperty(name)
     }
 
-    const start = () => {
-      observer.observe(hero)
-      window.addEventListener('scroll', schedule, { passive: true })
-      hero.addEventListener('pointermove', onPointerMove)
-      hero.addEventListener('pointerleave', onPointerLeave)
-    }
-
-    const sync = () => {
-      stop()
-      if (motion.matches) start()
-    }
-
-    sync()
-    motion.addEventListener('change', sync)
-    return () => {
-      motion.removeEventListener('change', sync)
-      stop()
-    }
-  }, [ref])
+    observer.observe(hero)
+    window.addEventListener('scroll', schedule, { passive: true })
+    hero.addEventListener('pointermove', onPointerMove)
+    hero.addEventListener('pointerleave', onPointerLeave)
+    return stop
+  }, [ref, reduceMotion])
 }

@@ -1,3 +1,5 @@
+@use '../../styles/motion' as *
+
 // After the user's LinkedIn banner: copy and pillars on a night stage of data mountains and stars,
 // then the motto and the facts row on the themed page.
 .hero
@@ -49,7 +51,7 @@
 .hero__copy
     animation: hero-enter 520ms var(--landing-ease) both
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         animation: none
 
 @keyframes hero-enter
@@ -62,8 +64,26 @@
         opacity: 0
         transform: scale(1.04)
 
+// A soft light in the accent colour that breathes. Both frames keep two shadows so they interpolate.
 .hero__accent
+    --hero-accent-glow: var(--landing-color-accent)
     color: var(--landing-color-accent)
+    text-shadow: 0 0 0.12em color-mix(in srgb, var(--hero-accent-glow) 35%, transparent), 0 0 0.45em color-mix(in srgb, var(--hero-accent-glow) 15%, transparent)
+
+    +motion-ok
+        animation: hero-accent-pulse 3.2s ease-in-out infinite
+
+// On the themed page a light theme has no night to glow against, so the halo stays fainter there.
+.hero__footer .hero__accent
+    --hero-accent-glow: color-mix(in srgb, var(--landing-color-accent) 55%, transparent)
+
+@keyframes hero-accent-pulse
+    0%,
+    100%
+        text-shadow: 0 0 0.08em color-mix(in srgb, var(--hero-accent-glow) 25%, transparent), 0 0 0.3em color-mix(in srgb, var(--hero-accent-glow) 0%, transparent)
+
+    50%
+        text-shadow: 0 0 0.14em color-mix(in srgb, var(--hero-accent-glow) 75%, transparent), 0 0 0.6em color-mix(in srgb, var(--hero-accent-glow) 45%, transparent)
 
 .hero__kicker
     display: flex
@@ -119,7 +139,7 @@
     max-width: 38rem
     margin: 1.5rem 0 0
     font-size: clamp(1.0625rem, 1.5vw, 1.1875rem)
-    line-height: 1.6
+    line-height: calc(1.6 * var(--landing-leading))
     color: var(--landing-color-text-muted)
 
 .hero__actions
@@ -183,7 +203,7 @@
     list-style: none
     animation: hero-enter 520ms 120ms var(--landing-ease) both
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         animation: none
 
     @media (min-width: 640px)
@@ -227,7 +247,7 @@
 .hero-pillars__body
     margin: 0.25rem 0 0
     font-size: 0.8125rem
-    line-height: 1.4
+    line-height: calc(1.4 * var(--landing-leading))
     color: var(--landing-color-text-muted)
 
 // The night image (one composition per breakpoint) fills the stage, with the stars over it and a scrim
@@ -279,7 +299,7 @@
     mask-image: linear-gradient(to top, transparent, #000 16%)
     animation: hero-photo-enter 900ms 80ms var(--landing-ease) both
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         animation: none
 // Motto and facts, on the plain page below the photo.
 .hero__footer
@@ -361,7 +381,7 @@
     dd
         margin: 0.125rem 0 0
         font-size: 0.875rem
-        line-height: 1.5
+        line-height: calc(1.5 * var(--landing-leading))
         color: var(--landing-color-text-muted)
 
 .hero-facts__icon

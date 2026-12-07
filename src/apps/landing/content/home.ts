@@ -72,7 +72,7 @@ export const HERO = {
   } satisfies Accented,
   pitch: PROFILE_FACTS.summary,
   status: PROFILE_FACTS.availability.status,
-  secondary: { label: 'See selected work', id: SECTIONS.work },
+  action: { label: 'See my approach', id: SECTIONS.approach },
   pillars: [
     {
       icon: 'brain',
@@ -238,7 +238,7 @@ export const FOOTER = {
     tag: '/// night_city.edition',
     lead: 'Prefer something louder?',
     body: 'Same engineer, same work, retold as a Cyberpunk 2077 comic artbook.',
-    stamp: '2077',
+    stamps: { year: '2077', city: 'Night City', netrunner: 'Netrunner', edgerunner: 'Edgerunner' },
     label: 'Open the Cyberpunk edition',
   },
 } as const

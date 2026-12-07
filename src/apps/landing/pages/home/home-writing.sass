@@ -1,3 +1,5 @@
+@use '../../styles/motion' as *
+
 .writing
     padding-top: 0
 
@@ -22,7 +24,7 @@
     &:hover svg
         transform: translateX(3px)
 
-    @media (prefers-reduced-motion: reduce)
+    +motion-reduce
         svg
             transition: none
 

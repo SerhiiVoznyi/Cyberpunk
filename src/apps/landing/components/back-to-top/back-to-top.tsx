@@ -3,6 +3,7 @@ import './back-to-top.sass'
 import { useEffect, useState } from 'react'
 
 import { BACK_TO_TOP } from '@landing/content/home'
+import { useLandingTheme } from '@landing/lib/theme/use-landing-theme'
 
 import { ArrowUpIcon } from '../icons/icons'
 import { SITE_HOME_LINK_ID } from '../site-header/site-header'
@@ -42,10 +43,10 @@ const useScrolledPastAnchor = () => {
  */
 export const BackToTop = () => {
   const visible = useScrolledPastAnchor()
+  const { reduceMotion } = useLandingTheme()
 
   const goTop = () => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' })
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' })
     document.getElementById(SITE_HOME_LINK_ID)?.focus({ preventScroll: true })
   }
 

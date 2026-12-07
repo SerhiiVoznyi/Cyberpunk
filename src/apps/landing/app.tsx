@@ -23,14 +23,13 @@ import { HomePage } from './pages/home/home'
 import { NotFoundPage } from './pages/not-found/not-found'
 import { PostPage } from './pages/post/post'
 
-const FONT_STACK =
-  "'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif"
 const FONT_LATIN =
   '/assets/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-wght-normal.woff2'
 
 const theme = createTheme({
-  fontFamily: FONT_STACK,
-  headings: { fontFamily: FONT_STACK },
+  // The theme and the visitor's display settings choose the fonts (styles/variables.sass).
+  fontFamily: 'var(--landing-font-body)',
+  headings: { fontFamily: 'var(--landing-font-heading)' },
   primaryColor: 'cyan',
   defaultRadius: 'md',
 })

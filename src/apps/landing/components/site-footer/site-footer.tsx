@@ -105,11 +105,17 @@ export const SiteFooter = () => (
 
     <div className="edition">
       <div className="edition__field">
-        <span
-          className="edition__stamp"
+        <div
+          className="edition__stamps"
           aria-hidden="true">
-          {FOOTER.edition.stamp}
-        </span>
+          {Object.entries(FOOTER.edition.stamps).map(([key, word]) => (
+            <span
+              key={key}
+              className={`edition__stamp edition__stamp--${key}`}>
+              {word}
+            </span>
+          ))}
+        </div>
         <div className="edition__inner landing-column landing-column--max">
           <p
             className="edition__tag"

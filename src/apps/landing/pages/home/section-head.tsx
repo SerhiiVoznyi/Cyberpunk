@@ -5,6 +5,8 @@ type SectionHeadProps = {
   title: string
   intro?: string
   className?: string
+  /** Shows the kicker at the title's size with the hero's glowing accent. */
+  displayKicker?: boolean
 }
 
 /** Kicker, `h2` and optional intro. The heading takes focus when a `#section` link lands here. */
@@ -14,12 +16,20 @@ export const SectionHead = ({
   title,
   intro,
   className,
+  displayKicker = false,
 }: SectionHeadProps) => (
   <div
     className={
       className ? `landing-section__head ${className}` : 'landing-section__head'
     }>
-    <p className="landing-section__kicker">{kicker}</p>
+    <p
+      className={
+        displayKicker
+          ? 'landing-section__kicker landing-section__kicker--display'
+          : 'landing-section__kicker'
+      }>
+      {kicker}
+    </p>
     <h2
       id={`${id}-title`}
       className="landing-section__title"

@@ -14,7 +14,7 @@
 - Do not export `ReaderShell` from the `components` barrel — pages import the barrel, and the shell renders the router, so that would create an import cycle.
 - Context modules are split so React Fast Refresh stays happy: `*-context.ts` (context object and types), `*-provider.tsx` (component), `use-*.ts` (hook).
 - Satisfy `eslint-plugin-react-hooks` v7: no synchronous `setState` in effect bodies (derive during render, or set from timers or event callbacks), and no reading `ref.current` during render.
-- When using a new Mantine component, add its stylesheet to the per-component imports at the top of that app's `app.tsx` (for example `@mantine/core/styles/Modal.css`). Do not import the full `styles.css`.
+- When using a new Mantine component, add its stylesheet to the per-component imports at the top of that app's `app.tsx` (for example `@mantine/core/styles/Modal.css`). A component rendered `unstyled` (the services `Tabs`) gets no Mantine classes, so it needs no stylesheet. Do not import the full `styles.css`.
 
 ## Examples
 

@@ -41,4 +41,5 @@ The generated overrides read the query's "AI transformation" as an AI chat produ
 ## Page-Specific Components
 
 - Hero after the user's LinkedIn banner: "AI Champion" headline, availability pill, four pillars on a night stage in every theme (per-breakpoint images of data mountains, code-drawn stars and satellites with a scroll parallax, a scrim in the theme's band tint; text contrast measured over the image), then the motto and the facts row (experience, cloud, AI toolchain, credentials)
-- Metric grid, service cards, case-study cards with stack chips, numbered stepper, contact band
+- Services explorer: an h2-sized glowing kicker, three card tabs over one night-stage panel ("Why it is like this", "Why it is important", "What value it brings to your business", "What you get") with a generated night scene per service behind the text (contrast measured over the scene); tab semantics follow the WAI-ARIA Tabs pattern (built-in default, no catalog row)
+- Metric grid, case-study cards with stack chips, numbered stepper, contact band

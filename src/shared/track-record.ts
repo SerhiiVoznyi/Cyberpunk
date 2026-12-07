@@ -73,12 +73,7 @@ export const CREDENTIALS: readonly string[] = [
   'Lead .NET (L4) assessment passed',
 ]
 
-export const TOOLCHAIN: readonly string[] = [
-  'Claude',
-  'Claude Code',
-  'Cursor',
-  'GitHub Copilot',
-]
+export const TOOLCHAIN: readonly string[] = ['Claude', 'Codex', 'GitHub Copilot', 'Grok Build']
 
 export const CLOUD: readonly string[] = ['AWS · 6+ years', 'Azure · 3+ years']
 

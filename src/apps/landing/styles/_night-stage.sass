@@ -1,0 +1,18 @@
+// Night in every theme (the hero stage, the services panel): the semantic tokens point at the theme's
+// band palette (the proof band's), so buttons, pills and links need no night variants. The stage
+// colour --landing-night-stage is the band mixed into a fixed night tone: every theme keeps its tint,
+// and even the lightest custom band (accent mixed 72% toward black, always under light text) stays a
+// night sky.
+@mixin night-stage
+    --landing-night-stage: color-mix(in srgb, var(--landing-color-band) 50%, var(--landing-night-sky))
+    --landing-color-text: var(--landing-color-on-band)
+    --landing-color-text-muted: var(--landing-color-band-muted)
+    --landing-color-accent: var(--landing-color-band-accent)
+    --landing-color-accent-hover: color-mix(in srgb, var(--landing-color-band-accent) 78%, var(--landing-color-on-band))
+    --landing-color-on-accent: var(--landing-color-band)
+    --landing-color-focus: var(--landing-color-band-accent)
+    --landing-color-border: var(--landing-color-band-border)
+    --landing-color-surface: color-mix(in srgb, var(--landing-night-stage) 86%, var(--landing-color-on-band))
+    --landing-color-surface-muted: color-mix(in srgb, var(--landing-night-stage) 80%, var(--landing-color-on-band))
+    color: var(--landing-color-text)
+    background: var(--landing-night-stage)

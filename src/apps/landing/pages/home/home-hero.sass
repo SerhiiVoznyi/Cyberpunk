@@ -1,4 +1,6 @@
 @use '../../styles/motion' as *
+@use '../../styles/accent-glow' as *
+@use '../../styles/night-stage' as *
 
 // After the user's LinkedIn banner: copy and pillars on a night stage of data mountains and stars,
 // then the motto and the facts row on the themed page.
@@ -16,25 +18,12 @@
     padding-bottom: clamp(2.5rem, 6vh, 4rem)
     border-bottom: 1px solid var(--landing-color-border)
 
-// Night in every theme: the semantic tokens point at the theme's band palette (the proof band's), so
-// the buttons, pill and links need no night variants. The stage colour is the band mixed into a fixed
-// night tone: every theme keeps its tint, and even the lightest custom band (accent mixed 72% toward
-// black, always under light text) stays a night sky.
+// Night in every theme (styles/_night-stage.sass); --hero-night names the stage colour for the scrim.
 .hero__stage
-    --hero-night: color-mix(in srgb, var(--landing-color-band) 50%, var(--landing-night-sky))
-    --landing-color-text: var(--landing-color-on-band)
-    --landing-color-text-muted: var(--landing-color-band-muted)
-    --landing-color-accent: var(--landing-color-band-accent)
-    --landing-color-accent-hover: color-mix(in srgb, var(--landing-color-band-accent) 78%, var(--landing-color-on-band))
-    --landing-color-on-accent: var(--landing-color-band)
-    --landing-color-focus: var(--landing-color-band-accent)
-    --landing-color-border: var(--landing-color-band-border)
-    --landing-color-surface: color-mix(in srgb, var(--hero-night) 86%, var(--landing-color-on-band))
-    --landing-color-surface-muted: color-mix(in srgb, var(--hero-night) 80%, var(--landing-color-on-band))
+    +night-stage
+    --hero-night: var(--landing-night-stage)
     position: relative
     padding-block: clamp(2.5rem, 7vh, 5rem) clamp(3rem, 8vh, 5rem)
-    color: var(--landing-color-text)
-    background: var(--hero-night)
 
 .hero__inner
     position: relative
@@ -64,26 +53,12 @@
         opacity: 0
         transform: scale(1.04)
 
-// A soft light in the accent colour that breathes. Both frames keep two shadows so they interpolate.
 .hero__accent
-    --hero-accent-glow: var(--landing-color-accent)
-    color: var(--landing-color-accent)
-    text-shadow: 0 0 0.12em color-mix(in srgb, var(--hero-accent-glow) 35%, transparent), 0 0 0.45em color-mix(in srgb, var(--hero-accent-glow) 15%, transparent)
-
-    +motion-ok
-        animation: hero-accent-pulse 3.2s ease-in-out infinite
+    +accent-glow
 
 // On the themed page a light theme has no night to glow against, so the halo stays fainter there.
 .hero__footer .hero__accent
-    --hero-accent-glow: color-mix(in srgb, var(--landing-color-accent) 55%, transparent)
-
-@keyframes hero-accent-pulse
-    0%,
-    100%
-        text-shadow: 0 0 0.08em color-mix(in srgb, var(--hero-accent-glow) 25%, transparent), 0 0 0.3em color-mix(in srgb, var(--hero-accent-glow) 0%, transparent)
-
-    50%
-        text-shadow: 0 0 0.14em color-mix(in srgb, var(--hero-accent-glow) 75%, transparent), 0 0 0.6em color-mix(in srgb, var(--hero-accent-glow) 45%, transparent)
+    --landing-accent-glow: color-mix(in srgb, var(--landing-color-accent) 55%, transparent)
 
 .hero__kicker
     display: flex

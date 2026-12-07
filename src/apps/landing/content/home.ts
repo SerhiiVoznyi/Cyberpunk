@@ -127,47 +127,101 @@ export const PROOF = {
 
 export type ServiceIcon = 'compass' | 'layers' | 'users'
 
+export type ServiceId = 'strategy' | 'architecture' | 'enablement'
+
+/** A service's night scene; files and sizes come from scripts/services-art.mjs. */
+const serviceArt = (id: ServiceId) => {
+  const file = (size: number) => `/assets/brand/services-${id}-${size}.webp`
+  return {
+    src: file(1280),
+    srcSet: `${file(960)} 960w, ${file(1280)} 1280w, ${file(1920)} 1920w`,
+    width: 1920,
+    height: 1080,
+  }
+}
+
 export const SERVICES = {
   kicker: 'How I help',
   title: 'Three ways to move AI from pilots to production',
   intro:
-    'Every engagement is shaped around your systems and your teams. These are the three places I usually start.',
+    'Every engagement is shaped around your systems and your teams. These are the three places I usually start — choose one to see why it matters and what it brings.',
+  labels: {
+    cause: 'Why it is like this',
+    importance: 'Why it is important',
+    value: 'What value it brings to your business',
+    points: 'What you get',
+  },
+  /** The panel is at most the 72rem column; below that it spans the viewport less the gutters. */
+  artSizes: '(min-width: 1248px) 72rem, 94vw',
   items: [
     {
+      id: 'strategy',
       icon: 'compass',
       title: 'AI adoption strategy and roadmap',
+      teaser: 'Where AI pays off, and in what order',
       body: 'Find where AI pays off in your delivery and operations, name the risks, and turn it into a sequenced roadmap your teams can execute.',
+      cause:
+        'AI usually arrives as scattered pilots: each team tries a tool on its own, with no shared view of value, cost or risk. The demos impress, but nobody owns the path from experiment to production, so they stall there.',
+      importance:
+        'Without a sequenced plan, budget follows the loudest idea instead of the most valuable one, and risk and compliance questions surface late, when they are expensive to answer. In regulated industries, that is often where AI initiatives stop.',
+      value:
+        'Investment goes where AI pays back first, every initiative has an owner and a measure of success, and risk is handled up front, so pilots become production systems instead of slide decks.',
       points: [
         'Opportunity and readiness assessment',
         'Prioritized, costed roadmap',
         'Governance and human-review guardrails',
       ],
+      art: serviceArt('strategy'),
     },
     {
+      id: 'architecture',
       icon: 'layers',
       title: 'AI-ready architecture and modernization',
+      teaser: 'Platforms AI workloads can rely on',
       body: 'Design cloud platforms on AWS and Azure that AI workloads can rely on, and modernize the legacy systems standing in the way.',
+      cause:
+        'AI features need clean data, reliable APIs and room to scale, but many businesses run on monoliths and legacy databases that were never built for that. The model is rarely the bottleneck; the platform underneath it is.',
+      importance:
+        'Bolting AI onto a fragile platform multiplies outages, latency and cloud spend. Every new use case becomes a one-off integration, and the legacy system ends up setting the pace for the whole business.',
+      value:
+        'New AI use cases build on the platform instead of starting from scratch, it stays available and secure as load grows, and modernization happens step by step while the business keeps running.',
       points: [
         'Distributed, event-driven and serverless design',
         'Monolith to microservices to serverless',
         'Availability, cost and security built in',
       ],
+      art: serviceArt('architecture'),
     },
     {
+      id: 'enablement',
       icon: 'users',
       title: 'AI-assisted engineering enablement',
+      teaser: 'AI built into how your teams ship',
       body: 'Make Claude, Cursor and GitHub Copilot part of how your teams build software, with shared conventions and human review instead of ad-hoc prompting.',
+      cause:
+        'Teams adopt Claude, Cursor or GitHub Copilot one developer at a time. Everyone prompts differently, quality varies from one pull request to the next, and reviewers cannot tell what the AI wrote or how it was checked.',
+      importance:
+        'Ad-hoc use brings new quality and security risks, and the speed-up stays with a few enthusiasts instead of the whole team. What leaders cannot see, they cannot measure or scale.',
+      value:
+        'The whole team ships with the same AI workflow, quality stays predictable in review, and leaders can see where AI helps and where people stay in the loop.',
       points: [
         'Agent roles, project rules and skills',
         'Review loops built into the SDLC',
         'Team rollout and coaching',
       ],
+      art: serviceArt('enablement'),
     },
   ] satisfies readonly {
+    id: ServiceId
     icon: ServiceIcon
     title: string
+    teaser: string
     body: string
+    cause: string
+    importance: string
+    value: string
     points: readonly string[]
+    art: ReturnType<typeof serviceArt>
   }[],
 } as const
 
@@ -238,7 +292,12 @@ export const FOOTER = {
     tag: '/// night_city.edition',
     lead: 'Prefer something louder?',
     body: 'Same engineer, same work, retold as a Cyberpunk 2077 comic artbook.',
-    stamps: { year: '2077', city: 'Night City', netrunner: 'Netrunner', edgerunner: 'Edgerunner' },
+    stamps: {
+      year: '2077',
+      city: 'Night City',
+      netrunner: 'Netrunner',
+      edgerunner: 'Edgerunner',
+    },
     label: 'Open the Cyberpunk edition',
   },
 } as const

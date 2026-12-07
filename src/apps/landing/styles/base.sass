@@ -1,4 +1,7 @@
 @use 'motion' as *
+@use 'accent-glow' as *
+
+$section-title-size: clamp(1.75rem, 3.6vw, 2.5rem)
 
 *,
 *::before,
@@ -98,11 +101,23 @@ a
     text-transform: uppercase
     color: var(--landing-color-accent)
 
+    // At the title's size with the hero's breathing accent, so kicker and title read as one two-tone
+    // heading. On the themed page, so the halo is the motto's fainter one.
+    &--display
+        margin-bottom: 0.25rem
+        font-family: var(--landing-font-heading)
+        font-size: $section-title-size
+        font-weight: 800
+        line-height: 1.15
+        letter-spacing: -0.01em
+        +accent-glow
+        --landing-accent-glow: color-mix(in srgb, var(--landing-color-accent) 55%, transparent)
+
 .landing-section__title
     max-width: 24ch
     margin: 0
     font-family: var(--landing-font-heading)
-    font-size: clamp(1.75rem, 3.6vw, 2.5rem)
+    font-size: $section-title-size
     font-weight: 800
     line-height: 1.15
     letter-spacing: -0.02em
@@ -134,6 +149,15 @@ a
 
     .landing-section__intro
         color: var(--landing-color-band-muted)
+
+// The accent-glow mixin's pulse. Both frames keep two shadows so they interpolate.
+@keyframes landing-accent-pulse
+    0%,
+    100%
+        text-shadow: 0 0 0.08em color-mix(in srgb, var(--landing-accent-glow) 25%, transparent), 0 0 0.3em color-mix(in srgb, var(--landing-accent-glow) 0%, transparent)
+
+    50%
+        text-shadow: 0 0 0.14em color-mix(in srgb, var(--landing-accent-glow) 75%, transparent), 0 0 0.6em color-mix(in srgb, var(--landing-accent-glow) 45%, transparent)
 
 // Availability indicator; the status text beside it carries the meaning.
 .landing-status-dot

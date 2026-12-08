@@ -1,8 +1,9 @@
 /**
  * Career proof the landing page shows: real outcomes, credentials and NDA-safe case studies.
  * Values are copied from the artbook's `content/career.ts` and `content/profile.ts` (some lists
- * shortened, wording kept), which keep their own copies; change both together. No employer or
- * customer names, aliases included.
+ * shortened, wording kept), which keep their own copies; change both together. Case-study phrasing
+ * here may differ from `career.ts` (no dates or job titles), but every fact must match it. No
+ * employer or customer names, aliases included.
  */
 
 export type ImpactMetric = {
@@ -11,15 +12,19 @@ export type ImpactMetric = {
   detail: string
 }
 
+export type CaseFocus = { title: string; points: readonly string[] }
+
 export type CaseStudy = {
   id: string
   title: string
   domain: string
-  period: string
-  role: string
+  /** One-line positioning statement. */
+  headline: string
   context: string
-  highlights: readonly string[]
+  /** Grouped responsibilities and results. */
+  focus: readonly CaseFocus[]
   stack: readonly string[]
+  /** Team scope, never a job title. */
   team?: string
 }
 
@@ -73,7 +78,12 @@ export const CREDENTIALS: readonly string[] = [
   'Lead .NET (L4) assessment passed',
 ]
 
-export const TOOLCHAIN: readonly string[] = ['Claude', 'Codex', 'GitHub Copilot', 'Grok Build']
+export const TOOLCHAIN: readonly string[] = [
+  'Claude',
+  'Codex',
+  'GitHub Copilot',
+  'Grok Build',
+]
 
 export const CLOUD: readonly string[] = ['AWS · 6+ years', 'Azure · 3+ years']
 
@@ -89,17 +99,35 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     id: 'investment-platform',
     title: 'Limited Partners platform',
     domain: 'Global investment · asset management',
-    period: 'Nov 2020 — Present',
-    role: 'Full-stack Engineer, then Development Team Lead (Feb 2022)',
+    headline:
+      'Took a global investment platform from a .NET monolith to serverless AWS, and made AI-assisted delivery how the team ships.',
     context:
-      'A cloud-native platform giving Limited Partners secure access to financial data, documents and reporting. Over six years it grew from a single web portal into a family of independent applications — Documents, Investor Opportunities and Data Rooms portals — plus an internal platform for finance and operations, including a document posting service and controlled data distribution.',
-    highlights: [
-      'Led the transformation from a .NET monolith to microservices, then to serverless on AWS.',
-      'Designed and implemented 50+ Lambda functions and the distributed backend services around them.',
-      'Designed the Data Rooms architecture for secure document sharing.',
-      'Migrated the backend from .NET to Node.js / TypeScript and the database from MSSQL to PostgreSQL, including the data-migration strategy.',
-      'Cut response times by up to 40% and infrastructure cost by about 30%; kept unit-test coverage above 80%.',
-      'Introduced AI-assisted SDLC practices with Claude, Cursor and GitHub Copilot across the team.',
+      'A cloud-native platform giving Limited Partners secure access to financial data, documents and reporting. It grew from a single web portal into a family of independent applications — Documents, Investor Opportunities and Data Rooms portals — plus an internal platform for finance and operations, with a document posting service and controlled data distribution.',
+    focus: [
+      {
+        title: 'Architecture and modernization',
+        points: [
+          'Led the move from a .NET monolith to microservices, then to a serverless architecture on AWS.',
+          'Migrated the backend from .NET to Node.js and TypeScript and the database from MSSQL to PostgreSQL, and set the data-migration strategy.',
+          'Made the platform faster and cheaper to run with caching, CQRS and serverless in place of always-on compute.',
+        ],
+      },
+      {
+        title: 'Platform and data',
+        points: [
+          'Designed and implemented 50+ Lambda functions and the distributed backend services around them.',
+          'Designed the Data Rooms architecture for secure document sharing.',
+          'Kept the platform highly available with blue-green deployments and data replication.',
+        ],
+      },
+      {
+        title: 'AI-native delivery and leadership',
+        points: [
+          'Introduced AI-assisted SDLC practices with Claude, Cursor and GitHub Copilot, improving delivery speed, code quality and productivity.',
+          'Earned internal recognition as an AI Advocate.',
+          'Led the cross-functional team that builds and runs the platform, holding unit-test coverage above 80% through every migration.',
+        ],
+      },
     ],
     stack: [
       'AWS Lambda',
@@ -113,20 +141,32 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       'React',
       'PostgreSQL',
     ],
-    team: '~10 · backend, frontend, QA, DevOps',
+    team: 'Cross-functional team of ~10: backend, frontend, QA and DevOps',
   },
   {
     id: 'reporting-engine',
     title: 'Banking reporting engine',
     domain: 'Banking · reporting & notifications',
-    period: '2017',
-    role: 'Senior Software Engineer · Team Lead',
+    headline:
+      'Led the reporting layer of a secure banking platform, from data processing to report delivery.',
     context:
       'A large, secure reporting platform of 40+ interconnected services, aggregating and processing financial data from multiple internal banking systems for business and analytics teams.',
-    highlights: [
-      'Led development and support of reporting components and services.',
-      'Built data-processing and report-generation pipelines across internal systems.',
-      'Raised reliability of legacy components through refactoring and tests.',
+    focus: [
+      {
+        title: 'Reporting pipelines',
+        points: [
+          'Designed reporting workflows on Microsoft Workflow Foundation.',
+          'Built data-processing and report-generation pipelines across internal banking systems.',
+          'Delivered reports over FTP/FTPS, SharePoint, email and file shares.',
+        ],
+      },
+      {
+        title: 'Delivery and reliability',
+        points: [
+          'Led development and support of the reporting components and services.',
+          'Raised the reliability of legacy components through refactoring and tests.',
+        ],
+      },
     ],
     stack: ['C#', 'VB.NET', 'ASP.NET Web API 2', 'OData', 'WCF', 'NUnit'],
   },
@@ -134,16 +174,28 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     id: 'call-tracking',
     title: 'Call tracking & reporting',
     domain: 'Property advertising · analytics',
-    period: 'Jun 2019 — Jun 2020',
-    role: 'Development Team Leader · Key Developer',
+    headline:
+      'Architected call analytics for property advertisers, from proof of concept to the MVP delivery plan, and led the team that built it.',
     context:
       'Call analytics for property advertisements: answered, missed and voicemail-redirected calls reported back to advertisers, with the platform integrated into an external call-tracking vendor.',
-    highlights: [
-      'Designed the architecture for the proof of concept and the MVP delivery plan.',
-      'Led a team of ~9 engineers and coordinated cross-team work.',
-      'Fully refactored the reporting engine and built new call-data reports.',
+    focus: [
+      {
+        title: 'Architecture and delivery',
+        points: [
+          'Designed the architecture for the proof of concept and the MVP delivery plan.',
+          'Led the engineering team and coordinated work across the other teams involved.',
+          'Delivered data-migration tools and improved the maintainability of legacy code.',
+        ],
+      },
+      {
+        title: 'Reporting and integration',
+        points: [
+          'Fully refactored the reporting engine and built new call-data reports.',
+          'Added a REST service to manage, establish and retrieve phone-call data, and reworked the ad-creation flow.',
+        ],
+      },
     ],
     stack: ['ASP.NET MVC 5', '.NET Core', 'Web API', 'React', 'MSSQL'],
-    team: '~9 engineers',
+    team: 'Engineering team of ~9',
   },
 ]

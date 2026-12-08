@@ -6,15 +6,48 @@
 // panel behind the text, under a scrim in the stage colour.
 
 .services__tabs
+    --services-tab-active-bg: color-mix(in srgb, var(--landing-color-accent) 7%, var(--landing-color-surface))
     display: grid
     grid-template-columns: minmax(0, 1fr)
     gap: 0.5rem
-    margin: 2.5rem 0 1rem
+    margin: 2.5rem 0 0
 
+    // The selected card's accent bar (between its rounded corners) and the notch pointing at the
+    // panel. `--services-active` is the selected index, set inline; the step is one column plus the gap.
     @media (min-width: 768px)
+        --services-column: calc((100% - 2rem) / 3)
+        --services-step: calc(var(--services-active, 0) * (var(--services-column) + 1rem))
+        position: relative
         grid-template-columns: repeat(3, minmax(0, 1fr))
         gap: 1rem
-        margin-bottom: 1.5rem
+
+        &::before,
+        &::after
+            content: ''
+            position: absolute
+            z-index: 1
+            pointer-events: none
+
+            +motion-ok
+                transition: left 420ms var(--landing-ease)
+
+        &::before
+            top: 1px
+            left: calc(var(--services-step) + var(--landing-radius-lg))
+            width: calc(var(--services-column) - 2 * var(--landing-radius-lg))
+            height: 3px
+            background: var(--landing-color-accent)
+            border-radius: 0 0 3px 3px
+
+        &::after
+            bottom: -0.5rem
+            left: calc(var(--services-step) + var(--services-column) / 2 - 0.5rem)
+            width: 1rem
+            height: 1rem
+            background: var(--services-tab-active-bg)
+            border-right: 1px solid var(--landing-color-accent)
+            border-bottom: 1px solid var(--landing-color-accent)
+            transform: rotate(45deg)
 
 // A flex column, because a stretched button would centre its content vertically.
 .service-tab
@@ -44,60 +77,27 @@
         border-color: color-mix(in srgb, var(--landing-color-accent) 45%, var(--landing-color-border))
         box-shadow: var(--landing-shadow)
 
+    // From 768px the accent bar and the notch belong to the tablist, so they glide between cards.
     &[data-active]
-        background: color-mix(in srgb, var(--landing-color-accent) 7%, var(--landing-color-surface))
+        background: var(--services-tab-active-bg)
         border-color: var(--landing-color-accent)
         box-shadow: inset 3px 0 0 var(--landing-color-accent)
 
         @media (min-width: 768px)
-            box-shadow: inset 0 3px 0 var(--landing-color-accent), var(--landing-shadow)
+            box-shadow: var(--landing-shadow)
 
-            // A notch under the selected card points at the panel.
-            &::after
-                content: ''
-                position: absolute
-                bottom: calc(-0.5rem - 1px)
-                left: 50%
-                width: 1rem
-                height: 1rem
-                background: inherit
-                border-right: 1px solid var(--landing-color-accent)
-                border-bottom: 1px solid var(--landing-color-accent)
-                transform: translateX(-50%) rotate(45deg)
-
-// Phones: icon, name, number and chevron in one row. From 768px: icon, number and chevron, then
-// name and teaser.
+// Phones: icon, name and number in one row. From 768px: icon and number, then name and teaser.
 .service-tab__label
     display: grid
-    grid-template-columns: auto minmax(0, 1fr) auto auto
-    grid-template-areas: 'icon name number chevron'
+    grid-template-columns: auto minmax(0, 1fr) auto
+    grid-template-areas: 'icon name number'
     align-items: center
     gap: 0 0.75rem
 
     @media (min-width: 768px)
-        grid-template-columns: auto minmax(0, 1fr) auto
-        grid-template-areas: 'icon number chevron' 'name name name' 'teaser teaser teaser'
+        grid-template-columns: auto minmax(0, 1fr)
+        grid-template-areas: 'icon number' 'name name' 'teaser teaser'
         align-items: start
-
-// Points down while closed and flips when its card is open.
-.service-tab__chevron
-    grid-area: chevron
-    display: grid
-    place-items: center
-    color: var(--landing-color-text-muted)
-
-    svg
-        width: 18px
-        height: 18px
-
-        +motion-ok
-            transition: transform var(--landing-duration) var(--landing-ease)
-
-    .service-tab[data-active] &
-        color: var(--landing-color-accent)
-
-        svg
-            transform: rotate(180deg)
 
 .service-tab__icon
     grid-area: icon
@@ -124,6 +124,13 @@
     .service-tab[data-active] &
         color: var(--landing-color-on-accent)
         background: var(--landing-color-accent)
+
+        +motion-ok
+            animation: service-icon-pop 360ms var(--landing-ease)
+
+@keyframes service-icon-pop
+    50%
+        transform: scale(1.15)
 
 .service-tab__number
     grid-area: number
@@ -166,9 +173,17 @@
 .services-stage
     +night-stage
     --services-scrim-even: 74%
+    --services-enter-x: 1.5rem
     position: relative
     isolation: isolate
+    margin-top: 1rem
     border-radius: var(--landing-radius-lg)
+
+    @media (min-width: 768px)
+        margin-top: 1.5rem
+
+    &[data-direction='prev']
+        --services-enter-x: -1.5rem
 
 // The scene: a 4:3 banner on phones, cropped to the subject and fading into the stage colour; from
 // 768px it fills the panel.
@@ -210,20 +225,22 @@
     @media (min-width: 768px)
         object-position: 75% 50%
 
+    // A slow push-in: the incoming scene settles from 108% while it fades in.
     +motion-ok
-        transition: opacity 420ms var(--landing-ease)
+        transform: scale(1.08)
+        transition: opacity 600ms var(--landing-ease), transform 1400ms cubic-bezier(0.16, 1, 0.3, 1)
 
     &[data-active]
         opacity: 1
+
+        +motion-ok
+            transform: scale(1)
 
 .service-panel
     display: grid
     gap: 1.75rem
     padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem)
     border-radius: inherit
-
-    +motion-ok
-        animation: service-panel-in 320ms var(--landing-ease) both
 
     @media (min-width: 768px)
         padding-top: clamp(1.75rem, 4vw, 3rem)
@@ -237,10 +254,34 @@
     &:focus-visible
         outline-offset: -6px
 
+// A panel's content mounts when its card is picked, so these entrances replay on every switch. Each
+// block slides in from the side the visitor moved toward (`--services-enter-x`), one after another.
+.service-panel__title,
+.service-panel__lead,
+.service-panel__reason,
+.service-panel__deliverables
+    +motion-ok
+        animation: service-panel-in 480ms var(--landing-ease) both
+
+.service-panel__lead
+    animation-delay: 60ms
+
+.service-panel__reason
+    animation-delay: 120ms
+
+    &:nth-child(2)
+        animation-delay: 180ms
+
+    &:nth-child(3)
+        animation-delay: 240ms
+
+.service-panel__deliverables
+    animation-delay: 300ms
+
 @keyframes service-panel-in
     from
         opacity: 0
-        transform: translateY(10px)
+        transform: translateX(var(--services-enter-x))
 
 .service-panel__title
     margin: -1rem 0 0

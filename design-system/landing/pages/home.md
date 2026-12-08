@@ -17,7 +17,7 @@ The generated overrides read the query's "AI transformation" as an AI chat produ
 
 - **Max Width:** 72rem (`--landing-max`) for sections; text blocks keep the 42rem reading measure
 - **Layout:** Multi-column from 1024px (card grids, horizontal stepper, hero facts row); the hero copy keeps one column over a full-width photo; single column below 768px
-- **Sections:** Hero (mission and credibility) > Proof (attributed metrics) > Services > Selected work > Approach > Writing > Contact
+- **Sections:** Hero (mission and credibility) > Proof (attributed metrics) > Selected work > Services > Approach > Writing > Contact
 
 ### Spacing Overrides
 
@@ -42,4 +42,5 @@ The generated overrides read the query's "AI transformation" as an AI chat produ
 
 - Hero after the user's LinkedIn banner: "AI Champion" headline, availability pill, four pillars on a night stage in every theme (per-breakpoint images of data mountains, code-drawn stars and satellites with a scroll parallax, a scrim in the theme's band tint; text contrast measured over the image), then the motto and the facts row (experience, cloud, AI toolchain, credentials)
 - Services explorer: an h2-sized glowing kicker, three card tabs over one night-stage panel ("Why it is like this", "Why it is important", "What value it brings to your business", "What you get") with a generated night scene per service behind the text (contrast measured over the scene); tab semantics follow the WAI-ARIA Tabs pattern (built-in default, no catalog row)
+- Selected work: the featured case study on a night stage (generated scene, scrim, three frosted focus tiles; contrast measured over the scene), the others as themed cards with a scene header; case studies carry a headline and grouped focus points, never dates or job titles
 - Metric grid, case-study cards with stack chips, numbered stepper, contact band

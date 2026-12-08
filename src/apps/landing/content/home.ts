@@ -33,15 +33,15 @@ export const HOME_META = {
 
 /** Section anchors on the home page, shared by the header and in-page links. */
 export const SECTIONS = {
-  services: 'services',
   work: 'work',
+  services: 'services',
   approach: 'approach',
   contact: 'contact',
 } as const
 
 export const NAV = [
-  { label: 'Services', id: SECTIONS.services },
   { label: 'Work', id: SECTIONS.work },
+  { label: 'Services', id: SECTIONS.services },
   { label: 'Approach', id: SECTIONS.approach },
 ] as const
 
@@ -225,16 +225,40 @@ export const SERVICES = {
   }[],
 } as const
 
+/** A case study's night scene, keyed by case id; files and sizes come from scripts/work-art.mjs. */
+const workArt = (id: string) => {
+  const file = (size: number) => `/assets/brand/work-${id}-${size}.webp`
+  return {
+    src: file(1280),
+    srcSet: `${file(640)} 640w, ${file(960)} 960w, ${file(1280)} 1280w, ${file(1920)} 1920w`,
+    width: 1920,
+    height: 1080,
+  }
+}
+
+export type WorkArt = ReturnType<typeof workArt>
+
+const WORK_ART: Readonly<Partial<Record<string, WorkArt>>> = {
+  'investment-platform': workArt('investment-platform'),
+  'reporting-engine': workArt('reporting-engine'),
+  'call-tracking': workArt('call-tracking'),
+}
+
 export const WORK = {
   kicker: 'Selected work',
-  title: 'Built and led in regulated industries',
-  intro: 'Client names stay under NDA; the work, the roles and the results are real.',
+  title: 'Platforms I architected, modernized and led',
+  intro:
+    'Architecture, modernization and the teams that deliver it, in fintech, banking and beyond. Client names stay under NDA; the work and the results are real.',
   featured: 'Featured case study',
-  highlights: 'What I did',
+  focus: 'What I led',
   stack: 'Stack',
-  role: 'Role',
-  period: 'Period',
   team: 'Team',
+  art: WORK_ART,
+  /** The featured card spans the 72rem column; compact cards take half of it from 768px. */
+  artSizes: {
+    featured: '(min-width: 1248px) 72rem, 94vw',
+    compact: '(min-width: 1248px) 36rem, (min-width: 768px) 47vw, 94vw',
+  },
 } as const
 
 export const APPROACH = {

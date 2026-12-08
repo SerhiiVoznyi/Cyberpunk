@@ -20,8 +20,8 @@ export const HomePage = () => {
       <title>{HOME_META.title}</title>
       <HomeHero />
       <HomeProof />
-      <HomeServices />
       <HomeWork />
+      <HomeServices />
       <HomeApproach />
       <HomeWriting />
       <HomeContact />

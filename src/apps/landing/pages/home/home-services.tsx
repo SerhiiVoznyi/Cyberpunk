@@ -1,13 +1,12 @@
 import './home-services.sass'
 
-import { type ComponentType, useState } from 'react'
+import { type ComponentType, type CSSProperties, useState } from 'react'
 import { preload } from 'react-dom'
 import { Tabs } from '@mantine/core'
 import { useMediaQuery } from '@mantine/hooks'
 
 import {
   CheckIcon,
-  ChevronDownIcon,
   CompassIcon,
   LayersIcon,
   UsersIcon,
@@ -29,8 +28,7 @@ const ICONS: Record<ServiceIcon, ComponentType> = {
 
 const REASONS = ['cause', 'importance', 'value'] as const
 
-const isServiceId = (value: string | null): value is ServiceId =>
-  SERVICES.items.some((service) => service.id === value)
+const indexOf = (id: string | null) => SERVICES.items.findIndex((service) => service.id === id)
 
 const ids = (id: ServiceId) => ({
   name: `service-${id}-name`,
@@ -38,7 +36,7 @@ const ids = (id: ServiceId) => ({
   title: `service-${id}-title`,
 })
 
-/** Hovering or focusing a card fetches its scene, so the panel opens with it on the first click. */
+/** Hovering or focusing a card fetches its lazy scene, so it is ready when the card is picked. */
 const preloadArt = (service: (typeof SERVICES.items)[number]) =>
   preload(service.art.src, {
     as: 'image',
@@ -47,12 +45,17 @@ const preloadArt = (service: (typeof SERVICES.items)[number]) =>
   })
 
 /**
- * Three card tabs over one night-stage panel, which stays hidden until a card is clicked; clicking the
- * open card closes it again. All scenes sit in one layer outside the panels, so the active one
- * cross-fades in; the panels hold only text.
+ * Three card tabs over one night-stage panel; the first is open on load and one is always selected.
+ * All scenes sit in one layer outside the panels, so the active one cross-fades in; the panels hold
+ * only text, which enters from the side the visitor moved toward.
  */
 export const HomeServices = () => {
-  const [active, setActive] = useState<ServiceId | null>(null)
+  const [selection, setSelection] = useState<{ id: ServiceId; direction: 'next' | 'prev' }>({
+    id: SERVICES.items[0].id,
+    direction: 'next',
+  })
+  const active = selection.id
+  const activeIndex = indexOf(active)
   // Phones stack the cards, so the tablist turns vertical and Up/Down move between them.
   const wide = useMediaQuery('(min-width: 768px)', undefined, {
     getInitialValueInEffect: false,
@@ -69,7 +72,6 @@ export const HomeServices = () => {
           kicker={SERVICES.kicker}
           title={SERVICES.title}
           intro={SERVICES.intro}
-          displayKicker
         />
         <Tabs
           id="services-explorer"
@@ -77,12 +79,19 @@ export const HomeServices = () => {
           classNames={{ tabLabel: 'service-tab__label' }}
           unstyled
           value={active}
-          onChange={(value) => setActive(isServiceId(value) ? value : null)}
-          allowTabDeactivation
+          onChange={(value) => {
+            const next = indexOf(value)
+            if (next < 0) return
+            setSelection((current) => ({
+              id: SERVICES.items[next].id,
+              direction: next < indexOf(current.id) ? 'prev' : 'next',
+            }))
+          }}
           activateTabWithKeyboard={false}
           orientation={wide ? 'horizontal' : 'vertical'}>
           <Tabs.List
             className="services__tabs"
+            style={{ '--services-active': activeIndex } as CSSProperties}
             aria-labelledby={`${SECTIONS.services}-title`}>
             {SERVICES.items.map((service, index) => {
               const Icon = ICONS[service.icon]
@@ -106,11 +115,6 @@ export const HomeServices = () => {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <span
-                    className="service-tab__chevron"
-                    aria-hidden="true">
-                    <ChevronDownIcon />
-                  </span>
-                  <span
                     id={ids(service.id).name}
                     className="service-tab__name">
                     {service.title}
@@ -127,7 +131,7 @@ export const HomeServices = () => {
 
           <div
             className="services-stage"
-            hidden={active === null}>
+            data-direction={selection.direction}>
             <div
               className="services-stage__art"
               aria-hidden="true">

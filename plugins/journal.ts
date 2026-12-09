@@ -41,6 +41,7 @@ export type Source = {
   summary: string
   cover?: string
   altCover?: string
+  listCover?: string
   draft: boolean
   body: string
 }
@@ -84,6 +85,7 @@ export const readSources = (dir: string): Source[] => {
         summary: asString(data.summary),
         cover: asString(data.cover) || undefined,
         altCover: asString(data.altCover) || undefined,
+        listCover: asString(data.listCover) || undefined,
         draft: data.draft === true,
         body,
       },
@@ -214,6 +216,7 @@ const compile = (sources: readonly Source[], includeDrafts: boolean): Compiled =
     summary: source.summary,
     ...(source.cover ? { cover: source.cover } : {}),
     ...(source.altCover ? { altCover: source.altCover } : {}),
+    ...(source.listCover ? { listCover: source.listCover } : {}),
     readingMinutes: estimateReadingMinutes(source.body),
     position: index + 1,
   }))

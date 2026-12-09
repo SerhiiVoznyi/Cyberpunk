@@ -4,11 +4,11 @@ import { type CSSProperties, useRef } from 'react'
 
 import { IMPACT, IMPACT_INTRO } from '@/shared/track-record'
 import { PROOF, SECTIONS } from '@landing/content/home'
+import { useEntrance } from '@landing/lib/motion/use-entrance'
 import { useLandingTheme } from '@landing/lib/theme/use-landing-theme'
 
 import { SectionHead } from './section-head'
 import { countAt, useCountUp } from './use-count-up'
-import { useEntrance } from './use-entrance'
 
 /**
  * The navy band over an orbit scene (a space station above a planet's night side): frosted metric tiles enter one after another, their numbers

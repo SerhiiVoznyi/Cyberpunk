@@ -11,8 +11,9 @@
 
 ## Blog posts
 
-- One file per post in `src/shared/content/posts/`, kebab-case name. Every post appears in both apps: the landing blog (`/blog/<slug>`) and the artbook Journal (`/cyberpunk/blog/<slug>`). Each post has frontmatter with `title`, `date` (ISO), `summary`, `tags` (lowercase), optional `slug`, `cover`, `altCover`, `draft`.
+- One file per post in `src/shared/content/posts/`, kebab-case name. Every post appears in both apps: the landing blog (`/blog/<slug>`) and the artbook Journal (`/cyberpunk/blog/<slug>`). Each post has frontmatter with `title`, `date` (ISO), `summary`, `tags` (lowercase), optional `slug`, `cover`, `altCover`, `listCover`, `draft`.
 - `cover` is the article plate (WebP). Optional `altCover` is card-only art on journal / related plates; when set, cards prefer it over `cover` (GIF allowed for motion).
+- Optional `listCover` is the row art on the landing `/blog` list and the card header in the home "Latest writing" section (`/assets/art/journal/<slug>/list.webp`); the artbook never reads it. It is a generated night scene in the landing palette, rendered by `node scripts/post-art.mjs <slug>` from `scripts/source/post-<slug>.jpg` (see [`landing-design.md`](landing-design.md#blog-pages)).
 - Posts are compiled at build time by `plugins/journal.ts`, never bundled: the bundle carries only a small manifest (`virtual:journal-manifest`), and everything else is static JSON under `/journal/` (24-entry index, tag and month pages, one file per entry with its html and neighbours, search shards). Client code reads it through the async, cached API in `src/shared/posts/posts.service.ts` (imported from the `@/shared/posts` barrel); do not import markdown, `frontmatter.ts` or `markdown.ts` into the client.
 - `plugins/site-index.ts` turns the same posts into the crawler and AI files: `sitemap.xml`, `llms.txt`, `llms-full.txt` and a markdown copy of each post at `/blog/<slug>.md` (drafts left out). Publishing a post updates them on the next build; never hand-edit them. The site URL lives in `SITE_URL` there, in `use-canonical.ts`, and in `index.html` (canonical, `og:image`, JSON-LD); change all three together. The crawler policy is `public/robots.txt`: search engines and AI answer bots allowed, AI training crawlers blocked.
 - `JOURNAL_FIXTURES=<n> npm run build -- --outDir dist-fixtures` adds `n` synthetic entries for load testing. Never deploy that output or commit generated fixtures; delete `dist-fixtures` afterwards.
@@ -36,4 +37,5 @@
 ## Audio
 
 - Soundtrack files live in `public/assets/audio/` and are git-ignored on purpose: the current tracks are licensed game music. Never commit MP3s or remove that ignore rule.
-- The playlist is `src/apps/cyberpunk/content/soundtrack.ts`. Missing files are detected at runtime, and the player starts muted and paused; keep both behaviors.
+- The playlist is `src/apps/cyberpunk/content/soundtrack.ts`. Missing files are detected at runtime; keep that.
+- The soundtrack autoplays (the user's request, replacing the earlier muted-and-paused start). Browsers block audible autoplay until a gesture, so a blocked start waits for the reader's first click, key or tap. Pausing or muting stores `sv:soundtrack-off` and stops autoplay on later visits; play or unmute clears it. While autoplayed music plays, the mute button (and the phone drawer trigger) pulse yellow (`.soundtrack-beacon`) until the reader uses a sound control or 20 seconds pass; using a control stores `sv:soundtrack-hint-seen`.

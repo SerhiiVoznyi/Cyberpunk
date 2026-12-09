@@ -3,9 +3,9 @@ import './home-approach.sass'
 import { type CSSProperties, useRef } from 'react'
 
 import { APPROACH, SECTIONS } from '@landing/content/home'
+import { useEntrance } from '@landing/lib/motion/use-entrance'
 
 import { SectionHead } from './section-head'
-import { useEntrance } from './use-entrance'
 
 /**
  * Four step cards on a timeline: each number is a node on the line, which draws from one step to the

@@ -6,6 +6,7 @@ summary: Windows 11 is becoming an AI-first OS. The problem is not AI but defaul
 tags: [ai, privacy, windows, opinion]
 cover: /assets/art/journal/microsofts-ai-strategy-in-windows-11/cover.webp
 altCover: /assets/art/journal/microsofts-ai-strategy-in-windows-11/cover.gif
+listCover: /assets/art/journal/microsofts-ai-strategy-in-windows-11/list.webp
 ---
 
 > "How Productivity Tools Are Overloading Software Engineers"

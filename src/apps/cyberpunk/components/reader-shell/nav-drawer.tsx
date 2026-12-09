@@ -11,6 +11,7 @@ import {
 import { Link, useLocation } from 'react-router-dom'
 
 import { PROFILE } from '@cyberpunk/content/profile'
+import { useSoundtrack } from '@cyberpunk/lib/audio'
 import { useSpreadNavigation } from '@cyberpunk/lib/reader'
 
 import { DisplayTitle } from '../display-title/display-title'
@@ -27,6 +28,7 @@ export const NavDrawer = () => {
   const titleId = useId()
   const { pathname } = useLocation()
   const { spread } = useSpreadNavigation()
+  const { isHinting } = useSoundtrack()
 
   const open = () => {
     dialogRef.current?.showModal()
@@ -65,6 +67,7 @@ export const NavDrawer = () => {
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           onClick={open}
+          className={isHinting && !isOpen ? 'soundtrack-beacon' : undefined}
         />
       </div>
       <dialog

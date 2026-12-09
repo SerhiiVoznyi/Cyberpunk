@@ -6,6 +6,7 @@ summary: How productivity tools are overloading software engineers: the producti
 tags: [ai, burnout, research]
 cover: /assets/art/journal/ai-exhaustion/cover.webp
 altCover: /assets/art/journal/ai-exhaustion/cover.gif
+listCover: /assets/art/journal/ai-exhaustion/list.webp
 ---
 
 > "How Productivity Tools Are Overloading Software Engineers"

@@ -19,6 +19,45 @@
     +motion-reduce
         transition: none
 
+// With art the card copies the compact work cards: a 16:9 scene fading into the surface, zoom on hover.
+.post-card--art
+    overflow: hidden
+    border-radius: var(--landing-radius-lg)
+
+    @media (hover: hover)
+        &:hover
+            border-color: color-mix(in srgb, var(--landing-color-accent) 55%, var(--landing-color-border))
+            box-shadow: var(--landing-shadow)
+
+            +motion-ok
+                transform: translateY(-4px)
+
+    +motion-ok
+        transition: transform 320ms var(--landing-ease), border-color var(--landing-duration) ease, box-shadow 320ms ease
+
+.post-card__art
+    position: relative
+    aspect-ratio: 16 / 9
+    margin: -1.25rem -1.25rem 0.25rem
+    overflow: hidden
+    mask-image: linear-gradient(to bottom, #000 45%, transparent)
+
+    img
+        position: absolute
+        inset: 0
+        width: 100%
+        height: 100%
+        object-fit: cover
+        object-position: 70% 50%
+
+        +motion-ok
+            transition: scale 700ms var(--landing-ease)
+
+        @media (hover: hover)
+            .post-card:hover &
+                +motion-ok
+                    scale: 1.06
+
 .post-card__meta
     margin: 0
     font-size: 0.875rem

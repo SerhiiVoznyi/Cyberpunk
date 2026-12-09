@@ -350,15 +350,22 @@ export const BACK_TO_TOP = {
 } as const
 
 export const FOOTER = {
-  tagline: 'AI transformation that ships to production, from strategy to working teams.',
+  tagline: 'I help businesses take AI from pilot to production.',
   status: PROFILE_FACTS.availability.status,
   exploreLabel: 'Explore',
   connectLabel: 'Connect',
-  explore: [...NAV, { label: 'Contact', id: SECTIONS.contact }],
+  explore: [
+    { label: 'Selected work', id: SECTIONS.work },
+    { label: 'Services', id: SECTIONS.services },
+    { label: 'Approach', id: SECTIONS.approach },
+    { label: 'Contact', id: SECTIONS.contact },
+  ],
+  blog: HEADER.blog,
+  emailLabel: 'Email',
   copy: {
     label: 'Copy email address',
-    done: 'Email copied',
-    failed: 'Copy failed, the address is selected',
+    done: 'Email address copied',
+    failed: 'Could not copy automatically. The address is selected.',
   },
   edition: {
     tag: '/// night_city.edition',

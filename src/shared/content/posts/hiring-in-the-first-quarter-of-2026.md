@@ -6,6 +6,7 @@ summary: Twenty-plus interview sessions in one quarter: AI CV scanners, the 37% 
 tags: [career, hiring]
 cover: /assets/art/journal/hiring-in-the-first-quarter-of-2026/cover.webp
 altCover: /assets/art/journal/hiring-in-the-first-quarter-of-2026/cover.gif
+listCover: /assets/art/journal/hiring-in-the-first-quarter-of-2026/list.webp
 ---
 
 > "The Old Rules Are Gone. The New Ones Are… **Complicated**"

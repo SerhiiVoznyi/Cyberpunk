@@ -6,6 +6,7 @@ summary: A practical blueprint for systems that detect, diagnose and fix themsel
 tags: [architecture, resilience, observability, typescript]
 cover: /assets/art/journal/architecture-of-self-healed-systems/cover.webp
 altCover: /assets/art/journal/architecture-of-self-healed-systems/cover.gif
+listCover: /assets/art/journal/architecture-of-self-healed-systems/list.webp
 ---
 
 _(A drop of wisdom in the ocean of madness)_

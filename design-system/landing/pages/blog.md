@@ -16,7 +16,8 @@ The generated overrides carried AI chat product rows (typing indicators, streame
 ### Layout Overrides
 
 - **Max Width:** 56rem (`--landing-wide`) for the post list, 42rem (`--landing-measure`) for post bodies
-- **Layout:** Single column; the list is a responsive card grid
+- **Layout:** Single column; `/blog` lists posts as full-width rows (copy left, the post's `listCover` night scene fading in on the right from 768px, a 3:1 banner on top below it). Home "Latest writing" keeps its card grid, with the same scene as a 16:9 card header; "Related posts" stay plain cards.
+- **Head:** a display kicker over the `h1` and intro, with the home sections' halo and grid texture
 
 ### Spacing Overrides
 
@@ -39,4 +40,8 @@ The generated overrides carried AI chat product rows (typing indicators, streame
 
 ## Page-Specific Components
 
-- Post card, tag filter, prose
+- Post row (`/blog`), post card (home and related posts), tag filter, prose
+
+### Imagery
+
+- Row art is one generated 16:9 night scene per post (navy and ice-blue, subject on the right, no people, readable text or logos), set by `listCover`. Copy never overlaps it, so text contrast is the token pairs (lowest 5.93:1, Light).

@@ -46,6 +46,7 @@ summary: One or two sentences for cards and the map.
 tags: [architecture, aws]
 cover: /assets/art/server-hall.webp
 altCover: /assets/art/journal/a-title/cover.gif
+listCover: /assets/art/journal/a-title/list.webp
 draft: false
 ---
 

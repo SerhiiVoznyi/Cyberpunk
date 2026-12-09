@@ -17,9 +17,9 @@ import {
   type ServiceId,
   SERVICES,
 } from '@landing/content/home'
+import { useEntrance } from '@landing/lib/motion/use-entrance'
 
 import { SectionHead } from './section-head'
-import { useEntrance } from './use-entrance'
 
 const ICONS: Record<ServiceIcon, ComponentType> = {
   compass: CompassIcon,

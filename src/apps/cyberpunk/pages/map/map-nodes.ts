@@ -151,6 +151,9 @@ const buildSockets = (): MapSocket[] => {
 
 export const MAP_SOCKETS: readonly MapSocket[] = buildSockets()
 
+/** The exit plug: a smaller tile under the root, clear of its wire fan; the plate's bleed crops the board edge. */
+export const MAP_JACK = { x: ROOT[0], y: 412, size: 44, code: 'JCK_OUT' } as const
+
 const HALF = PERK_SIZE / 2
 const CHAMFER = 10
 
@@ -315,6 +318,12 @@ const buildStubs = (): BoardStub[] => {
       label: '',
     })
   }
+
+  stubs.push({
+    d: `M${MAP_JACK.x - MAP_JACK.size / 2 - 4} ${MAP_JACK.y}H0`,
+    pad: [0, MAP_JACK.y],
+    label: '',
+  })
 
   // A stub only leaves a tile on a side with no tile stacked there and no outer lane running
   // past, so it never crosses a caption or a live wire.

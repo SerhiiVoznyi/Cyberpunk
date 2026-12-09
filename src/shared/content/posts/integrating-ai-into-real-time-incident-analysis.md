@@ -6,6 +6,7 @@ summary: An AIOps enrichment pattern: a small Lambda between Grafana and PagerDu
 tags: [ai, aiops, incident-management, aws]
 cover: /assets/art/journal/integrating-ai-into-real-time-incident-analysis/cover.webp
 altCover: /assets/art/journal/integrating-ai-into-real-time-incident-analysis/cover.gif
+listCover: /assets/art/journal/integrating-ai-into-real-time-incident-analysis/list.webp
 ---
 
 ![A person in a chair giving a presentation to a group of people](/assets/art/journal/integrating-ai-into-real-time-incident-analysis/image1.webp)

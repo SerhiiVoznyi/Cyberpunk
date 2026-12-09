@@ -6,6 +6,7 @@ summary: Maximize impact, minimize cost: task decomposition, a tool-agnostic ai 
 tags: [ai, agents, cost-optimization]
 cover: /assets/art/journal/ai-adoption-for-software-engineers/cover.webp
 altCover: /assets/art/journal/ai-adoption-for-software-engineers/cover.gif
+listCover: /assets/art/journal/ai-adoption-for-software-engineers/list.webp
 ---
 
 > "**Maximize** impact, **minimize** cost"

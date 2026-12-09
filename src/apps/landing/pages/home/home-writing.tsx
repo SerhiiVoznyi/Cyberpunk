@@ -42,6 +42,7 @@ export const HomeWriting = () => {
               <PostCard
                 post={post}
                 headingLevel={3}
+                withArt
               />
             </li>
           ))}

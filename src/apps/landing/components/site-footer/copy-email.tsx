@@ -44,9 +44,10 @@ export const CopyEmail = () => {
         href={CONTACT.href}
         className="site-footer__link">
         <MailIcon />
+        <span className="visually-hidden">{`${FOOTER.emailLabel} `}</span>
         <span
           ref={addressRef}
-          className="site-footer__address">
+          className="site-footer__address site-footer__text">
           {CONTACT.address}
         </span>
       </a>

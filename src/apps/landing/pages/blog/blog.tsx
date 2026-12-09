@@ -14,7 +14,7 @@ import { ErrorBoundary } from '@landing/components/error-boundary/error-boundary
 import { useCanonical } from '@landing/components/page-meta/use-canonical'
 import { useMetaDescription } from '@landing/components/page-meta/use-meta-description'
 import { PageShell } from '@landing/components/page-shell/page-shell'
-import { PostCard, PostCardSkeleton } from '@landing/components/post-card/post-card'
+import { PostRow, PostRowSkeleton } from '@landing/components/post-row/post-row'
 import { TagFilter } from '@landing/components/tag-filter/tag-filter'
 import { BLOG } from '@landing/content/blog'
 
@@ -23,18 +23,17 @@ type SelectTag = (key: string | null) => void
 const Skeletons = ({ count }: { count: number }) =>
   Array.from({ length: count }, (_, index) => (
     <li key={index}>
-      <PostCardSkeleton />
+      <PostRowSkeleton />
     </li>
   ))
 
 const PostRange = ({ source, start }: { source: JournalSource; start: number }) => {
   const posts = use(fetchRange(source, start, BLOG.pageSize))
   return posts.map((post) => (
-    <li key={post.slug}>
-      <PostCard
-        post={post}
-        headingLevel={2}
-      />
+    <li
+      key={post.slug}
+      className="landing-reveal">
+      <PostRow post={post} />
     </li>
   ))
 }
@@ -57,13 +56,13 @@ const PostList = ({ tag, onSelect }: { tag: string | null; onSelect: SelectTag }
   if (total === 0) {
     return (
       <div className="blog__empty">
-        <p>{tag ? 'No posts are filed under this tag.' : 'No posts yet.'}</p>
+        <p>{tag ? BLOG.emptyTag : BLOG.empty}</p>
         {tag && (
           <button
             type="button"
             className="landing-button landing-button--secondary"
             onClick={() => onSelect(null)}>
-            Show all posts
+            {BLOG.showAll}
           </button>
         )}
       </div>
@@ -92,14 +91,14 @@ const PostList = ({ tag, onSelect }: { tag: string | null; onSelect: SelectTag }
         <p
           className="blog__status"
           role="status">
-          Showing {shown} of {total} {total === 1 ? 'post' : 'posts'}
+          {BLOG.status(shown, total)}
         </p>
         {shown < total && (
           <button
             type="button"
             className="landing-button landing-button--secondary"
             onClick={() => setPages((count) => count + 1)}>
-            Load more posts
+            {BLOG.loadMore}
           </button>
         )}
       </div>
@@ -111,12 +110,12 @@ const LoadError = ({ retry }: { retry: () => void }) => (
   <div
     className="blog__empty"
     role="alert">
-    <p>The posts could not be loaded. Check your connection and try again.</p>
+    <p>{BLOG.error}</p>
     <button
       type="button"
       className="landing-button landing-button--secondary"
       onClick={retry}>
-      Try again
+      {BLOG.retry}
     </button>
   </div>
 )
@@ -139,33 +138,38 @@ export const BlogPage = () => {
   const select: SelectTag = (key) => setParams(key ? { tag: key } : {})
 
   return (
-    <PageShell className="blog landing-column landing-column--wide">
+    <PageShell className="blog">
       <title>{`${BLOG.title} — Serhii Voznyi`}</title>
-      <header className="blog__header">
-        <h1 className="blog__title">{BLOG.title}</h1>
-        <p className="blog__intro">{BLOG.intro}</p>
-      </header>
-      {chips.length > 0 && (
-        <TagFilter
-          tags={chips}
-          selected={tag}
-          onSelect={select}
-        />
-      )}
-      <ErrorBoundary fallback={(retry) => <LoadError retry={retry} />}>
-        <Suspense
-          fallback={
-            <ol className="blog__list">
-              <Skeletons count={3} />
-            </ol>
-          }>
-          <PostList
-            key={tag ?? ''}
-            tag={tag}
+      <div className="landing-column landing-column--wide">
+        <header className="blog__header">
+          <p className="landing-section__kicker landing-section__kicker--display">
+            {BLOG.kicker}
+          </p>
+          <h1 className="landing-section__title blog__title">{BLOG.heading}</h1>
+          <p className="landing-section__intro">{BLOG.intro}</p>
+        </header>
+        {chips.length > 0 && (
+          <TagFilter
+            tags={chips}
+            selected={tag}
             onSelect={select}
           />
-        </Suspense>
-      </ErrorBoundary>
+        )}
+        <ErrorBoundary fallback={(retry) => <LoadError retry={retry} />}>
+          <Suspense
+            fallback={
+              <ol className="blog__list">
+                <Skeletons count={3} />
+              </ol>
+            }>
+            <PostList
+              key={tag ?? ''}
+              tag={tag}
+              onSelect={select}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      </div>
     </PageShell>
   )
 }

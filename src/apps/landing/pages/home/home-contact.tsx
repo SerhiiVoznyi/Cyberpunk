@@ -10,9 +10,9 @@ import {
   SECTIONS,
   TELEGRAM,
 } from '@landing/content/home'
+import { useEntrance } from '@landing/lib/motion/use-entrance'
 
 import { SectionHead } from './section-head'
-import { useEntrance } from './use-entrance'
 
 /**
  * The closing call to action on the navy band over a night horizon, where a glowing envelope sends a

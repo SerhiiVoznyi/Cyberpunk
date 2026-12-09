@@ -236,6 +236,22 @@
     span
         color: var(--app-color-cyan)
 
+// The soundtrack started on its own: its off switch pulses yellow until the reader uses a control.
+.hud-button.soundtrack-beacon
+    color: var(--app-color-yellow)
+    border-color: var(--app-color-yellow)
+    animation: soundtrack-beacon 1.6s ease-out infinite
+
+    body[data-fx='reduced'] &
+        animation: none
+        box-shadow: 0 0 0 2px rgba(252, 238, 10, 0.45)
+
+@keyframes soundtrack-beacon
+    0%
+        box-shadow: 0 0 0 0 rgba(252, 238, 10, 0.7)
+    70%, 100%
+        box-shadow: 0 0 0 0.6rem rgba(252, 238, 10, 0)
+
 .zoom-controls
     display: flex
     gap: 0.1rem
@@ -310,6 +326,10 @@
 @media (prefers-reduced-motion: reduce)
     .top-bar__pulse
         animation: none
+
+    .hud-button.soundtrack-beacon
+        animation: none
+        box-shadow: 0 0 0 2px rgba(252, 238, 10, 0.45)
 
     .spread-stage__canvas
         transition: none

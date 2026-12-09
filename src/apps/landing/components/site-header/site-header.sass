@@ -1,4 +1,5 @@
 @use '../../styles/motion' as *
+@use '../../styles/wordmark' as *
 
 // Sticky bar across the full width; its row aligns with the home sections at --landing-max. It sits flat
 // on the page at the top and lifts off it (border and shadow) once the page scrolls.
@@ -31,17 +32,9 @@
 
 // The wordmark: the name in tracked capitals over a quieter motto, both left-aligned.
 .site-header__mark
-    display: inline-flex
-    flex-direction: column
-    align-items: flex-start
-    justify-content: center
-    gap: 0.125rem
+    +wordmark
     justify-self: start
-    min-height: 44px
     margin-right: auto
-    color: var(--landing-color-text)
-    text-decoration: none
-    border-radius: var(--landing-radius)
 
     +motion-ok
         transition: opacity var(--landing-duration) var(--landing-ease)
@@ -51,21 +44,10 @@
             opacity: 0.82
 
 .site-header__name
-    font-family: var(--landing-font-heading)
-    font-size: 1.1rem
-    font-weight: 800
-    line-height: 1.1
-    letter-spacing: 0.08em
-    text-transform: uppercase
-    white-space: nowrap
+    +wordmark-name
 
 .site-header__motto
-    font-size: 0.75rem
-    font-weight: 500
-    line-height: 1.2
-    letter-spacing: 0.02em
-    color: var(--landing-color-text-muted)
-    white-space: nowrap
+    +wordmark-motto
 
 .site-header__nav
     @media (max-width: 767px)

@@ -8,6 +8,8 @@ export type PostSummary = {
   cover?: string
   /** Optional card art; when set, journal cards prefer this over `cover`. */
   altCover?: string
+  /** Optional row art for the landing blog list; never read by the artbook. */
+  listCover?: string
   readingMinutes: number
   /** 1 is the newest entry; positions are stable for a given build. */
   position: number

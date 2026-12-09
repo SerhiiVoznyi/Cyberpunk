@@ -5,6 +5,7 @@ date: 2025-04-17
 summary: Most health checks verify duplicated clients instead of the code production actually runs. Make every service interface extend IHealthCheck so the check exercises the same dependencies as the business logic.
 tags: [observability, distributed-systems, dotnet]
 cover: /assets/art/journal/embedded-health-checks-in-distributed-systems/cover.webp
+listCover: /assets/art/journal/embedded-health-checks-in-distributed-systems/list.webp
 ---
 
 > "Happiness is when you appear to be and actually are the same."

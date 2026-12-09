@@ -10,9 +10,9 @@ import {
   LayersIcon,
 } from '@landing/components/icons/icons'
 import { SECTIONS, WORK } from '@landing/content/home'
+import { useEntrance } from '@landing/lib/motion/use-entrance'
 
 import { SectionHead } from './section-head'
-import { useEntrance } from './use-entrance'
 import { useWorkParallax } from './use-work-parallax'
 
 /** The featured study's focus groups, in order: architecture, platform and data, AI delivery. */

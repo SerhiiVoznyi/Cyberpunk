@@ -1,0 +1,11 @@
+@use 'motion' as *
+
+// A soft light in the accent colour that breathes (the hero's "AI" words, the section kickers). Set
+// --landing-accent-glow after the include to soften the halo. The keyframes live in base.sass.
+@mixin accent-glow
+    --landing-accent-glow: var(--landing-color-accent)
+    color: var(--landing-color-accent)
+    text-shadow: 0 0 0.12em color-mix(in srgb, var(--landing-accent-glow) 35%, transparent), 0 0 0.45em color-mix(in srgb, var(--landing-accent-glow) 15%, transparent)
+
+    +motion-ok
+        animation: landing-accent-pulse 3.2s ease-in-out infinite

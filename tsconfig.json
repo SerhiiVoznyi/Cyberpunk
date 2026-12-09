@@ -24,7 +24,8 @@
 
     "paths": {
       "@/*": ["./src/*"],
-      "@cyberpunk/*": ["./src/apps/cyberpunk/*"]
+      "@cyberpunk/*": ["./src/apps/cyberpunk/*"],
+      "@landing/*": ["./src/apps/landing/*"]
     }
   },
   "include": ["src"]

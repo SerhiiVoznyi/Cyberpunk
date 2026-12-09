@@ -3,6 +3,8 @@ export type CollectionLink = {
   href: string
   /** A Line Awesome class, such as `la-github`. */
   icon?: string
+  /** A file served by this site, saved by the browser instead of opened in a new tab. */
+  download?: boolean
 }
 
 export type CollectionFact = {
@@ -29,7 +31,7 @@ export type CollectionItem = {
   links: readonly CollectionLink[]
   /** Art plate for the detail spread; falls back to the chapter's plate. */
   cover?: string
-  /** Display codename in themed lists, such as `REGISTRY_PENDING.dmn`; derived from the slug if unset. */
+  /** Display codename in themed lists, such as `VIDEO_DOWNLOADER.dmn`; derived from the slug if unset. */
   codename?: string
   /** Short at-a-glance facts for list cards and the detail spread, such as players or length. */
   facts?: readonly CollectionFact[]

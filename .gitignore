@@ -44,9 +44,16 @@ coverage/
 # TypeScript
 *.tsbuildinfo
 
+# Python bytecode from the UI/UX search tool in .ai/skills/ui-ux-pro-max/
+__pycache__/
+
+# Regenerable ui-ux-pro-max previews
+design-system/**/preview.html
+
 # Misc
 *.tgz
 *.zip
+!public/downloads/*.zip
 
 # Optional: Docker
 docker-compose.override.yml

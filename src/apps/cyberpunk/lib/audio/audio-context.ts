@@ -8,6 +8,8 @@ export type SoundtrackValue = {
   trackNumber: number
   isPlaying: boolean
   isMuted: boolean
+  /** The soundtrack started on its own and the reader has not touched a sound control yet. */
+  isHinting: boolean
   togglePlay: () => void
   next: () => void
   previous: () => void

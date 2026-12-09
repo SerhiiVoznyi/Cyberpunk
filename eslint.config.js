@@ -65,7 +65,7 @@ export default defineConfig([
             ['^\\u0000'],
             // Absolute imports and other imports.
             // Anything not matched in another group. App aliases must outrank `^@?\w` above.
-            ['^@cyberpunk/', '^'],
+            ['^@/', '^@cyberpunk/', '^@landing/', '^'],
             // Relative imports.
             // Anything that starts with a dot.
             ['^\\.'],

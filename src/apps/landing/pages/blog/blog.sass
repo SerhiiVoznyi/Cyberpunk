@@ -1,0 +1,58 @@
+@use '../../styles/section-texture' as *
+
+// Dressed like a home section: a soft halo behind the head and the faint grid fading in below it, so no
+// dot sits behind the heading's text.
+.blog
+    position: relative
+    isolation: isolate
+    overflow: clip
+    padding-top: clamp(2rem, 6vh, 4rem)
+    padding-bottom: 4rem
+
+    &::before
+        +section-grid(14rem, 28rem)
+
+    &::after
+        +section-halo(-8rem, min(40rem, 100vw))
+
+.blog__header
+    margin-bottom: 2rem
+
+.blog__title
+    max-width: 22ch
+    text-wrap: balance
+
+.blog__list
+    display: grid
+    gap: 1.25rem
+    margin: 2rem 0 0
+    padding: 0
+    list-style: none
+
+    > li
+        display: grid
+
+.blog__more
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    justify-content: space-between
+    gap: 1rem
+    margin-top: 2rem
+
+.blog__status
+    margin: 0
+    color: var(--landing-color-text-muted)
+
+.blog__empty
+    display: grid
+    justify-items: start
+    gap: 1rem
+    margin-top: 2rem
+    padding: 1.5rem
+    background: var(--landing-color-surface)
+    border: 1px dashed var(--landing-color-border)
+    border-radius: var(--landing-radius)
+
+    p
+        margin: 0

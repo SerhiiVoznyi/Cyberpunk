@@ -1,0 +1,14 @@
+// Motion runs only when the device allows it and the visitor has not turned it down in the Appearance
+// popup (`data-landing-motion` on <html>, lib/theme/display.ts). `:where()` adds no specificity, so
+// rules keep the cascade they had with a bare media query. Use inside a selector, not at the top level.
+@mixin motion-ok
+    @media (prefers-reduced-motion: no-preference)
+        :where(:root:not([data-landing-motion='reduce'])) &
+            @content
+
+@mixin motion-reduce
+    @media (prefers-reduced-motion: reduce)
+        @content
+
+    :where(:root[data-landing-motion='reduce']) &
+        @content

@@ -1,0 +1,21 @@
+// minmax(0, 1fr): a grid track never shrinks below its widest child by default, so a long code
+// line in a post would widen the whole page on phones.
+.landing-page
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    grid-template-rows: auto minmax(0, 1fr) auto
+    min-height: 100dvh
+
+// A centred column; `--wide` for lists of cards, the default for reading text.
+.landing-column
+    width: 100%
+    max-width: calc(var(--landing-measure) + 2 * var(--landing-gutter))
+    margin: 0 auto
+    padding-inline: var(--landing-gutter)
+
+    &--wide
+        max-width: calc(var(--landing-wide) + 2 * var(--landing-gutter))
+
+    // Multi-column home sections, the header row and the footer.
+    &--max
+        max-width: calc(var(--landing-max) + 2 * var(--landing-gutter))

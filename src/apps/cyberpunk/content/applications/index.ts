@@ -1,8 +1,8 @@
 import { byNewest, type Shelf } from '../collections'
-import { REGISTRY_PENDING } from './registry-pending'
+import { VIDEO_DOWNLOADER } from './video-downloader'
 
 /** Every application, newest first. Add one file per application and list it here. */
-export const APPLICATIONS = byNewest([REGISTRY_PENDING])
+export const APPLICATIONS = byNewest([VIDEO_DOWNLOADER])
 
 export const APPLICATIONS_SHELF: Shelf = {
   spreadId: 'applications',

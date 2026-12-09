@@ -9,6 +9,7 @@ export const SoundtrackControls = () => {
     trackNumber,
     isPlaying,
     isMuted,
+    isHinting,
     togglePlay,
     next,
     previous,
@@ -62,6 +63,7 @@ export const SoundtrackControls = () => {
         pressed={isMuted}
         disabled={!isAvailable}
         onClick={toggleMute}
+        className={isHinting ? 'soundtrack-beacon' : undefined}
       />
     </>
   )

@@ -1,6 +1,6 @@
 import './plate-card.sass'
 
-import { Link } from 'react-router-dom'
+import { Link, useHref } from 'react-router-dom'
 
 import { entryPath, readModePath } from '@cyberpunk/content/spreads'
 import { type CSSVars, cx } from '@cyberpunk/lib/cx'
@@ -15,6 +15,8 @@ type PlateCardProps = {
 export const PlateCard = ({ post, compact = false, className }: PlateCardProps) => {
   const art = post.altCover ?? post.cover
   const altArt = Boolean(post.altCover)
+  // A plain anchor (new tab) skips the router, so resolve the mounted base path here.
+  const readModeHref = useHref(readModePath(post.slug))
 
   return (
     <article
@@ -48,7 +50,7 @@ export const PlateCard = ({ post, compact = false, className }: PlateCardProps) 
       </Link>
       {!compact && (
         <a
-          href={readModePath(post.slug)}
+          href={readModeHref}
           className="plate-card__read"
           target="_blank"
           rel="noreferrer"

@@ -1,0 +1,29 @@
+// The text wordmark, the name in tracked capitals over the motto, shared by the header and the footer.
+// Typography only: each place keeps its own position, hover and breakpoint overrides.
+@mixin wordmark
+    display: inline-flex
+    flex-direction: column
+    align-items: flex-start
+    justify-content: center
+    gap: 0.125rem
+    min-height: 44px
+    color: var(--landing-color-text)
+    text-decoration: none
+    border-radius: var(--landing-radius)
+
+@mixin wordmark-name
+    font-family: var(--landing-font-heading)
+    font-size: 1.1rem
+    font-weight: 800
+    line-height: 1.1
+    letter-spacing: 0.08em
+    text-transform: uppercase
+    white-space: nowrap
+
+@mixin wordmark-motto
+    font-size: 0.75rem
+    font-weight: 500
+    line-height: 1.2
+    letter-spacing: 0.02em
+    color: var(--landing-color-text-muted)
+    white-space: nowrap

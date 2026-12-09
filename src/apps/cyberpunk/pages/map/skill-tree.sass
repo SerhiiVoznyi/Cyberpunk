@@ -178,6 +178,45 @@ button.skill-tree__tile
     .skill-tree__tip-place
         color: var(--app-color-red)
 
+// The exit plug dresses as a dead socket; aimed, it turns alert red and slides out of its port.
+.skill-tree__perk.skill-tree__perk--jack
+    --perk-size: calc(var(--u) * 44)
+
+    .skill-tree__face
+        --face-fill: var(--app-color-tree-locked)
+        --face-line: var(--app-color-cyan-dim)
+        --face-ink: rgba(0, 240, 255, 0.7)
+        @include notch-corner(calc(var(--u) * 8))
+
+    .skill-tree__plug
+        font-size: calc(var(--u) * 26)
+        color: var(--face-ink)
+        transition: translate 160ms ease
+
+    .skill-tree__tile::before,
+    .skill-tree__tile::after
+        opacity: 0.5
+
+    &:hover,
+    &:focus-within
+        filter: drop-shadow(0 0 calc(var(--u) * 8) rgba(255, 0, 60, 0.55))
+
+        .skill-tree__face
+            --face-line: var(--app-color-red)
+            --face-ink: var(--app-color-red)
+
+        .skill-tree__plug
+            translate: calc(var(--u) * -4) 0
+
+        .skill-tree__name
+            color: var(--app-color-red)
+
+        .skill-tree__tip
+            border-left-color: var(--app-color-red)
+
+        .skill-tree__tip-place
+            color: var(--app-color-red)
+
 // The glow sits on the unclipped wrapper, so it follows the chopped outline of the face.
 .skill-tree__perk--active,
 .skill-tree__perk--linked,
@@ -372,12 +411,18 @@ body[data-fx='reduced'] .skill-tree
     .skill-tree__perk
         filter: none
 
+    .skill-tree__perk--jack .skill-tree__plug
+        translate: none
+
 @media (prefers-reduced-motion: reduce)
     .skill-tree
         .skill-tree__strand,
         .skill-tree__perk--armed .skill-tree__face,
         .skill-tree__perk--trap .skill-tree__art
             animation: none
+
+        .skill-tree__perk.skill-tree__perk--jack .skill-tree__plug
+            translate: none
 
         .skill-tree__tip,
         .skill-tree__face,

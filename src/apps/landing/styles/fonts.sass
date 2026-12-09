@@ -1,0 +1,68 @@
+@use 'sass:string'
+
+// Plus Jakarta Sans (OFL-1.1), self-hosted from public/assets/fonts/plus-jakarta-sans/. Imported only by
+// the landing app, so the artbook never downloads it.
+@font-face
+    font-family: 'Plus Jakarta Sans'
+    font-style: normal
+    font-weight: 200 800
+    font-display: swap
+    src: url('/assets/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2')
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD
+
+@font-face
+    font-family: 'Plus Jakarta Sans'
+    font-style: normal
+    font-weight: 200 800
+    font-display: swap
+    src: url('/assets/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext-wght-normal.woff2') format('woff2')
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF
+
+// The artbook's Chakra Petch and Share Tech Mono (OFL-1.1), used only by the footer's Cyberpunk edition
+// strip. Separate family names keep them apart from the artbook's declarations; the browser fetches them
+// only when the strip renders text in them.
+@font-face
+    font-family: 'Landing Edition Display'
+    font-style: normal
+    font-weight: 700
+    font-display: swap
+    src: url('/assets/fonts/chakra-petch/chakra-petch-latin-700-normal.woff2') format('woff2')
+
+@font-face
+    font-family: 'Landing Edition Mono'
+    font-style: normal
+    font-weight: 400
+    font-display: swap
+    src: url('/assets/fonts/share-tech-mono/share-tech-mono-latin-400-normal.woff2') format('woff2')
+
+// Faces a theme or a visitor can pick in the Appearance popup (OFL-1.1, from public/assets/fonts/). Landing
+// family names keep them apart from the artbook's declarations, and the browser fetches a file only
+// when text renders in it, so visitors who keep the default never download these.
+$latin-range: string.unquote('U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD')
+$latin-ext-range: string.unquote('U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF')
+
+// Chakra Petch tops out at 700, so 800-weight headings render at 700.
+@each $style, $weights in (normal: (400, 500, 600, 700), italic: (700,))
+    @each $weight in $weights
+        @each $subset, $range in (latin: $latin-range, latin-ext: $latin-ext-range)
+            @font-face
+                font-family: 'Landing Chakra Petch'
+                font-style: $style
+                font-weight: $weight
+                font-display: swap
+                src: url('/assets/fonts/chakra-petch/chakra-petch-#{$subset}-#{$weight}-#{$style}.woff2') format('woff2')
+                unicode-range: $range
+
+@each $file, $weight, $style in (ExtraLight 200 normal, Light 300 normal, Regular 400 normal, Italic 400 italic, Medium 500 normal, SemiBold 600 normal, Bold 700 normal, BoldItalic 700 italic, ExtraBold 800 normal, Black 900 normal)
+    @font-face
+        font-family: 'Landing Source Sans'
+        font-style: $style
+        font-weight: $weight
+        font-display: swap
+        src: url('/assets/fonts/source-sans-3/SourceSans3-#{$file}.woff2') format('woff2')
+
+// Plus Jakarta Sans sets wider than Arial; scaling the fallback keeps line breaks close during the swap.
+@font-face
+    font-family: 'Plus Jakarta Sans Fallback'
+    src: local('Arial')
+    size-adjust: 104%

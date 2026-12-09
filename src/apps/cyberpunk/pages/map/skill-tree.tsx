@@ -18,6 +18,7 @@ import { formatCompactCount, getJournalManifest, prefetchPost } from '@cyberpunk
 import {
   BOARD_STUBS,
   MAP_HEIGHT,
+  MAP_JACK,
   MAP_ROUTE,
   MAP_SOCKETS,
   MAP_TRACES,
@@ -338,6 +339,41 @@ const TrapSocket = ({ socket }: { socket: MapSocket & { trap: SocketTrap } }) =>
   )
 }
 
+// The landing page lives outside the artbook's router basename, so this is a plain document link.
+const JackOut = () => {
+  const position = toPercent(MAP_JACK)
+  return (
+    <span
+      className="skill-tree__perk skill-tree__perk--jack skill-tree__perk--tip-right"
+      style={{ '--perk-x': position.x, '--perk-y': position.y } as CSSVars}>
+      <a
+        href="/"
+        className="skill-tree__tile"
+        aria-label="Jack out to the main site">
+        <span
+          className="skill-tree__face"
+          aria-hidden="true">
+          <i className="skill-tree__plug las la-plug" />
+        </span>
+        <span
+          className="skill-tree__name"
+          aria-hidden="true">
+          Jack out
+        </span>
+        <span
+          className="skill-tree__tip"
+          aria-hidden="true">
+          <span className="skill-tree__tip-head">{`Exit // ${MAP_JACK.code}`}</span>
+          <span className="skill-tree__tip-place">Main site</span>
+          <span className="skill-tree__tip-teaser">
+            Unplug from the artbook and return to the standard site.
+          </span>
+        </span>
+      </a>
+    </span>
+  )
+}
+
 /** The website map drawn as a perk tree: every spread is a perk, wired to the one it opens from. */
 export const SkillTree = () => {
   const { order, promote } = useSheetStack()
@@ -396,6 +432,7 @@ export const SkillTree = () => {
           socket={socket}
         />
       ))}
+      <JackOut />
     </nav>
   )
 }

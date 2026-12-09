@@ -1,7 +1,7 @@
 import type { CollectionItem } from '@cyberpunk/content/collections'
 import { formatSpreadNumber, type SpreadMeta, SPREADS } from '@cyberpunk/content/spreads'
 
-/** `registry-pending` becomes `REGISTRY_PENDING.dmn`, unless the item sets its own codename. */
+/** `video-downloader` becomes `VIDEO_DOWNLOADER.dmn`, unless the item sets its own codename. */
 export const codenameOf = (item: CollectionItem, extension: string) =>
   item.codename ?? `${item.slug.toUpperCase().replace(/-/g, '_')}.${extension}`
 

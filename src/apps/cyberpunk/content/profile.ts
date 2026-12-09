@@ -1,19 +1,13 @@
+import { PROFILE_FACTS } from '@/shared/profile'
+
 export type StackGroup = {
   area: string
   items: readonly string[]
 }
 
 export const PROFILE = {
-  name: 'Serhii Voznyi',
-  firstName: 'Serhii',
-  lastName: 'Voznyi',
+  ...PROFILE_FACTS,
   handle: 'SERHII-VOZNYI#1991',
-  role: 'Lead Software Engineer',
-  title: 'Claude-native Solution Architect · AWS, Azure, .NET',
-  location: 'Wrocław, Poland',
-  experience: '12+ years',
-  summary:
-    'Claude-native solution architect. I design cloud platforms on AWS and Azure — and the AI-assisted engineering systems that build them — backed by 12+ years of architecture in fintech and banking.',
   about:
     'I treat AI as part of the architecture, not a plug-in. On a global investment platform I introduced AI-assisted delivery across the team — Claude, Cursor and GitHub Copilot — with shared conventions and human code review, improving delivery speed, code quality and engineering productivity. That work rests on a long cloud record: taking a legacy .NET monolith to microservices and then to serverless AWS, with 99.9%+ availability, up to 40% faster responses and about 30% lower infrastructure cost.',
   careerSummary:
@@ -95,16 +89,4 @@ export const PROFILE = {
   ],
   topics:
     'Glad to exchange views on solution architecture, Claude-native engineering, cloud platforms on AWS and Azure, and engineering leadership.',
-  availability: {
-    status: 'Not actively looking · open to discuss',
-    statement:
-      'I am fully committed to my current role and not actively seeking new opportunities.',
-    invitation:
-      'That said, I am always glad to hear about meaningful work. If you have a proposal — a solution architecture challenge, an AI adoption initiative or a senior engineering leadership role — send a short outline of the context and we can discuss it.',
-  },
-  links: {
-    linkedIn: 'https://www.linkedin.com/in/serhii-voznyi/',
-    gitHub: 'https://github.com/SerhiiVoznyi',
-    email: 'mailto:serhiivoznyi@gmail.com',
-  },
 } as const

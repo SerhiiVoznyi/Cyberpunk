@@ -5,32 +5,109 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Serhii Voznyi — Lead Software Engineer</title>
+    <title>Serhii Voznyi — Principal AI-Driven Engineer</title>
     <meta
       name="description"
-      content="Serhii Voznyi — Lead Software Engineer and .NET / AWS architect. Notes on distributed systems, cloud architecture and engineering leadership." />
+      content="Serhii Voznyi — principal AI-driven engineer helping businesses with AI transformation: strategy, AI-ready architecture on AWS and Azure, and AI-assisted engineering teams." />
     <meta
       name="theme-color"
-      content="#0a0a0b" />
+      media="(prefers-color-scheme: light)"
+      content="#f8fafc" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#0f172a" />
     <meta
       name="color-scheme"
-      content="dark" />
+      content="light dark" />
+
+    <link
+      rel="canonical"
+      href="https://serhiivoznyi.com/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="/llms.txt"
+      title="Site guide for language models" />
 
     <meta
       property="og:type"
       content="website" />
     <meta
+      property="og:site_name"
+      content="Serhii Voznyi" />
+    <meta
+      property="og:url"
+      content="https://serhiivoznyi.com/" />
+    <meta
       property="og:title"
-      content="Serhii Voznyi — Lead Software Engineer" />
+      content="Serhii Voznyi — Principal AI-Driven Engineer" />
     <meta
       property="og:description"
-      content="Distributed systems, cloud architecture and engineering leadership, filed as an artbook." />
+      content="AI transformation that ships to production: strategy, AI-ready architecture on AWS and Azure, and AI-assisted engineering teams." />
     <meta
       property="og:image"
-      content="/assets/art/og-cover.jpg" />
+      content="https://serhiivoznyi.com/assets/og/site-card.jpg" />
+    <meta
+      property="og:image:width"
+      content="1200" />
+    <meta
+      property="og:image:height"
+      content="630" />
+    <meta
+      property="og:image:alt"
+      content="AI Champion: driving impactful solutions with AI. A Claude Certified Solution Architect badge beside a climber on a summit above the clouds." />
     <meta
       name="twitter:card"
       content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://serhiivoznyi.com/#website",
+            "url": "https://serhiivoznyi.com/",
+            "name": "Serhii Voznyi",
+            "description": "Serhii Voznyi — principal AI-driven engineer helping businesses with AI transformation: strategy, AI-ready architecture on AWS and Azure, and AI-assisted engineering teams.",
+            "inLanguage": "en",
+            "author": { "@id": "https://serhiivoznyi.com/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://serhiivoznyi.com/#person",
+            "name": "Serhii Voznyi",
+            "givenName": "Serhii",
+            "familyName": "Voznyi",
+            "jobTitle": "Principal AI-Driven Engineer",
+            "url": "https://serhiivoznyi.com/",
+            "image": "https://serhiivoznyi.com/assets/og/site-card.jpg",
+            "email": "mailto:serhiivoznyi@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Wrocław",
+              "addressCountry": "PL"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/in/serhii-voznyi/",
+              "https://github.com/SerhiiVoznyi",
+              "https://t.me/serhii_voznyi"
+            ],
+            "knowsAbout": [
+              "AI transformation",
+              "AI adoption strategy",
+              "AI-assisted software engineering",
+              "Software architecture",
+              "Amazon Web Services",
+              "Microsoft Azure",
+              ".NET",
+              "Fintech and banking"
+            ]
+          }
+        ]
+      }
+    </script>
 
     <link
       rel="icon"
@@ -63,27 +140,154 @@
       rel="stylesheet"
       type="text/css"
       href="/assets/fonts/line-awesome/css/line-awesome.min.css" />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="/assets/fonts/chakra-petch/chakra-petch-latin-700-normal.woff2"
-      crossorigin />
+    <style>
+      html[data-mantine-color-scheme='light'] {
+        background: #f8fafc;
+      }
+      html[data-mantine-color-scheme='dark'] {
+        background: #0f172a;
+      }
+      html[data-landing-theme='cyberpunk'] {
+        background: #0a0a0b;
+      }
+      html[data-app='cyberpunk'] {
+        background: #0a0a0b;
+      }
+    </style>
 
     <script>
       ;(function () {
         var redirect = sessionStorage.getItem('sv:redirect')
-        if (!redirect) return
-        sessionStorage.removeItem('sv:redirect')
-        if (redirect !== location.pathname) history.replaceState(null, '', redirect)
+        if (redirect) {
+          sessionStorage.removeItem('sv:redirect')
+          if (redirect !== location.pathname) history.replaceState(null, '', redirect)
+        }
+
+        // Paint the right scheme before the app loads: the artbook is always dark. The landing page
+        // applies a custom theme active this session, else the stored preset, else the system.
+        // Keys and values match src/apps/landing/lib/theme/.
+        var root = document.documentElement
+        // Each page is its own canonical URL; the landing pages refine it with useCanonical.
+        var canonical = document.querySelector('link[rel="canonical"]')
+        if (canonical) {
+          canonical.href = 'https://serhiivoznyi.com' + location.pathname.replace(/(.)\/+$/, '$1')
+        }
+        var artbook = /^\/cyberpunk(\/|$)/i.test(location.pathname)
+        var scheme = 'dark'
+        if (artbook) {
+          root.setAttribute('data-app', 'cyberpunk')
+        } else {
+          var preset = null
+          var custom = null
+          try {
+            preset =
+              localStorage.getItem('landing-theme') ||
+              localStorage.getItem('mantine-color-scheme-value')
+          } catch (error) {}
+          try {
+            custom = JSON.parse(sessionStorage.getItem('landing-theme-custom') || 'null')
+          } catch (error) {}
+          var system = matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light'
+          if (
+            custom &&
+            custom.active === true &&
+            custom.tokens &&
+            (custom.scheme === 'light' || custom.scheme === 'dark')
+          ) {
+            scheme = custom.scheme
+            root.setAttribute('data-landing-theme', 'custom')
+            for (var name in custom.tokens) {
+              if (/^--landing-/.test(name))
+                root.style.setProperty(name, String(custom.tokens[name]))
+            }
+            root.style.backgroundColor = String(custom.tokens['--landing-color-bg'] || '')
+          } else if (preset === 'cyberpunk' || preset === 'serpent') {
+            root.setAttribute('data-landing-theme', 'cyberpunk')
+          } else {
+            scheme = preset === 'light' || preset === 'dark' ? preset : system
+          }
+          // Text and layout settings, as data-landing-<key> attributes. Keys and values match
+          // DISPLAY_OPTIONS in src/apps/landing/lib/theme/display.ts; the first value of each list
+          // here is its DEFAULT_DISPLAY value.
+          var display = null
+          try {
+            display = JSON.parse(localStorage.getItem('landing-display') || 'null')
+          } catch (error) {}
+          var fonts = ['theme', 'jakarta', 'source', 'chakra', 'system']
+          var options = {
+            size: ['md', 'sm', 'lg', 'xl'],
+            heading: fonts,
+            body: fonts,
+            leading: ['normal', 'compact', 'relaxed'],
+            corners: ['theme', 'rounded', 'soft', 'sharp'],
+            motion: ['system', 'reduce'],
+          }
+          for (var key in options) {
+            var value = display && display[key]
+            root.setAttribute(
+              'data-landing-' + key,
+              options[key].indexOf(value) >= 0 ? value : options[key][0],
+            )
+          }
+          // The home hero's night image, requested before the app bundle loads. Variants, widths and
+          // breakpoints match HERO.photo in src/apps/landing/content/home.ts.
+          if (location.pathname === '/') {
+            ;[
+              ['desktop', 2560, 3840, '(min-width: 1920px)'],
+              ['laptop', 1600, 2560, '(min-width: 1180px) and (max-width: 1919.98px)'],
+              ['tablet', 1280, 2048, '(min-width: 768px) and (max-width: 1179.98px)'],
+              ['phone', 960, 1440, '(max-width: 767.98px)'],
+            ].forEach(function (image) {
+              var file = function (width) {
+                return '/assets/brand/hero-night-' + image[0] + '-' + width + '.webp'
+              }
+              var link = document.createElement('link')
+              link.rel = 'preload'
+              link.as = 'image'
+              link.media = image[3]
+              link.setAttribute('imagesrcset', file(image[1]) + ' ' + image[1] + 'w, ' + file(image[2]) + ' ' + image[2] + 'w')
+              link.setAttribute('imagesizes', '100vw')
+              link.setAttribute('fetchpriority', 'high')
+              document.head.appendChild(link)
+            })
+          }
+        }
+        root.setAttribute('data-mantine-color-scheme', scheme)
+
+        if (artbook) {
+          var font = document.createElement('link')
+          font.rel = 'preload'
+          font.as = 'font'
+          font.type = 'font/woff2'
+          font.href = '/assets/fonts/chakra-petch/chakra-petch-latin-700-normal.woff2'
+          font.crossOrigin = ''
+          document.head.appendChild(font)
+        }
       })()
     </script>
   </head>
   <body>
-    <noscript
-      >Serhii Voznyi — Lead Software Engineer. This site needs JavaScript to
-      render.</noscript
-    >
+    <noscript>
+      <h1>Serhii Voznyi — Principal AI-Driven Engineer</h1>
+      <p>
+        I help businesses turn AI into working delivery: AI adoption strategy, AI-ready
+        architecture on AWS and Azure, and AI-assisted engineering teams, backed by 12+ years in
+        fintech and banking. Based in Wrocław, Poland.
+      </p>
+      <p>
+        This site needs JavaScript to render. Without it, read the
+        <a href="/llms.txt">plain-text site guide</a>, which links every blog post as markdown,
+        or browse the <a href="/sitemap.xml">sitemap</a>.
+      </p>
+      <p>
+        Contact: <a href="mailto:serhiivoznyi@gmail.com">serhiivoznyi@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/serhii-voznyi/">LinkedIn</a> ·
+        <a href="https://github.com/SerhiiVoznyi">GitHub</a> ·
+        <a href="https://t.me/serhii_voznyi">Telegram</a>
+      </p>
+    </noscript>
     <div id="root"></div>
     <script
       type="module"

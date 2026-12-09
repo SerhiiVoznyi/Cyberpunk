@@ -97,11 +97,16 @@ const Site = () => {
   )
 }
 
-export const CyberpunkApp = () => (
+type CyberpunkAppProps = {
+  /** The URL prefix the platform mounts the artbook under; every route inside stays root-relative. */
+  basename: string
+}
+
+export const CyberpunkApp = ({ basename }: CyberpunkAppProps) => (
   <MantineProvider
     theme={theme}
     forceColorScheme="dark">
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <Site />
     </BrowserRouter>
   </MantineProvider>

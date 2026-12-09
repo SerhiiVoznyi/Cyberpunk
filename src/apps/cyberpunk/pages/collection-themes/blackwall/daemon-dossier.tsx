@@ -81,17 +81,30 @@ export const DaemonSignature = ({ item, spread }: ThemeItemProps) => {
         <ul className="dossier__links">
           {item.links.map((link) => (
             <li key={link.href}>
-              <a
-                href={link.href}
-                className="dossier__execute"
-                target="_blank"
-                rel="noreferrer">
-                <i
-                  className={`las ${link.icon ?? 'la-terminal'}`}
-                  aria-hidden="true"
-                />
-                Execute <span aria-hidden="true">//</span> {link.label}
-              </a>
+              {link.download ? (
+                <a
+                  href={link.href}
+                  className="dossier__execute"
+                  download>
+                  <i
+                    className={`las ${link.icon ?? 'la-download'}`}
+                    aria-hidden="true"
+                  />
+                  Download <span aria-hidden="true">//</span> {link.label}
+                </a>
+              ) : (
+                <a
+                  href={link.href}
+                  className="dossier__execute"
+                  target="_blank"
+                  rel="noreferrer">
+                  <i
+                    className={`las ${link.icon ?? 'la-terminal'}`}
+                    aria-hidden="true"
+                  />
+                  Execute <span aria-hidden="true">//</span> {link.label}
+                </a>
+              )}
             </li>
           ))}
         </ul>

@@ -1,0 +1,478 @@
+@use '../../styles/motion' as *
+
+// The header pill: the active theme's dots, its name and a chevron. The callout hangs from it.
+.theme-switcher
+    position: relative
+
+.theme-switcher__button
+    display: inline-flex
+    align-items: center
+    gap: 0.5rem
+    min-width: 44px
+    min-height: 44px
+    padding: 0 0.625rem 0 0.5rem
+    font: inherit
+    font-size: 0.875rem
+    font-weight: 700
+    color: var(--landing-color-text)
+    cursor: pointer
+    background: var(--landing-color-surface)
+    border: 1px solid var(--landing-color-border)
+    border-radius: 999px
+    box-shadow: var(--landing-shadow)
+
+    &:hover,
+    &[aria-expanded='true']
+        border-color: var(--landing-color-accent)
+
+        .theme-switcher__chevron
+            color: var(--landing-color-accent)
+
+    +motion-ok
+        transition: border-color var(--landing-duration) var(--landing-ease)
+
+        .theme-switcher__dots span,
+        .theme-switcher__chevron
+            transition: translate var(--landing-duration) var(--landing-ease), color var(--landing-duration) var(--landing-ease)
+
+        // The dots fan out a little on hover.
+        &:hover .theme-switcher__dots span:nth-child(2)
+            translate: 2px 0
+
+        &:hover .theme-switcher__dots span:nth-child(3)
+            translate: 4px 0
+
+        &:hover .theme-switcher__chevron
+            translate: 0 1px
+
+.theme-switcher__dots
+    display: flex
+    padding-right: 4px
+
+    span
+        width: 1.125rem
+        height: 1.125rem
+        border: 2px solid var(--landing-color-surface)
+        border-radius: 50%
+        box-shadow: 0 0 0 1px var(--landing-color-border)
+
+        & + span
+            margin-left: -0.45rem
+
+.theme-switcher__chevron
+    flex: none
+    width: 16px
+    height: 16px
+    color: var(--landing-color-text-muted)
+
+// Phones keep the dots and chevron; the accessible name still says which theme is on.
+@media (max-width: 479px)
+    .theme-switcher__name
+        display: none
+
+// The one-time "try a theme" callout. Under the pill with an arrow pointing at it; on phones it docks at
+// the bottom of the screen instead (rendered into the body), so it never sits over the hero's heading.
+.theme-hint
+    position: absolute
+    top: calc(100% + 0.875rem)
+    right: 0
+    z-index: 30
+    width: min(19rem, calc(100vw - 2rem))
+
+    &[data-shown='false']
+        display: none
+
+    @media (max-width: 639px)
+        position: fixed
+        top: auto
+        right: max(1rem, env(safe-area-inset-right))
+        bottom: max(1rem, env(safe-area-inset-bottom))
+        left: max(1rem, env(safe-area-inset-left))
+        width: auto
+        max-width: 24rem
+        margin-inline: auto
+
+    &[data-shown='true']
+        display: grid
+        grid-template-columns: minmax(0, 1fr) auto
+        align-items: start
+        gap: 0.75rem 0.5rem
+        padding: 1rem 0.5rem 1rem 1rem
+        color: var(--landing-color-text)
+        background: var(--landing-color-surface)
+        border: 1px solid var(--landing-color-accent)
+        border-radius: var(--landing-radius-lg)
+        box-shadow: var(--landing-shadow), 0 12px 32px rgb(0 0 0 / 0.18)
+
+        +motion-ok
+            animation: theme-hint-enter 360ms var(--landing-ease) both
+
+    // The arrow: a rotated square sharing the callout's border, centred under the pill's chevron.
+    &[data-shown='true']::before
+        content: ''
+        position: absolute
+        top: -0.4375rem
+        right: 0.875rem
+        width: 0.75rem
+        height: 0.75rem
+        background: var(--landing-color-surface)
+        border-top: 1px solid var(--landing-color-accent)
+        border-left: 1px solid var(--landing-color-accent)
+        rotate: 45deg
+
+        @media (max-width: 639px)
+            display: none
+
+@keyframes theme-hint-enter
+    from
+        opacity: 0
+        translate: 0 -0.5rem
+
+.theme-hint__text
+    margin: 0
+    font-size: 0.9375rem
+    line-height: calc(1.5 * var(--landing-leading))
+    color: var(--landing-color-text-muted)
+
+    strong
+        color: var(--landing-color-text)
+
+.theme-hint__try
+    grid-column: 1
+    justify-self: start
+    min-height: 44px
+
+.theme-hint__close
+    grid-row: 1
+    grid-column: 2
+    display: grid
+    place-items: center
+    width: 44px
+    height: 44px
+    margin: -0.625rem 0 0
+    padding: 0
+    color: var(--landing-color-text-muted)
+    cursor: pointer
+    background: transparent
+    border: 0
+    border-radius: var(--landing-radius)
+
+    &:hover
+        color: var(--landing-color-text)
+        background: var(--landing-color-surface-muted)
+
+    svg
+        width: 18px
+        height: 18px
+
+// The dialog follows the active theme, so a choice previews on the dialog and the page together.
+.appearance
+    color: var(--landing-color-text)
+    background: var(--landing-color-surface)
+    border: 1px solid var(--landing-color-border)
+    border-radius: var(--landing-radius-lg)
+    box-shadow: var(--landing-shadow)
+
+    &[data-full-screen]
+        border: 0
+        border-radius: 0
+
+.appearance__header
+    color: inherit
+    background: inherit
+    border-bottom: 1px solid var(--landing-color-border)
+
+.appearance__title
+    font-family: var(--landing-font-heading)
+    font-size: 1.25rem
+    font-weight: 800
+    letter-spacing: -0.01em
+
+.appearance__close
+    width: 44px
+    height: 44px
+    color: var(--landing-color-text-muted)
+    background: transparent
+    border-radius: var(--landing-radius)
+
+    &:hover
+        color: var(--landing-color-text)
+        background: var(--landing-color-surface-muted)
+
+    svg
+        width: 20px !important
+        height: 20px !important
+
+.appearance__body
+    padding-top: 1.25rem
+
+.appearance__intro
+    margin: 0 0 1.25rem
+    color: var(--landing-color-text-muted)
+
+.appearance__themes,
+.appearance__custom
+    min-width: 0
+    margin: 0
+    padding: 0
+    border: 0
+
+.appearance__grid
+    display: grid
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr))
+    gap: 0.75rem
+
+.appearance__option
+    position: relative
+    display: grid
+    align-content: start
+    gap: 0.375rem
+    min-height: 44px
+    padding: 1rem
+    cursor: pointer
+    background: var(--landing-color-bg)
+    border: 1px solid var(--landing-color-border)
+    border-radius: var(--landing-radius-lg)
+    transition: border-color var(--landing-duration) ease, box-shadow var(--landing-duration) ease
+
+    &:hover
+        border-color: color-mix(in srgb, var(--landing-color-accent) 55%, var(--landing-color-border))
+
+    &:has(:checked)
+        border-color: var(--landing-color-accent)
+        box-shadow: inset 0 0 0 1px var(--landing-color-accent)
+
+    &:has(:focus-visible)
+        outline: 2px solid var(--landing-color-focus)
+        outline-offset: 3px
+
+    +motion-reduce
+        transition: none
+
+.appearance__swatches
+    display: flex
+    margin-bottom: 0.375rem
+
+    span
+        width: 1.5rem
+        height: 1.5rem
+        border: 2px solid var(--landing-color-bg)
+        border-radius: 50%
+        box-shadow: 0 0 0 1px var(--landing-color-border)
+
+        & + span
+            margin-left: -0.4rem
+
+.appearance__label
+    font-weight: 700
+
+.appearance__description
+    font-size: 0.8125rem
+    line-height: 1.45
+    color: var(--landing-color-text-muted)
+
+.appearance__check
+    position: absolute
+    top: 0.875rem
+    right: 0.875rem
+    width: 18px
+    height: 18px
+    color: var(--landing-color-accent)
+    opacity: 0
+
+    .appearance__option:has(:checked) &
+        opacity: 1
+
+.appearance__custom
+    margin-top: 1.5rem
+    padding-top: 1.5rem
+    border-top: 1px solid var(--landing-color-border)
+
+.appearance__legend
+    margin-bottom: 0.75rem
+    padding: 0
+    font-weight: 700
+
+.appearance__colors
+    display: grid
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr))
+    gap: 0.75rem
+
+.appearance__color
+    display: flex
+    align-items: center
+    gap: 0.75rem
+    padding: 0.75rem
+    cursor: pointer
+    background: var(--landing-color-bg)
+    border: 1px solid var(--landing-color-border)
+    border-radius: var(--landing-radius-lg)
+
+    &:has(:focus-visible)
+        outline: 2px solid var(--landing-color-focus)
+        outline-offset: 3px
+
+// A 44px swatch that opens the browser's colour picker.
+.appearance__picker
+    flex: none
+    width: 44px
+    height: 44px
+    padding: 0
+    cursor: pointer
+    background: none
+    border: 1px solid var(--landing-color-border)
+    border-radius: var(--landing-radius)
+
+    &::-webkit-color-swatch-wrapper
+        padding: 0
+
+    &::-webkit-color-swatch
+        border: 0
+        border-radius: calc(var(--landing-radius) - 1px)
+
+    &::-moz-color-swatch
+        border: 0
+        border-radius: calc(var(--landing-radius) - 1px)
+
+    &:focus-visible
+        outline: none
+
+.appearance__color-text
+    display: grid
+    min-width: 0
+
+.appearance__color-name
+    font-weight: 700
+
+.appearance__color-hint
+    font-size: 0.8125rem
+    color: var(--landing-color-text-muted)
+
+.appearance__hex
+    font-family: var(--landing-font-mono)
+    font-size: 0.8125rem
+    color: var(--landing-color-text-muted)
+
+.appearance__notes
+    min-height: 1.5em
+    margin: 1rem 0 0
+    font-size: 0.875rem
+    color: var(--landing-color-text-muted)
+
+    &:empty
+        margin-top: 0.5rem
+
+.appearance__footer
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    justify-content: space-between
+    gap: 0.75rem 1rem
+    margin-top: 0.75rem
+
+.appearance__session
+    margin: 0
+    font-size: 0.875rem
+    color: var(--landing-color-text-muted)
+
+// Text and layout: a disclosure, collapsed by default, with one row of radio chips per setting.
+.appearance__group
+    min-width: 0
+    margin: 0
+    padding: 0
+    border: 0
+
+.appearance__display
+    margin-top: 1.5rem
+    border-top: 1px solid var(--landing-color-border)
+
+.appearance__display-summary
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 1rem
+    min-height: 44px
+    padding-top: 1rem
+    cursor: pointer
+    list-style: none
+    border-radius: var(--landing-radius)
+
+    &::-webkit-details-marker
+        display: none
+
+    &:hover .appearance__display-chevron
+        color: var(--landing-color-accent)
+
+.appearance__display-heading
+    display: grid
+    gap: 0.125rem
+
+.appearance__display-title
+    font-weight: 700
+
+.appearance__display-chevron
+    flex: none
+    width: 20px
+    height: 20px
+    color: var(--landing-color-text-muted)
+
+    .appearance__display[open] &
+        rotate: 180deg
+
+    +motion-ok
+        transition: rotate var(--landing-duration) var(--landing-ease), color var(--landing-duration) var(--landing-ease)
+
+.appearance__group
+    margin-top: 1.25rem
+
+.appearance__group-legend
+    margin-bottom: 0.5rem
+    padding: 0
+    font-size: 0.875rem
+    font-weight: 700
+
+.appearance__chips
+    display: flex
+    flex-wrap: wrap
+    gap: 0.5rem
+
+.appearance__chip
+    display: inline-flex
+    align-items: center
+    gap: 0.5rem
+    min-height: 44px
+    padding: 0 0.875rem
+    font-size: 0.9375rem
+    font-weight: 600
+    line-height: 1.2
+    color: var(--landing-color-text-muted)
+    cursor: pointer
+    background: var(--landing-color-bg)
+    border: 1px solid var(--landing-color-border)
+    border-radius: var(--landing-radius)
+    transition: color var(--landing-duration) ease, border-color var(--landing-duration) ease, background-color var(--landing-duration) ease
+
+    &:hover
+        color: var(--landing-color-text)
+        border-color: color-mix(in srgb, var(--landing-color-accent) 55%, var(--landing-color-border))
+
+    &:has(:checked)
+        color: var(--landing-color-text)
+        background: var(--landing-color-surface-muted)
+        border-color: var(--landing-color-accent)
+        box-shadow: inset 0 0 0 1px var(--landing-color-accent)
+
+    &:has(:focus-visible)
+        outline: 2px solid var(--landing-color-focus)
+        outline-offset: 3px
+
+    +motion-reduce
+        transition: none
+
+// A corner drawn in the option's own radius.
+.appearance__corner
+    flex: none
+    width: 1rem
+    height: 1rem
+    border-top: 2px solid currentColor
+    border-left: 2px solid currentColor

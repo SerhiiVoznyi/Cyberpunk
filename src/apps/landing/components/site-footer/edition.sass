@@ -1,0 +1,182 @@
+@use '../../styles/motion' as *
+
+// The doorway to the Cyberpunk edition, in the language of cyberpunk.net: a signal-yellow field with heavy
+// black display type and a cut-corner button, closed by a razor-edged black bar. It reads only the fixed
+// --landing-edition-* tokens, so it looks the same in every landing theme.
+.edition
+    --edition-hills: clamp(28px, 4vw, 44px)
+    color: var(--landing-edition-void)
+    background: var(--landing-edition-void)
+
+.edition__field
+    position: relative
+    isolation: isolate
+    overflow: hidden
+    padding-block: clamp(2rem, 4.5vw, 2.75rem) calc(var(--edition-hills) + clamp(1.25rem, 3vw, 1.75rem))
+    background: var(--landing-edition-yellow)
+    border-top: 2px solid var(--landing-edition-void)
+
+// Outlined words behind the copy at three depths, kept to the side gutters so none crosses the centre
+// column: oversized numerals bleeding off the right edge, a city name off the top-left corner, and two
+// smaller words, one sinking behind the hills.
+.edition__stamps
+    position: absolute
+    inset: 0
+    z-index: -1
+    pointer-events: none
+    user-select: none
+
+.edition__stamp
+    position: absolute
+    font-family: var(--landing-edition-font-display)
+    font-weight: 700
+    line-height: 1
+    letter-spacing: -0.02em
+    text-transform: uppercase
+    white-space: nowrap
+    color: transparent
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--landing-edition-void) 14%, transparent)
+
+.edition__stamp--year
+    right: -0.04em
+    bottom: -0.22em
+    font-size: clamp(5.5rem, 15vw, 11rem)
+
+.edition__stamp--city
+    top: -0.2em
+    left: -0.04em
+    font-size: clamp(2.5rem, 6vw, 4.5rem)
+
+.edition__stamp--netrunner
+    top: clamp(1.25rem, 3vw, 2rem)
+    right: 3vw
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem)
+
+.edition__stamp--edgerunner
+    bottom: 0.12em
+    left: 5vw
+    font-size: clamp(2rem, 4.5vw, 3.5rem)
+
+@media (max-width: 767px)
+    .edition__stamp--netrunner,
+    .edition__stamp--edgerunner
+        display: none
+
+    .edition__stamp--city
+        font-size: 2.25rem
+
+.edition__inner
+    display: grid
+    justify-items: center
+    text-align: center
+
+.edition__tag
+    margin: 0 0 0.5rem
+    font-family: var(--landing-edition-font-mono)
+    font-size: 0.875rem
+    letter-spacing: 0.12em
+
+.edition__lead
+    margin: 0
+    font-family: var(--landing-edition-font-display)
+    font-size: clamp(1.5rem, 3.6vw, 2.25rem)
+    font-weight: 700
+    line-height: 1.05
+    letter-spacing: 0.01em
+    text-transform: uppercase
+
+.edition__body
+    max-width: 40rem
+    margin: 0.5rem 0 0
+    text-wrap: balance
+
+// Solid black plate with the bottom-right corner cut. A clip-path clips outlines, so focus swaps the fill.
+.edition__cta
+    --cut: 16px
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    gap: 0.75rem
+    min-height: 52px
+    margin-top: 1.25rem
+    padding: 0 2rem
+    font-family: var(--landing-edition-font-display)
+    font-size: 1.0625rem
+    font-weight: 700
+    letter-spacing: 0.06em
+    text-transform: uppercase
+    text-decoration: none
+    color: var(--landing-edition-yellow)
+    background: var(--landing-edition-void)
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%)
+
+    svg
+        flex: none
+        width: 20px
+        height: 20px
+
+    &:hover
+        color: var(--landing-edition-cyan)
+
+    &:focus-visible
+        outline: none
+        color: var(--landing-edition-void)
+        background: var(--landing-edition-cyan)
+
+    @media (max-width: 479px)
+        width: 100%
+        padding: 0 1.25rem
+        font-size: 0.9375rem
+        letter-spacing: 0.04em
+
+// Black bar whose top edge rises into a skyline of slanted, flat-topped hills of mixed heights, the tallest
+// in the middle with a stepped crown. The yellow field reserves the hills' height in its bottom padding.
+.edition__bar
+    position: relative
+    padding-block: 1rem
+    background: var(--landing-edition-void)
+
+    &::before
+        content: ''
+        position: absolute
+        bottom: calc(100% - 1px)
+        left: 0
+        right: 0
+        height: var(--edition-hills)
+        background: var(--landing-edition-void)
+        clip-path: polygon(0 100%, 0 78%, 4% 78%, 6.5% 42%, 12% 42%, 14.5% 78%, 20% 78%, 21.5% 60%, 25.5% 60%, 27% 78%, 33% 78%, 36.5% 16%, 42% 16%, 43.5% 0, 56.5% 0, 58% 16%, 63.5% 16%, 67% 78%, 72% 78%, 73.5% 56%, 78% 56%, 79.5% 78%, 84% 78%, 86.5% 30%, 93.5% 30%, 96% 78%, 100% 78%, 100% 100%)
+        pointer-events: none
+
+.edition__legal
+    margin-block: 0
+    font-family: var(--landing-edition-font-mono)
+    font-size: 0.8125rem
+    letter-spacing: 0.08em
+    text-align: center
+    text-transform: uppercase
+    color: var(--landing-edition-paper-muted)
+
+.edition__cta
+    +motion-ok
+        transition: color var(--landing-duration) var(--landing-ease), background-color var(--landing-duration) var(--landing-ease)
+
+        svg
+            transition: transform var(--landing-duration) var(--landing-ease)
+
+        &:hover svg,
+        &:focus-visible svg
+            transform: translateX(4px)
+
+        &:hover
+            animation: edition-glitch 360ms steps(3, end) 1
+
+@keyframes edition-glitch
+    0%
+        text-shadow: -2px 0 var(--landing-edition-red), 2px 0 var(--landing-edition-cyan)
+        transform: translateX(1px)
+    50%
+        text-shadow: 2px 0 var(--landing-edition-red), -2px 0 var(--landing-edition-cyan)
+        transform: translateX(-1px)
+    100%
+        text-shadow: none
+        transform: none

@@ -11,11 +11,12 @@ import {
 import { Link, useLocation } from 'react-router-dom'
 
 import { PROFILE } from '@cyberpunk/content/profile'
+import { useSoundtrack } from '@cyberpunk/lib/audio'
 import { useSpreadNavigation } from '@cyberpunk/lib/reader'
 
 import { DisplayTitle } from '../display-title/display-title'
 import { FxToggle } from '../fx-toggle/fx-toggle'
-import { HudButton } from '../hud-button/hud-button'
+import { HudButton, HudLink } from '../hud-button/hud-button'
 import { SiteMapList } from './site-map-list'
 import { SoundtrackControls } from './soundtrack-controls'
 import { SpreadCounter } from './spread-counter'
@@ -27,6 +28,7 @@ export const NavDrawer = () => {
   const titleId = useId()
   const { pathname } = useLocation()
   const { spread } = useSpreadNavigation()
+  const { isHinting } = useSoundtrack()
 
   const open = () => {
     dialogRef.current?.showModal()
@@ -65,6 +67,7 @@ export const NavDrawer = () => {
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           onClick={open}
+          className={isHinting && !isOpen ? 'soundtrack-beacon' : undefined}
         />
       </div>
       <dialog
@@ -88,6 +91,11 @@ export const NavDrawer = () => {
               />
             </Link>
             <FxToggle />
+            <HudLink
+              href="/"
+              icon="la-sign-out-alt"
+              label="Main site"
+            />
             <HudButton
               icon="la-times"
               label="Close navigation"

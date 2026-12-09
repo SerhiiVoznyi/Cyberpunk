@@ -4,29 +4,23 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Plugin } from 'vite'
 
-import {
-  type FrontmatterValue,
-  parseFrontmatter,
-} from '../src/apps/cyberpunk/services/posts/frontmatter'
-import {
-  estimateReadingMinutes,
-  renderMarkdown,
-} from '../src/apps/cyberpunk/services/posts/markdown'
+import { type FrontmatterValue, parseFrontmatter } from '../src/shared/posts/frontmatter'
+import { estimateReadingMinutes, renderMarkdown } from '../src/shared/posts/markdown'
 import type {
   JournalManifest,
   MonthEntry,
   PostDetail,
   PostSummary,
   TagEntry,
-} from '../src/apps/cyberpunk/services/posts/posts.types'
+} from '../src/shared/posts/posts.types'
 import {
   shardOf,
   tagToken,
   TOKEN_POSITION_CAP,
   tokenize,
-} from '../src/apps/cyberpunk/services/posts/search-tokens'
+} from '../src/shared/posts/search-tokens'
 
-const POSTS_DIR = 'src/apps/cyberpunk/content/posts'
+export const POSTS_DIR = 'src/shared/content/posts'
 const VIRTUAL_ID = 'virtual:journal-manifest'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`
 const ROUTE = '/journal/'
@@ -38,7 +32,7 @@ const TOP_TAGS = 200
 const RELATED = 3
 const RELATED_WINDOW = 8
 
-type Source = {
+export type Source = {
   file: string
   slug: string
   title: string
@@ -47,6 +41,7 @@ type Source = {
   summary: string
   cover?: string
   altCover?: string
+  listCover?: string
   draft: boolean
   body: string
 }
@@ -61,7 +56,7 @@ const asList = (value: FrontmatterValue | undefined) => {
   return typeof value === 'string' && value ? [value] : []
 }
 
-const readSources = (dir: string): Source[] => {
+export const readSources = (dir: string): Source[] => {
   let names: string[]
   try {
     names = readdirSync(dir).filter((name) => name.endsWith('.md'))
@@ -90,6 +85,7 @@ const readSources = (dir: string): Source[] => {
         summary: asString(data.summary),
         cover: asString(data.cover) || undefined,
         altCover: asString(data.altCover) || undefined,
+        listCover: asString(data.listCover) || undefined,
         draft: data.draft === true,
         body,
       },
@@ -220,6 +216,7 @@ const compile = (sources: readonly Source[], includeDrafts: boolean): Compiled =
     summary: source.summary,
     ...(source.cover ? { cover: source.cover } : {}),
     ...(source.altCover ? { altCover: source.altCover } : {}),
+    ...(source.listCover ? { listCover: source.listCover } : {}),
     readingMinutes: estimateReadingMinutes(source.body),
     position: index + 1,
   }))

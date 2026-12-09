@@ -1,0 +1,428 @@
+@use '../../styles/motion' as *
+@use '../../styles/night-stage' as *
+@use '../../styles/section-texture' as *
+
+// The featured study sits on a night stage (styles/_night-stage.sass) with its scene behind the text;
+// the others are themed cards with a scene header. Entrances key off `data-inview` (use-in-view.ts):
+// only `false` hides anything, and only when motion is allowed, so content shows without JavaScript.
+
+.work
+    position: relative
+    isolation: isolate
+    overflow: clip
+    background: var(--landing-color-surface-muted)
+
+    :root[data-mantine-color-scheme='dark'] &
+        background: color-mix(in srgb, var(--landing-color-surface-muted) 60%, var(--landing-color-bg))
+
+    // The grid around the cards fades in below the section head.
+    &::before
+        +section-grid(22rem, 36rem)
+
+.work__list
+    position: relative
+    display: grid
+    gap: 1.25rem
+    margin-top: 2.5rem
+
+    // Behind the featured card, starting below the section head.
+    &::before
+        +section-halo
+
+.work__compact
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: 1.25rem
+    justify-content: center
+
+    @media (min-width: 768px)
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+
+        // An odd last card spans the row at one column's width, centred under the pair above.
+        .case-compact:last-child:nth-child(odd)
+            grid-column: 1 / -1
+            justify-self: center
+            width: 100%
+            max-width: calc((100% - 1.25rem) / 2)
+
+// Shared parts
+
+.case__eyebrow
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 0.5rem 0.75rem
+    margin: 0
+    font-size: 0.875rem
+    font-weight: 600
+    color: var(--landing-color-text-muted)
+
+.case__badge
+    padding: 0.2rem 0.6rem
+    font-size: 0.75rem
+    font-weight: 700
+    letter-spacing: 0.06em
+    text-transform: uppercase
+    color: var(--landing-color-on-accent)
+    background: var(--landing-color-accent)
+    border-radius: 999px
+
+.case__meta
+    margin: 0
+
+    dt
+        font-size: 0.75rem
+        font-weight: 700
+        letter-spacing: 0.08em
+        text-transform: uppercase
+        color: var(--landing-color-text-muted)
+
+    dd
+        margin: 0.25rem 0 0
+        font-weight: 600
+
+.case__headline
+    margin: 0.75rem 0 0
+    font-weight: 600
+
+.case__context
+    margin: 1.25rem 0 0
+    line-height: calc(1.6 * var(--landing-leading))
+    color: var(--landing-color-text-muted)
+
+.case__label
+    margin: 0
+    font-size: 0.75rem
+    font-weight: 700
+    letter-spacing: 0.12em
+    text-transform: uppercase
+    color: var(--landing-color-text-muted)
+
+.case__highlights
+    display: grid
+    gap: 0.75rem
+    margin: 0
+    padding: 0
+    list-style: none
+
+    li
+        display: flex
+        align-items: flex-start
+        gap: 0.6rem
+        font-size: 0.9375rem
+        line-height: calc(1.5 * var(--landing-leading))
+
+    svg
+        flex: none
+        width: 18px
+        height: 18px
+        margin-top: 0.2rem
+        color: var(--landing-color-accent)
+
+// Featured: night stage. Phones show the scene as a banner fading into the stage colour, with the text
+// below; from 768px it spans the top of the card behind the text, under an even veil up to 1023px and
+// from 1024px under a scrim strong behind the text column and clear over the subject on the right.
+
+.case-featured
+    +night-stage
+    --work-scrim-even: 78%
+    position: relative
+    isolation: isolate
+    overflow: hidden
+    border: 1px solid var(--landing-color-border)
+    border-radius: var(--landing-radius-lg)
+    box-shadow: var(--landing-shadow), 0 32px 80px -48px color-mix(in srgb, var(--landing-color-accent) 55%, transparent)
+    transition: border-color var(--landing-duration) ease
+
+    // The compact cards' hover: an accent-tinted border, a 4px lift and the scene zoom below.
+    @media (hover: hover)
+        &:hover
+            border-color: color-mix(in srgb, var(--landing-color-accent) 55%, var(--landing-color-border))
+
+            +motion-ok
+                transform: translateY(-4px)
+
+    +motion-ok
+        transition: transform 320ms var(--landing-ease), border-color var(--landing-duration) ease
+
+    // A light that runs once along the top edge when the card comes into view.
+    &::after
+        content: ''
+        position: absolute
+        z-index: 2
+        top: 0
+        left: 0
+        width: 40%
+        height: 2px
+        pointer-events: none
+        background: linear-gradient(90deg, transparent, var(--landing-color-accent), transparent)
+        box-shadow: 0 0 14px 1px color-mix(in srgb, var(--landing-color-accent) 55%, transparent)
+        opacity: 0
+
+    &[data-inview='true']::after
+        +motion-ok
+            animation: case-sweep 1800ms var(--landing-ease) 350ms both
+
+@keyframes case-sweep
+    from
+        opacity: 0
+        translate: -100% 0
+    15%
+        opacity: 1
+    85%
+        opacity: 1
+    to
+        opacity: 0
+        translate: 250% 0
+
+.case-featured__scene
+    position: relative
+    aspect-ratio: 4 / 3
+    overflow: hidden
+    mask-image: linear-gradient(to top, transparent, #000 45%)
+
+    // 16px taller than the frame on each side, so the parallax (12px either way) never shows an edge.
+    img
+        position: absolute
+        top: -16px
+        left: 0
+        width: 100%
+        height: calc(100% + 32px)
+        object-fit: cover
+        object-position: 80% 50%
+        translate: 0 calc(var(--work-scroll, 0) * 12px)
+
+        // The entrance push-in animates `scale` and the hover zoom `transform`, so each keeps its timing.
+        +motion-ok
+            transition: scale 1400ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms var(--landing-ease)
+
+        .case-featured[data-inview='false'] &
+            +motion-ok
+                scale: 1.08
+
+        @media (hover: hover)
+            .case-featured:hover &
+                +motion-ok
+                    transform: scale(1.06)
+
+    // A tall card would crop and blow up a scene that fills it, so the scene keeps its 16:9 frame across
+    // the top and fades into the stage colour below.
+    @media (min-width: 768px)
+        position: absolute
+        z-index: -1
+        inset: 0 0 auto
+        aspect-ratio: 16 / 9
+        mask-image: linear-gradient(to bottom, #000 55%, transparent 92%)
+
+        img
+            object-position: 50% 50%
+
+        &::after
+            content: ''
+            position: absolute
+            inset: 0
+            background: color-mix(in srgb, var(--landing-night-stage) var(--work-scrim-even), transparent)
+
+    @media (min-width: 1024px)
+        &::after
+            background: linear-gradient(to right, color-mix(in srgb, var(--landing-night-stage) 88%, transparent) 36%, color-mix(in srgb, var(--landing-night-stage) 60%, transparent) 58%, transparent 84%)
+
+.case-featured__body
+    display: grid
+    gap: 2rem
+    padding: 0.25rem clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem)
+
+    @media (min-width: 768px)
+        padding-top: clamp(1.75rem, 4vw, 3rem)
+
+.case-featured__intro
+    max-width: 40rem
+
+    @media (min-width: 1024px)
+        max-width: min(34rem, 52%)
+        min-height: 22rem
+
+.case-featured__title
+    margin: 0.75rem 0 0
+    font-family: var(--landing-font-heading)
+    font-size: clamp(1.5rem, 3vw, 2.25rem)
+    font-weight: 800
+    line-height: 1.15
+    letter-spacing: -0.02em
+
+.case-featured__intro .case__headline
+    font-size: 1.0625rem
+    line-height: calc(1.5 * var(--landing-leading))
+
+.case-featured__tiles
+    display: grid
+    gap: 1rem
+    margin-top: 0.875rem
+
+    @media (min-width: 1024px)
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+
+.case-tile
+    padding: 1.25rem
+    background: color-mix(in srgb, var(--landing-night-stage) 76%, transparent)
+    border: 1px solid color-mix(in srgb, var(--landing-color-on-band) 14%, transparent)
+    border-radius: var(--landing-radius-lg)
+    backdrop-filter: blur(12px)
+
+.case-tile__icon
+    display: grid
+    place-items: center
+    width: 2.5rem
+    height: 2.5rem
+    color: var(--landing-color-accent)
+    background: color-mix(in srgb, var(--landing-color-accent) 14%, transparent)
+    border-radius: var(--landing-radius)
+
+    svg
+        width: 22px
+        height: 22px
+
+.case-tile__title
+    margin: 0.875rem 0 1rem
+    font-family: var(--landing-font-heading)
+    font-size: 1.0625rem
+    font-weight: 700
+    line-height: 1.3
+
+.case-featured__meta
+    display: grid
+    gap: 1.25rem 2.5rem
+    padding-top: 1.5rem
+    border-top: 1px solid var(--landing-color-border)
+
+    @media (min-width: 1024px)
+        grid-template-columns: minmax(0, 20rem) minmax(0, 1fr)
+        align-items: center
+
+        .case__stack
+            justify-content: flex-end
+
+// Compact: themed cards; the scene header fades into the card surface.
+
+.case-compact
+    display: flex
+    flex-direction: column
+    overflow: hidden
+    background: var(--landing-color-surface)
+    border: 1px solid var(--landing-color-border)
+    border-radius: var(--landing-radius-lg)
+    transition: border-color var(--landing-duration) ease, box-shadow var(--landing-duration) ease
+
+    @media (hover: hover)
+        &:hover
+            border-color: color-mix(in srgb, var(--landing-color-accent) 55%, var(--landing-color-border))
+            box-shadow: var(--landing-shadow)
+
+            +motion-ok
+                transform: translateY(-4px)
+
+    +motion-ok
+        transition: opacity 600ms ease calc(var(--card, 0) * 80ms), translate 700ms var(--landing-ease) calc(var(--card, 0) * 80ms), transform 320ms var(--landing-ease), border-color var(--landing-duration) ease, box-shadow 320ms ease
+
+    +motion-reduce
+        transition: none
+
+    &[data-inview='false']
+        +motion-ok
+            opacity: 0
+            translate: 0 24px
+
+.case-compact__art
+    position: relative
+    aspect-ratio: 16 / 9
+    overflow: hidden
+    mask-image: linear-gradient(to bottom, #000 45%, transparent)
+
+    img
+        position: absolute
+        inset: 0
+        width: 100%
+        height: 100%
+        object-fit: cover
+        object-position: 70% 50%
+
+        +motion-ok
+            transition: scale 700ms var(--landing-ease)
+
+        @media (hover: hover)
+            .case-compact:hover &
+                +motion-ok
+                    scale: 1.06
+
+.case-compact__body
+    display: flex
+    flex: 1
+    flex-direction: column
+    padding: 0.25rem clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2rem)
+
+    .case__focus
+        display: grid
+        gap: 1.25rem
+        margin-top: 1.5rem
+
+        .case__label
+            margin-bottom: 0.75rem
+
+    .case__meta
+        margin-top: 1.25rem
+
+    .case__stack
+        margin-top: auto
+        padding-top: 1.25rem
+
+.case-compact__title
+    margin: 0.5rem 0 0
+    font-family: var(--landing-font-heading)
+    font-size: 1.25rem
+    font-weight: 700
+    line-height: 1.3
+
+// Entrances: the featured intro rises line by line, the focus tiles one after another with their checks
+// popping in, then the chips. Each group starts when it scrolls into view.
+
+.case-featured__intro > *,
+.case-featured__focus > .case__label,
+.case-tile,
+.case__meta,
+.case__stack li
+    +motion-ok
+        transition: opacity 600ms ease var(--delay, 0ms), translate 700ms var(--landing-ease) var(--delay, 0ms)
+
+.case-featured__intro > *
+    @for $n from 1 through 4
+        &:nth-child(#{$n})
+            --delay: #{120 + ($n - 1) * 80}ms
+
+.case-tile
+    --delay: calc(80ms + var(--tile, 0) * 90ms)
+
+.case-featured__meta .case__meta
+    --delay: 0ms
+
+.case__stack li
+    --delay: calc(var(--card, 0) * 80ms + 280ms + var(--i, 0) * 45ms)
+
+.case__highlights svg
+    --delay: calc(var(--card, 0) * 80ms + var(--tile, 0) * 90ms + 300ms + var(--i, 0) * 70ms)
+
+    +motion-ok
+        transition: opacity 400ms ease var(--delay), scale 500ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay)
+
+.case-featured[data-inview='false'] .case-featured__intro > *,
+.case-featured__focus[data-inview='false'] > .case__label,
+.case-featured__focus[data-inview='false'] .case-tile,
+.case-featured__meta[data-inview='false'] .case__meta,
+[data-inview='false'] .case__stack li
+    +motion-ok
+        opacity: 0
+        translate: 0 20px
+
+[data-inview='false'] .case__highlights svg
+    +motion-ok
+        opacity: 0
+        scale: 0.4

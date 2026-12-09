@@ -1,0 +1,85 @@
+@use '../../styles/motion' as *
+
+// The phone menu drawer; Mantine supplies the frame, these classes the landing look.
+.site-menu
+    color: var(--landing-color-text)
+    background: var(--landing-color-surface)
+    border-left: 1px solid var(--landing-color-border)
+    box-shadow: var(--landing-shadow)
+
+.site-menu__header
+    min-height: var(--landing-header-height)
+    color: inherit
+    background: inherit
+    border-bottom: 1px solid var(--landing-color-border)
+
+.site-menu__title
+    font-family: var(--landing-font-heading)
+    font-size: 1.25rem
+    font-weight: 800
+    letter-spacing: -0.01em
+
+.site-menu__close
+    width: 44px
+    height: 44px
+    color: var(--landing-color-text-muted)
+    background: transparent
+    border-radius: var(--landing-radius)
+
+    &:hover
+        color: var(--landing-color-text)
+        background: var(--landing-color-surface-muted)
+
+.site-menu__body
+    padding: 1rem
+
+.site-menu__list
+    display: grid
+    gap: 0.25rem
+    margin: 0
+    padding: 0
+    list-style: none
+
+// Large rows; the current one carries an accent bar on its left edge.
+.site-menu__link
+    position: relative
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 0.75rem
+    min-height: 48px
+    padding: 0 1rem
+    font-size: 1.125rem
+    font-weight: 600
+    color: var(--landing-color-text)
+    text-decoration: none
+    border-radius: var(--landing-radius)
+
+    &::before
+        position: absolute
+        top: 0.625rem
+        bottom: 0.625rem
+        left: 0
+        width: 3px
+        content: ''
+        background: var(--landing-color-accent)
+        border-radius: 2px
+        opacity: 0
+
+    &:hover
+        background: var(--landing-color-surface-muted)
+
+    &[aria-current]
+        color: var(--landing-color-accent)
+
+        &::before
+            opacity: 1
+
+    +motion-ok
+        transition: background-color var(--landing-duration) var(--landing-ease)
+
+.site-menu__arrow
+    flex: none
+    width: 18px
+    height: 18px
+    color: var(--landing-color-text-muted)

@@ -33,9 +33,12 @@ export const HOME_META = {
 
 /** Section anchors on the home page, shared by the header and in-page links. */
 export const SECTIONS = {
+  hero: 'hero',
+  trackRecord: 'track-record',
   work: 'work',
   services: 'services',
   approach: 'approach',
+  writing: 'writing',
   contact: 'contact',
 } as const
 
@@ -44,6 +47,17 @@ export const NAV = [
   { label: 'Services', id: SECTIONS.services },
   { label: 'Approach', id: SECTIONS.approach },
 ] as const
+
+/** Site header phrasing: the wordmark, landmark names, the phone menu and the primary Blog button. */
+export const HEADER = {
+  motto: 'analyze · design · deliver',
+  navLabel: 'Main',
+  menuOpen: 'Open menu',
+  menuTitle: 'Menu',
+  menuClose: 'Close menu',
+  menuNavLabel: 'Site',
+  blog: 'Blog',
+} as const
 
 export type HeroIcon =
   'brain' | 'bulb' | 'users' | 'target' | 'briefcase' | 'cloud' | 'chip' | 'shield'
@@ -57,6 +71,23 @@ const nightImage = (variant: string, width: number, height: number, extra: numbe
     height,
   }
 }
+
+/**
+ * A home section's 16:9 night scene; files and widths come from scripts/section-art.mjs. `src` is the
+ * largest width up to 1280.
+ */
+const sectionArt = (group: string, id: string, widths: readonly number[]) => {
+  const file = (size: number) => `/assets/brand/${group}-${id}-${size}.webp`
+  const sorted = [...widths].sort((a, b) => a - b)
+  return {
+    src: file(sorted.filter((width) => width <= 1280).at(-1) ?? sorted[0]),
+    srcSet: sorted.map((width) => `${file(width)} ${width}w`).join(', '),
+    width: 1920,
+    height: 1080,
+  }
+}
+
+export type SectionArt = ReturnType<typeof sectionArt>
 
 /** Text with one highlighted word, as in the banner's "with AI". */
 type Accented = { before: string; accent: string; after: string }
@@ -122,7 +153,9 @@ export const HERO = {
 
 export const PROOF = {
   kicker: 'Track record',
-  title: 'Results from a platform modernization I led',
+  title: 'Architecture and leadership, measured in production',
+  art: sectionArt('proof', 'orbit', [960, 1280, 1920]),
+  artSizes: '100vw',
 } as const
 
 export type ServiceIcon = 'compass' | 'layers' | 'users'
@@ -142,9 +175,9 @@ const serviceArt = (id: ServiceId) => {
 
 export const SERVICES = {
   kicker: 'How I help',
-  title: 'Three ways to move AI from pilots to production',
+  title: 'Senior guidance where AI transformations stall',
   intro:
-    'Every engagement is shaped around your systems and your teams. These are the three places I usually start — choose one to see why it matters and what it brings.',
+    'I work with your leadership and engineering teams, around the systems you already run. Most engagements start in one of three places; choose one to see why it matters and what your business gets.',
   labels: {
     cause: 'Why it is like this',
     importance: 'Why it is important',
@@ -157,9 +190,9 @@ export const SERVICES = {
     {
       id: 'strategy',
       icon: 'compass',
-      title: 'AI adoption strategy and roadmap',
-      teaser: 'Where AI pays off, and in what order',
-      body: 'Find where AI pays off in your delivery and operations, name the risks, and turn it into a sequenced roadmap your teams can execute.',
+      title: 'AI strategy and roadmap',
+      teaser: 'Decide where AI pays off first',
+      body: 'I assess where AI pays off in your delivery and operations, name the risks early, and turn the findings into a sequenced roadmap your teams can own.',
       cause:
         'AI usually arrives as scattered pilots: each team tries a tool on its own, with no shared view of value, cost or risk. The demos impress, but nobody owns the path from experiment to production, so they stall there.',
       importance:
@@ -168,7 +201,7 @@ export const SERVICES = {
         'Investment goes where AI pays back first, every initiative has an owner and a measure of success, and risk is handled up front, so pilots become production systems instead of slide decks.',
       points: [
         'Opportunity and readiness assessment',
-        'Prioritized, costed roadmap',
+        'Prioritized, costed roadmap with clear owners',
         'Governance and human-review guardrails',
       ],
       art: serviceArt('strategy'),
@@ -176,28 +209,28 @@ export const SERVICES = {
     {
       id: 'architecture',
       icon: 'layers',
-      title: 'AI-ready architecture and modernization',
-      teaser: 'Platforms AI workloads can rely on',
-      body: 'Design cloud platforms on AWS and Azure that AI workloads can rely on, and modernize the legacy systems standing in the way.',
+      title: 'AI-ready architecture',
+      teaser: 'A platform AI workloads can rely on',
+      body: 'I design AWS and Azure platforms that AI workloads can rely on, and plan a step-by-step modernization of the legacy systems standing in the way.',
       cause:
         'AI features need clean data, reliable APIs and room to scale, but many businesses run on monoliths and legacy databases that were never built for that. The model is rarely the bottleneck; the platform underneath it is.',
       importance:
         'Bolting AI onto a fragile platform multiplies outages, latency and cloud spend. Every new use case becomes a one-off integration, and the legacy system ends up setting the pace for the whole business.',
       value:
-        'New AI use cases build on the platform instead of starting from scratch, it stays available and secure as load grows, and modernization happens step by step while the business keeps running.',
+        'New AI use cases build on the platform instead of starting from scratch, the platform stays available and secure as load grows, and modernization happens step by step while the business keeps running.',
       points: [
-        'Distributed, event-driven and serverless design',
-        'Monolith to microservices to serverless',
-        'Availability, cost and security built in',
+        'Distributed, event-driven and serverless target architecture',
+        'Phased path from monolith to microservices to serverless',
+        'Availability, cost and security designed in',
       ],
       art: serviceArt('architecture'),
     },
     {
       id: 'enablement',
       icon: 'users',
-      title: 'AI-assisted engineering enablement',
-      teaser: 'AI built into how your teams ship',
-      body: 'Make Claude, Cursor and GitHub Copilot part of how your teams build software, with shared conventions and human review instead of ad-hoc prompting.',
+      title: 'AI-assisted engineering',
+      teaser: 'One AI workflow across your teams',
+      body: 'I make Claude, Cursor and GitHub Copilot part of how your teams build software, with shared conventions and human review in place of ad-hoc prompting.',
       cause:
         'Teams adopt Claude, Cursor or GitHub Copilot one developer at a time. Everyone prompts differently, quality varies from one pull request to the next, and reviewers cannot tell what the AI wrote or how it was checked.',
       importance:
@@ -206,8 +239,8 @@ export const SERVICES = {
         'The whole team ships with the same AI workflow, quality stays predictable in review, and leaders can see where AI helps and where people stay in the loop.',
       points: [
         'Agent roles, project rules and skills',
-        'Review loops built into the SDLC',
-        'Team rollout and coaching',
+        'Human review loops built into the SDLC',
+        'Rollout and coaching across teams',
       ],
       art: serviceArt('enablement'),
     },
@@ -225,23 +258,14 @@ export const SERVICES = {
   }[],
 } as const
 
-/** A case study's night scene, keyed by case id; files and sizes come from scripts/work-art.mjs. */
-const workArt = (id: string) => {
-  const file = (size: number) => `/assets/brand/work-${id}-${size}.webp`
-  return {
-    src: file(1280),
-    srcSet: `${file(640)} 640w, ${file(960)} 960w, ${file(1280)} 1280w, ${file(1920)} 1920w`,
-    width: 1920,
-    height: 1080,
-  }
-}
+export type WorkArt = SectionArt
 
-export type WorkArt = ReturnType<typeof workArt>
+const WORK_WIDTHS = [640, 960, 1280, 1920]
 
 const WORK_ART: Readonly<Partial<Record<string, WorkArt>>> = {
-  'investment-platform': workArt('investment-platform'),
-  'reporting-engine': workArt('reporting-engine'),
-  'call-tracking': workArt('call-tracking'),
+  'investment-platform': sectionArt('work', 'investment-platform', WORK_WIDTHS),
+  'reporting-engine': sectionArt('work', 'reporting-engine', WORK_WIDTHS),
+  'call-tracking': sectionArt('work', 'call-tracking', WORK_WIDTHS),
 }
 
 export const WORK = {
@@ -261,25 +285,45 @@ export const WORK = {
   },
 } as const
 
+const APPROACH_WIDTHS = [640, 960]
+
 export const APPROACH = {
   kicker: 'Approach',
-  title: 'How an engagement runs',
+  title: 'From first assessment to AI at scale',
+  intro:
+    'Every engagement follows the same four steps, sized to your business. Each one ends with something concrete in your hands, so the next decision rests on evidence rather than slides.',
+  outcomeLabel: 'You leave with',
+  /** Four cards in a row from 1024px (each about a quarter of the 72rem column), two from 768px. */
+  artSizes:
+    '(min-width: 1248px) 18rem, (min-width: 1024px) 24vw, (min-width: 768px) 47vw, 94vw',
   steps: [
     {
+      id: 'assess',
       title: 'Assess',
-      body: 'Map your goals, systems, data and teams; find the AI opportunities worth funding and the risks worth naming.',
+      body: 'Map your goals, systems, data and teams, and find the AI opportunities worth funding and the risks worth naming.',
+      outcome: 'A prioritized view of opportunities, risks and readiness.',
+      art: sectionArt('approach', 'assess', APPROACH_WIDTHS),
     },
     {
+      id: 'design',
       title: 'Design',
       body: 'Shape the target architecture, delivery model and guardrails, and agree how success will be measured.',
+      outcome: 'A target architecture and roadmap with agreed measures of success.',
+      art: sectionArt('approach', 'design', APPROACH_WIDTHS),
     },
     {
+      id: 'enable',
       title: 'Enable',
       body: 'Build the first slice with your team, set up AI-assisted workflows, and hand over the conventions that make them stick.',
+      outcome: 'A working first slice and a team that owns the workflow.',
+      art: sectionArt('approach', 'enable', APPROACH_WIDTHS),
     },
     {
+      id: 'scale',
       title: 'Scale',
       body: 'Extend what works across teams and platforms, track the outcomes, and keep people in the review loop.',
+      outcome: 'Proven practices your teams can extend on their own.',
+      art: sectionArt('approach', 'scale', APPROACH_WIDTHS),
     },
   ],
 } as const
@@ -290,11 +334,15 @@ export const WRITING = {
 
 export const CONTACT_BAND = {
   kicker: 'Contact',
-  title: 'Planning an AI transformation?',
+  title: 'Let’s talk about your AI transformation',
   status: PROFILE_FACTS.availability.status,
-  statement: PROFILE_FACTS.availability.statement,
-  invitation: PROFILE_FACTS.availability.invitation,
+  statement:
+    'Alongside my current role, I take on a small number of AI transformation engagements at a time.',
+  invitation:
+    'Planning AI adoption, modernizing a platform for AI, or scaling AI-assisted engineering across teams? Send a short outline of your context, and we can discuss where to start.',
   emailLead: 'Or write directly to',
+  art: sectionArt('contact', 'signal', [960, 1280, 1920]),
+  artSizes: '100vw',
 } as const
 
 export const BACK_TO_TOP = {

@@ -1,6 +1,6 @@
 import './home-services.sass'
 
-import { type ComponentType, type CSSProperties, useState } from 'react'
+import { type ComponentType, type CSSProperties, useRef, useState } from 'react'
 import { preload } from 'react-dom'
 import { Tabs } from '@mantine/core'
 import { useMediaQuery } from '@mantine/hooks'
@@ -19,6 +19,7 @@ import {
 } from '@landing/content/home'
 
 import { SectionHead } from './section-head'
+import { useEntrance } from './use-entrance'
 
 const ICONS: Record<ServiceIcon, ComponentType> = {
   compass: CompassIcon,
@@ -28,7 +29,8 @@ const ICONS: Record<ServiceIcon, ComponentType> = {
 
 const REASONS = ['cause', 'importance', 'value'] as const
 
-const indexOf = (id: string | null) => SERVICES.items.findIndex((service) => service.id === id)
+const indexOf = (id: string | null) =>
+  SERVICES.items.findIndex((service) => service.id === id)
 
 const ids = (id: ServiceId) => ({
   name: `service-${id}-name`,
@@ -47,10 +49,18 @@ const preloadArt = (service: (typeof SERVICES.items)[number]) =>
 /**
  * Three card tabs over one night-stage panel; the first is open on load and one is always selected.
  * All scenes sit in one layer outside the panels, so the active one cross-fades in; the panels hold
- * only text, which enters from the side the visitor moved toward.
+ * only text, which enters from the side the visitor moved toward. The cards enter one after another
+ * on the first scroll into view, and a sheen crosses the selected card once.
  */
 export const HomeServices = () => {
-  const [selection, setSelection] = useState<{ id: ServiceId; direction: 'next' | 'prev' }>({
+  const tabs = useRef<HTMLDivElement>(null)
+  const entrance = useEntrance(tabs)
+  // Cleared when the sheen ends, so switching cards later never replays it.
+  const [sheen, setSheen] = useState(true)
+  const [selection, setSelection] = useState<{
+    id: ServiceId
+    direction: 'next' | 'prev'
+  }>({
     id: SERVICES.items[0].id,
     direction: 'next',
   })
@@ -90,8 +100,14 @@ export const HomeServices = () => {
           activateTabWithKeyboard={false}
           orientation={wide ? 'horizontal' : 'vertical'}>
           <Tabs.List
+            ref={tabs}
             className="services__tabs"
             style={{ '--services-active': activeIndex } as CSSProperties}
+            data-inview={entrance}
+            data-sheen={sheen || undefined}
+            onAnimationEnd={(event) => {
+              if (event.animationName === 'service-sheen') setSheen(false)
+            }}
             aria-labelledby={`${SECTIONS.services}-title`}>
             {SERVICES.items.map((service, index) => {
               const Icon = ICONS[service.icon]
@@ -99,7 +115,8 @@ export const HomeServices = () => {
                 <Tabs.Tab
                   key={service.id}
                   value={service.id}
-                  className="service-tab landing-reveal"
+                  className="service-tab"
+                  style={{ '--i': index } as CSSProperties}
                   aria-labelledby={ids(service.id).name}
                   aria-describedby={ids(service.id).teaser}
                   onPointerEnter={() => preloadArt(service)}

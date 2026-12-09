@@ -1,6 +1,6 @@
 import './home-work.sass'
 
-import { type ComponentType, type CSSProperties, type RefObject, useRef } from 'react'
+import { type ComponentType, type CSSProperties, useRef } from 'react'
 
 import { CASE_STUDIES, type CaseStudy } from '@/shared/track-record'
 import {
@@ -10,10 +10,9 @@ import {
   LayersIcon,
 } from '@landing/components/icons/icons'
 import { SECTIONS, WORK } from '@landing/content/home'
-import { useLandingTheme } from '@landing/lib/theme/use-landing-theme'
 
 import { SectionHead } from './section-head'
-import { useInView } from './use-in-view'
+import { useEntrance } from './use-entrance'
 import { useWorkParallax } from './use-work-parallax'
 
 /** The featured study's focus groups, in order: architecture, platform and data, AI delivery. */
@@ -21,13 +20,6 @@ const FOCUS_ICONS: readonly ComponentType[] = [LayersIcon, CloudIcon, ChipIcon]
 
 /** Stagger index within a list, for the entrance delays in home-work.sass. */
 const order = (index: number) => ({ '--i': index }) as CSSProperties
-
-/** `data-inview` for an entrance group; left off when motion is reduced, so nothing waits. */
-const useEntrance = (ref: RefObject<HTMLElement | null>) => {
-  const { reduceMotion } = useLandingTheme()
-  const inView = useInView(ref)
-  return reduceMotion || inView === undefined ? undefined : String(inView)
-}
 
 const Art = ({
   study,

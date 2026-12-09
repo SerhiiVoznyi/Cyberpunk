@@ -6,7 +6,7 @@ import { getJournalManifest } from '@/shared/posts'
 import { ArrowRightIcon } from '@landing/components/icons/icons'
 import { PostCard } from '@landing/components/post-card/post-card'
 import { BLOG } from '@landing/content/blog'
-import { WRITING } from '@landing/content/home'
+import { SECTIONS, WRITING } from '@landing/content/home'
 
 import { SectionHead } from './section-head'
 
@@ -17,12 +17,13 @@ export const HomeWriting = () => {
 
   return (
     <section
+      id={SECTIONS.writing}
       className="writing landing-section"
-      aria-labelledby="writing-title">
+      aria-labelledby={`${SECTIONS.writing}-title`}>
       <div className="landing-column landing-column--max">
         <div className="writing__head">
           <SectionHead
-            id="writing"
+            id={SECTIONS.writing}
             kicker={WRITING.kicker}
             title={BLOG.latest.title}
           />

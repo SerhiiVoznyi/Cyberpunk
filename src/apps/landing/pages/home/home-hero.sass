@@ -71,7 +71,7 @@
     text-transform: uppercase
     color: var(--landing-color-text-muted)
 
-    // Crown, then a short rule, then the text (an anonymous flex item at order 0).
+    // Compass star, then a short rule, then the text (an anonymous flex item at order 0).
     svg
         order: -2
         flex: none
@@ -99,6 +99,13 @@
     line-height: 1
     letter-spacing: -0.01em
     text-transform: uppercase
+
+    &:focus
+        outline: none
+
+    &:focus-visible
+        outline: 2px solid var(--landing-color-focus)
+        outline-offset: 6px
 
 .hero__tagline
     margin: 1rem 0 0

@@ -28,40 +28,43 @@ export type CaseStudy = {
   team?: string
 }
 
-/** Where the metrics come from; always shown with them so they never read as promises. */
+/**
+ * Where the metrics come from; always shown with them so they never read as promises. Landing
+ * phrasing of the intro, labels and details may differ from `career.ts`; values and facts may not.
+ */
 export const IMPACT_INTRO =
-  'Measured outcomes from leading the modernization of a global investment platform — a legacy .NET Framework monolith taken to microservices and then to a serverless AWS architecture on Node.js and TypeScript.'
+  'Measured on one modernization I led: a global investment platform taken from a legacy .NET monolith to microservices, then to serverless AWS on Node.js and TypeScript.'
 
 export const IMPACT: readonly ImpactMetric[] = [
   {
     value: '99.9%+',
     label: 'Availability',
-    detail: 'Blue-green deployments and data replication.',
+    detail: 'Held with blue-green deployments and data replication.',
   },
   {
     value: '−40%',
     label: 'Response time',
-    detail: 'From ~800 ms to ~300 ms through caching and CQRS.',
+    detail: 'From about 800 ms to 300 ms with caching and CQRS.',
   },
   {
     value: '~30%',
-    label: 'Lower infra cost',
-    detail: 'Moving always-on compute to serverless.',
+    label: 'Lower infrastructure cost',
+    detail: 'Always-on compute moved to serverless.',
   },
   {
     value: '50+',
     label: 'Lambda functions',
-    detail: 'Designed and shipped across distributed services.',
+    detail: 'Designed and shipped across the distributed backend.',
   },
   {
     value: '80%+',
-    label: 'Test coverage',
-    detail: 'Unit-test bar held through every migration.',
+    label: 'Unit-test coverage',
+    detail: 'Held through every migration step.',
   },
   {
     value: '~10',
     label: 'Engineers led',
-    detail: 'Backend, frontend, QA and DevOps in one team.',
+    detail: 'One cross-functional team: backend, frontend, QA and DevOps.',
   },
 ]
 

@@ -1,25 +1,129 @@
-// The closing call to action on the navy band; a faint accent glow ties it back to the hero.
+@use '../../styles/motion' as *
+
+// The closing call to action on the navy band, over a night horizon where a glowing envelope on the
+// right sends a beam to the left. Phones show the scene as a 16:9 banner at the top, fading into the
+// band colour, with the copy rising over its faded part; from 768px it covers the band under a scrim
+// in the band colour, strong behind the copy and lighter over the envelope. Calm on purpose: the
+// footer's yellow Cyberpunk strip sits right below. Entrances key off `data-inview` on the inner grid.
+
 .contact
     position: relative
     isolation: isolate
     overflow: hidden
 
-    &::after
-        content: ''
+    @media (max-width: 767px)
+        padding-top: 0
+
+.contact__scene
+    --contact-x: 0.85
+    --contact-y: 0.5
+    position: relative
+    aspect-ratio: 16 / 9
+    overflow: hidden
+    container-type: size
+    mask-image: linear-gradient(to bottom, #000 40%, transparent)
+
+    @media (min-width: 768px)
         position: absolute
-        inset: 0
         z-index: -1
-        background: radial-gradient(36rem 24rem at 100% 100%, color-mix(in srgb, var(--landing-color-band-accent) 14%, transparent), transparent 70%)
-        pointer-events: none
+        inset: 0
+        aspect-ratio: auto
+        mask-image: none
+
+        &::after
+            content: ''
+            position: absolute
+            inset: 0
+            background: color-mix(in srgb, var(--landing-color-band) 80%, transparent)
+
+    @media (min-width: 1024px)
+        &::after
+            background: linear-gradient(to right, color-mix(in srgb, var(--landing-color-band) 92%, transparent) 35%, color-mix(in srgb, var(--landing-color-band) 72%, transparent) 60%, color-mix(in srgb, var(--landing-color-band) 40%, transparent))
+
+// The image's own 16:9 box, cover-fitted to the scene by hand (like `object-fit: cover` with
+// `object-position: --contact-x --contact-y`), so the beam overlay can be placed in image percentages
+// and stays on the beam at every size.
+.contact__frame
+    position: absolute
+    top: calc((100cqh - max(100cqh, 100cqw * 9 / 16)) * var(--contact-y))
+    left: calc((100cqw - max(100cqw, 100cqh * 16 / 9)) * var(--contact-x))
+    width: max(100cqw, 100cqh * 16 / 9)
+    aspect-ratio: 16 / 9
+
+    img
+        display: block
+        width: 100%
+        height: 100%
+
+// A slow light running along the beam, from the envelope to the left.
+.contact__beam
+    display: none
+
+    +motion-ok
+        position: absolute
+        top: 54.8%
+        left: 47%
+        display: block
+        width: 38%
+        height: 2px
+        translate: 0 -50%
+        rotate: -0.9deg
+        transform-origin: right center
+        background: linear-gradient(to left, transparent, color-mix(in srgb, var(--landing-color-on-band) 85%, transparent), transparent) no-repeat
+        background-size: 30% 100%
+        mask-image: linear-gradient(to right, transparent, #000 30%, #000 85%, transparent)
+        filter: blur(0.5px)
+        animation: contact-beam 6s ease-in-out infinite
+
+    // From 768px the frosted actions panel covers the beam, so the shimmer would run unseen.
+    @media (min-width: 768px)
+        display: none
+
+@keyframes contact-beam
+    from
+        background-position: 130% 0
+    55%,
+    to
+        background-position: -30% 0
 
 .contact__inner
+    position: relative
     display: grid
     grid-template-columns: minmax(0, 1fr)
     gap: 2.5rem 4rem
     align-items: center
 
+    @media (max-width: 767px)
+        margin-top: -2.5rem
+
     @media (min-width: 1024px)
         grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr)
+
+// Entrances: the head, statement and invitation rise in turn, then the actions panel.
+.contact__copy .landing-section__kicker,
+.contact__copy .landing-section__title,
+.contact__statement,
+.contact__invitation,
+.contact__actions
+    +motion-ok
+        transition: opacity 600ms ease var(--delay, 0ms), translate 700ms var(--landing-ease) var(--delay, 0ms)
+
+    .contact__inner[data-inview='false'] &
+        +motion-ok
+            opacity: 0
+            translate: 0 20px
+
+.contact__copy .landing-section__title
+    --delay: 80ms
+
+.contact__statement
+    --delay: 160ms
+
+.contact__invitation
+    --delay: 240ms
+
+.contact__actions
+    --delay: 320ms
 
 .contact__statement
     max-width: var(--landing-measure)
@@ -39,9 +143,10 @@
     gap: 1rem
     justify-items: start
     padding: clamp(1.5rem, 3vw, 2rem)
-    border: 1px solid var(--landing-color-band-border)
+    border: 1px solid color-mix(in srgb, var(--landing-color-band-border) 80%, var(--landing-color-on-band))
     border-radius: var(--landing-radius-lg)
-    background: color-mix(in srgb, var(--landing-color-on-band) 4%, transparent)
+    background: color-mix(in srgb, var(--landing-color-band) 62%, transparent)
+    backdrop-filter: blur(12px)
 
     > .landing-button
         width: 100%

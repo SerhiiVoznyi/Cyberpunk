@@ -10,13 +10,13 @@ import {
   BulbIcon,
   ChipIcon,
   CloudIcon,
-  CrownIcon,
+  CompassStarIcon,
   ExternalIcon,
   ShieldCheckIcon,
   TargetIcon,
   UsersIcon,
 } from '@landing/components/icons/icons'
-import { HERO, type HeroIcon, PROFILES, TELEGRAM } from '@landing/content/home'
+import { HERO, type HeroIcon, PROFILES, SECTIONS, TELEGRAM } from '@landing/content/home'
 
 import { HeroSky } from './hero-sky'
 import { useHeroParallax } from './use-hero-parallax'
@@ -51,6 +51,7 @@ export const HomeHero = () => {
   return (
     <section
       ref={heroRef}
+      id={SECTIONS.hero}
       className="hero"
       aria-label={HERO.label}
       data-back-to-top-anchor="">
@@ -58,11 +59,14 @@ export const HomeHero = () => {
         <div className="hero__inner landing-column landing-column--max">
           <div className="hero__copy">
             <p className="hero__kicker">
-              <CrownIcon />
+              <CompassStarIcon />
               {HERO.kicker}
             </p>
             <div className="hero__heading">
-              <h1 className="hero__title">
+              <h1
+                className="hero__title"
+                tabIndex={-1}
+                data-section-heading>
                 <span className="hero__accent">{HERO.title.accent}</span>{' '}
                 {HERO.title.rest}
               </h1>

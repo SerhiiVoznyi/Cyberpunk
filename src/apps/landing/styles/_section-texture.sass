@@ -1,0 +1,30 @@
+// Background textures for themed home sections. Include each in a pseudo-element of a positioned
+// parent with `isolation: isolate`, so `z-index: -1` keeps it behind the content.
+
+// A faint dot grid on a coarser line grid. It is transparent down to $fade-start and fully shown from
+// $fade-end (measured from the parent's top), so no dot sits behind a section head's text.
+@mixin section-grid($fade-start, $fade-end)
+    --section-line: color-mix(in srgb, var(--landing-color-border) 55%, transparent)
+    content: ''
+    position: absolute
+    z-index: -1
+    inset: 0
+    pointer-events: none
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--landing-color-text) 22%, transparent) 1px, transparent 1.5px), linear-gradient(to right, var(--section-line) 1px, transparent 1px), linear-gradient(to bottom, var(--section-line) 1px, transparent 1px)
+    background-size: 24px 24px, 96px 96px, 96px 96px
+    background-position: center top
+    mask-image: linear-gradient(to bottom, transparent $fade-start, #000 $fade-end), radial-gradient(ellipse 85% 60% at 50% 35%, #000 20%, transparent 80%)
+    mask-composite: intersect
+
+// A soft accent halo, centred on the parent and starting $top below its top edge.
+@mixin section-halo($top: -1rem, $height: min(52rem, 110vw))
+    content: ''
+    position: absolute
+    z-index: -1
+    top: $top
+    left: 50%
+    width: min(130%, 88rem)
+    height: $height
+    translate: -50% 0
+    pointer-events: none
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--landing-color-accent) 28%, transparent), transparent)

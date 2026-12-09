@@ -1,13 +1,22 @@
 @use '../../styles/motion' as *
 
-// Sticky bar across the full width; its row aligns with the home sections at --landing-max.
+// Sticky bar across the full width; its row aligns with the home sections at --landing-max. It sits flat
+// on the page at the top and lifts off it (border and shadow) once the page scrolls.
 .site-header
     position: sticky
     top: 0
     z-index: 10
-    background: color-mix(in srgb, var(--landing-color-bg) 86%, transparent)
-    border-bottom: 1px solid var(--landing-color-border)
+    background: color-mix(in srgb, var(--landing-color-bg) 80%, transparent)
+    border-bottom: 1px solid transparent
     backdrop-filter: saturate(1.4) blur(12px)
+
+    &[data-scrolled='true']
+        background: color-mix(in srgb, var(--landing-color-bg) 90%, transparent)
+        border-bottom-color: var(--landing-color-border)
+        box-shadow: var(--landing-shadow)
+
+    +motion-ok
+        transition: background-color var(--landing-duration) var(--landing-ease), border-color var(--landing-duration) var(--landing-ease), box-shadow var(--landing-duration) var(--landing-ease)
 
 .site-header__row
     display: flex
@@ -15,30 +24,51 @@
     gap: 1rem
     min-height: var(--landing-header-height)
 
+    // Wide screens centre the section links between the brand and the actions.
+    @media (min-width: 1024px)
+        display: grid
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)
+
+// The wordmark: the name in tracked capitals over a quieter motto, both left-aligned.
 .site-header__mark
     display: inline-flex
-    align-items: center
-    gap: 0.75rem
+    flex-direction: column
+    align-items: flex-start
+    justify-content: center
+    gap: 0.125rem
+    justify-self: start
     min-height: 44px
     margin-right: auto
     color: var(--landing-color-text)
     text-decoration: none
     border-radius: var(--landing-radius)
 
-// The serpent S; its white sticker outline reads on both themes.
-.site-header__logo
-    display: block
-    flex: none
-    width: 2.5rem
-    height: 2.5rem
+    +motion-ok
+        transition: opacity var(--landing-duration) var(--landing-ease)
+
+    @media (hover: hover)
+        &:hover
+            opacity: 0.82
 
 .site-header__name
-    font-weight: 700
-    letter-spacing: -0.01em
+    font-family: var(--landing-font-heading)
+    font-size: 1.1rem
+    font-weight: 800
+    line-height: 1.1
+    letter-spacing: 0.08em
+    text-transform: uppercase
     white-space: nowrap
 
-    // The section anchors need the room on tablets; the monogram and the link's label remain.
-    @media (min-width: 768px) and (max-width: 1023px)
+.site-header__motto
+    font-size: 0.75rem
+    font-weight: 500
+    line-height: 1.2
+    letter-spacing: 0.02em
+    color: var(--landing-color-text-muted)
+    white-space: nowrap
+
+.site-header__nav
+    @media (max-width: 767px)
         display: none
 
 .site-header__links
@@ -49,45 +79,151 @@
     padding: 0
     list-style: none
 
+// Muted links; hover lays a soft pill behind them, and the current section draws an accent bar under its
+// label from the centre.
 .site-header__link
+    --link-inset: 0.875rem
+
+    position: relative
     display: inline-flex
     align-items: center
     min-height: 44px
-    padding: 0 0.75rem
+    padding: 0 var(--link-inset)
+    font-size: 0.9375rem
     font-weight: 600
     color: var(--landing-color-text-muted)
     text-decoration: none
     border-radius: var(--landing-radius)
-    transition: color var(--landing-duration) ease
 
-    &:hover,
+    // Tablets fit the wordmark, the links and the actions on one row only with tighter links.
+    @media (max-width: 1023px)
+        --link-inset: 0.625rem
+
+    &::after
+        position: absolute
+        right: var(--link-inset)
+        bottom: 0.375rem
+        left: var(--link-inset)
+        height: 2px
+        content: ''
+        background: var(--landing-color-accent)
+        border-radius: 1px
+        transform: scaleX(0)
+
+    &:hover
+        color: var(--landing-color-text)
+        background: var(--landing-color-surface-muted)
+
     &[aria-current]
         color: var(--landing-color-text)
 
-    &[aria-current]
-        text-decoration: underline
-        text-decoration-color: var(--landing-color-accent)
-        text-decoration-thickness: 2px
-        text-underline-offset: 0.4em
+        &::after
+            transform: scaleX(1)
 
-    +motion-reduce
-        transition: none
+    +motion-ok
+        transition: color var(--landing-duration) var(--landing-ease), background-color var(--landing-duration) var(--landing-ease)
+
+        &::after
+            transition: transform 250ms var(--landing-ease)
 
 .site-header__actions
     display: flex
     align-items: center
     gap: 0.5rem
+    justify-self: end
 
-@media (max-width: 767px)
-    .site-header__item--section
+    // A hairline between the section links and the actions.
+    @media (min-width: 768px)
+        &::before
+            width: 1px
+            height: 1.5rem
+            margin-right: 0.5rem
+            content: ''
+            background: var(--landing-color-border)
+
+// The Blog link: a pill in the same family as the theme button beside it; the accent arrow marks it as the
+// way on. On the blog itself it keeps an accent border, the current page.
+.site-header__cta
+    display: inline-flex
+    flex: none
+    align-items: center
+    gap: 0.5rem
+    min-height: 44px
+    padding: 0 0.75rem 0 1rem
+    font-size: 0.875rem
+    font-weight: 700
+    color: var(--landing-color-text)
+    text-decoration: none
+    white-space: nowrap
+    background: var(--landing-color-surface)
+    border: 1px solid var(--landing-color-border)
+    border-radius: 999px
+    box-shadow: var(--landing-shadow)
+
+    &:hover,
+    &[aria-current]
+        border-color: var(--landing-color-accent)
+
+    +motion-ok
+        transition: border-color var(--landing-duration) var(--landing-ease)
+
+        .site-header__cta-icon
+            transition: translate var(--landing-duration) var(--landing-ease)
+
+        &:hover .site-header__cta-icon
+            translate: 2px 0
+
+.site-header__cta-icon
+    flex: none
+    width: 16px
+    height: 16px
+    color: var(--landing-color-accent)
+
+.site-header__menu-button
+    display: inline-flex
+    flex: none
+    align-items: center
+    justify-content: center
+    width: 44px
+    height: 44px
+    padding: 0
+    color: var(--landing-color-text)
+    cursor: pointer
+    background: var(--landing-color-surface)
+    border: 1px solid var(--landing-color-border)
+    border-radius: 999px
+    box-shadow: var(--landing-shadow)
+
+    &:hover,
+    &[aria-expanded='true']
+        border-color: var(--landing-color-accent)
+
+    +motion-ok
+        transition: border-color var(--landing-duration) var(--landing-ease)
+
+    @media (min-width: 768px)
         display: none
 
-@media (max-width: 479px)
-    .site-header__name
-        display: none
-
+// Phones: a smaller wordmark and a Blog pill without its arrow. The theme pill gains its label at 480px,
+// so the arrow returns only at 520px.
+@media (max-width: 519px)
     .site-header__row
         gap: 0.5rem
 
-    .site-header__link
-        padding: 0 0.5rem
+    .site-header__name
+        letter-spacing: 0.06em
+
+    .site-header__motto
+        font-size: 0.6875rem
+        letter-spacing: 0
+
+    .site-header__cta
+        padding: 0 0.875rem
+
+    .site-header__cta-icon
+        display: none
+
+// The smallest phones keep Blog in the menu drawer only, so the wordmark keeps its room.
+@media (max-width: 389px)
+    .site-header__cta
+        display: none

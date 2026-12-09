@@ -76,6 +76,12 @@ export const ChevronDownIcon = (props: IconProps) => (
   </StrokeIcon>
 )
 
+export const MenuIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </StrokeIcon>
+)
+
 export const CloseIcon = (props: IconProps) => (
   <StrokeIcon {...props}>
     <path d="M18 6 6 18M6 6l12 12" />
@@ -117,9 +123,18 @@ export const CheckIcon = (props: IconProps) => (
   </StrokeIcon>
 )
 
-export const CrownIcon = (props: IconProps) => (
+/** An eight-point compass star, as in the NATO emblem: one half of each point is filled. */
+export const CompassStarIcon = (props: IconProps) => (
   <StrokeIcon {...props}>
-    <path d="m3 7 4.5 4L12 5l4.5 6L21 7l-2 11H5L3 7Z" />
+    <path
+      d="M12 12 12 1.5 13.07 9.41ZM12 12 16.81 7.19 14.59 10.93ZM12 12 22.5 12 14.59 13.07ZM12 12 16.81 16.81 13.07 14.59ZM12 12 12 22.5 10.93 14.59ZM12 12 7.19 16.81 9.41 13.07ZM12 12 1.5 12 9.41 10.93ZM12 12 7.19 7.19 10.93 9.41Z"
+      fill="currentColor"
+      stroke="none"
+    />
+    <path
+      d="M12 1.5 13.07 9.41 16.81 7.19 14.59 10.93 22.5 12 14.59 13.07 16.81 16.81 13.07 14.59 12 22.5 10.93 14.59 7.19 16.81 9.41 13.07 1.5 12 9.41 10.93 7.19 7.19 10.93 9.41Z"
+      strokeWidth="1.25"
+    />
   </StrokeIcon>
 )
 

@@ -1,3 +1,14 @@
+/** Whole calendar years since `year`, computed when the page opens. */
+export const yearsSince = (year: number) => new Date().getFullYear() - year
+
+/** "N+ years" since `year`. */
+export const yearsLabel = (year: number) => `${yearsSince(year)}+ years`
+
+/** Start years; every "N+ years" figure on the site is computed from them. */
+export const SINCE = { career: 2014, aws: 2020, azure: 2023 } as const
+
+const experience = yearsLabel(SINCE.career)
+
 /** Profile facts every app shares. App-specific flavour stays in the app's own content. */
 export const PROFILE_FACTS = {
   name: 'Serhii Voznyi',
@@ -6,9 +17,8 @@ export const PROFILE_FACTS = {
   role: 'Principal AI-Driven Engineer',
   title: 'AI transformation for business · AWS, Azure, .NET',
   location: 'Wrocław, Poland',
-  experience: '12+ years',
-  summary:
-    'Principal AI-driven engineer. I help businesses turn AI into working delivery — strategy, architecture and AI-assisted engineering teams on AWS and Azure — backed by 12+ years in fintech and banking.',
+  experience,
+  summary: `Principal AI-driven engineer. I help businesses turn AI into working delivery — strategy, architecture and AI-assisted engineering teams on AWS and Azure — backed by ${experience} in fintech and banking.`,
   availability: {
     status: 'Open to AI transformation engagements',
     statement:

@@ -1,4 +1,4 @@
-import { PROFILE_FACTS } from '@/shared/profile'
+import { PROFILE_FACTS, SINCE, yearsLabel, yearsSince } from '@/shared/profile'
 import { CLOUD, CREDENTIALS, DOMAINS, TOOLCHAIN } from '@/shared/track-record'
 
 /** Landing home copy. Facts come from `src/shared/`; only phrasing lives here. */
@@ -60,7 +60,33 @@ export const HEADER = {
 } as const
 
 export type HeroIcon =
-  'brain' | 'bulb' | 'users' | 'target' | 'briefcase' | 'cloud' | 'chip' | 'shield'
+  | 'brain'
+  | 'bulb'
+  | 'users'
+  | 'target'
+  | 'briefcase'
+  | 'cloud'
+  | 'chip'
+  | 'shield'
+  | 'trend'
+  | 'bank'
+  | 'pie'
+  | 'building'
+  | 'sparkle'
+  | 'terminal'
+  | 'code'
+  | 'cursor'
+  | 'award'
+  | 'userCheck'
+  | 'badge'
+
+/** A row in a hero fact card; `meter` (0 to 1) draws a bar under it. */
+export type HeroFactItem = { label: string; icon: HeroIcon; detail?: string; meter?: number }
+
+const careerYears = yearsSince(SINCE.career)
+
+const iconFor = (icons: Record<string, HeroIcon>, labels: readonly string[]) =>
+  labels.map((label): HeroFactItem => ({ label, icon: icons[label] ?? 'sparkle' }))
 
 const nightImage = (variant: string, width: number, height: number, extra: number) => {
   const file = (size: number) => `/assets/brand/hero-night-${variant}-${size}.webp`
@@ -123,22 +149,81 @@ export const HERO = {
     },
   ] satisfies readonly { icon: HeroIcon; title: string; body: string }[],
   motto: {
-    before: 'Championing responsible ',
+    before: 'Responsible ',
     accent: 'AI',
-    after: ' to create value, accelerate innovation, and shape the future.',
+    after: ', delivered: a clear strategy, a platform that holds, and teams that use it well.',
   } satisfies Accented,
   factsLabel: 'At a glance',
-  /** Each value item stays on one line; items wrap between each other. */
+  /** Four matching cards: a label and a short headline over a night scene, then icon rows. */
   facts: [
     {
+      id: 'experience',
       icon: 'briefcase',
       term: 'Experience',
-      value: [`${PROFILE_FACTS.experience} in the field`, ...DOMAINS],
+      art: sectionArt('facts', 'experience', [960, 640]),
+      headline: PROFILE_FACTS.experience,
+      items: iconFor(
+        {
+          Fintech: 'trend',
+          Banking: 'bank',
+          'Asset management': 'pie',
+          Enterprise: 'building',
+        },
+        DOMAINS,
+      ),
     },
-    { icon: 'cloud', term: 'Cloud', value: CLOUD },
-    { icon: 'chip', term: 'AI toolchain', value: TOOLCHAIN },
-    { icon: 'shield', term: 'Credentials', value: CREDENTIALS },
-  ] satisfies readonly { icon: HeroIcon; term: string; value: readonly string[] }[],
+    {
+      id: 'cloud',
+      icon: 'cloud',
+      term: 'Cloud',
+      art: sectionArt('facts', 'cloud', [960, 640]),
+      headline: 'AWS & Azure',
+      items: CLOUD.map(({ name, since }): HeroFactItem => ({
+        label: name,
+        icon: 'cloud',
+        detail: yearsLabel(since),
+        meter: yearsSince(since) / careerYears,
+      })),
+    },
+    {
+      id: 'toolchain',
+      icon: 'chip',
+      term: 'AI toolchain',
+      art: sectionArt('facts', 'toolchain', [960, 640]),
+      headline: 'Claude-native',
+      items: iconFor(
+        {
+          Claude: 'sparkle',
+          Codex: 'terminal',
+          'GitHub Copilot': 'code',
+          'Grok Build': 'cursor',
+        },
+        TOOLCHAIN,
+      ),
+    },
+    {
+      id: 'credentials',
+      icon: 'shield',
+      term: 'Credentials',
+      art: sectionArt('facts', 'credentials', [960, 640]),
+      headline: 'Certified architect',
+      items: iconFor(
+        {
+          'Claude Certified Solution Architect': 'award',
+          'Certified Technical Interviewer': 'userCheck',
+          'Lead .NET (L4) assessment passed': 'badge',
+        },
+        CREDENTIALS,
+      ),
+    },
+  ] satisfies readonly {
+    id: string
+    icon: HeroIcon
+    term: string
+    art: SectionArt
+    headline: string
+    items: readonly HeroFactItem[]
+  }[],
   /** One composition per breakpoint; files and sizes come from scripts/hero-image.mjs. */
   photo: {
     sizes: '100vw',

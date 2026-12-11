@@ -1,6 +1,7 @@
 @use '../../styles/motion' as *
 @use '../../styles/accent-glow' as *
 @use '../../styles/night-stage' as *
+@use '../../styles/section-texture' as *
 
 // After the user's LinkedIn banner: copy and pillars on a night stage of data mountains and stars,
 // then the motto and the facts row on the themed page.
@@ -283,20 +284,28 @@
 
     +motion-reduce
         animation: none
-// Motto and facts, on the plain page below the photo.
+// Motto and facts, on the plain page below the photo, over a soft accent halo (no grid: the hero and
+// the Track record band on either side carry the texture).
 .hero__footer
     position: relative
     z-index: 1
+    isolation: isolate
     margin-top: clamp(2rem, 5vh, 3rem)
+
+    &::before
+        +section-halo(2rem, min(40rem, 90vw))
 
 .hero__motto
     display: flex
     align-items: center
     justify-content: center
-    gap: 1.25rem
+    gap: 1.5rem
     margin: 0
-    font-size: clamp(1rem, 1.6vw, 1.1875rem)
-    font-weight: 500
+    font-family: var(--landing-font-heading)
+    font-size: clamp(1.125rem, 2vw, 1.5rem)
+    font-weight: 700
+    line-height: 1.35
+    letter-spacing: -0.01em
     text-align: center
 
     // Hairlines either side, only where the motto fits on one line.
@@ -307,9 +316,13 @@
             flex: 1 1 0
             min-width: 2rem
             height: 1px
-            background: var(--landing-color-border)
+            background: linear-gradient(to right, transparent, color-mix(in srgb, var(--landing-color-accent) 45%, var(--landing-color-border)))
+
+        &::after
+            background: linear-gradient(to left, transparent, color-mix(in srgb, var(--landing-color-accent) 45%, var(--landing-color-border)))
 
 .hero__motto-text
+    max-width: 46ch
     text-wrap: balance
 
 .hero__quote
@@ -326,64 +339,186 @@
     &:last-child
         margin-left: 0.3em
 
+// Four frosted-glass cards over full-bleed night scenes, in the family of the Track record tiles below:
+// the scene fills the card under a blue wash, and one blue-tinted glass panel holds the title at the
+// top and the rows, with the theme's accent on the icons, bars and hover border. Night in every theme (`night-stage`), so the text uses the band palette. Hover
+// tints the border, lifts the card 4px and zooms the scene to 1.06; the cards enter 90ms apart
+// through `data-inview` on the list (use-entrance.ts), which hides nothing unless it is `false` and
+// motion is allowed.
 .hero-facts
     display: grid
     grid-template-columns: minmax(0, 1fr)
-    gap: 1.25rem
-    margin: 2rem 0 0
-    padding-top: 1.75rem
-    border-top: 1px solid var(--landing-color-border)
+    gap: 1rem
+    margin: clamp(2rem, 4vw, 2.75rem) 0 0
+    padding: 0
+    list-style: none
 
     @media (min-width: 640px)
         grid-template-columns: repeat(2, minmax(0, 1fr))
 
     @media (min-width: 1180px)
         grid-template-columns: repeat(4, minmax(0, 1fr))
-        gap: 0
 
-.hero-facts__item
+.hero-facts__card
+    +night-stage
+    // A fixed night blue, so the glass stays blue in every theme; a yellow accent would turn it olive.
+    --hero-facts-blue: var(--landing-night-meteor-blue)
+    --hero-facts-glass: color-mix(in srgb, var(--hero-facts-blue) 14%, var(--landing-night-stage))
     position: relative
-    padding-left: 2.75rem
+    isolation: isolate
+    display: flex
+    overflow: hidden
+    padding: 0.625rem
+    border: 1px solid color-mix(in srgb, var(--hero-facts-blue) 22%, var(--landing-color-band-border))
+    border-radius: var(--landing-radius-lg)
+    transition: border-color var(--landing-duration) ease, box-shadow var(--landing-duration) ease
 
-    @media (min-width: 1180px)
-        padding-inline: 3.5rem 1rem
+    +motion-ok
+        transition: opacity 600ms ease calc(var(--i, 0) * 90ms), translate 700ms var(--landing-ease) calc(var(--i, 0) * 90ms), transform 320ms var(--landing-ease), border-color var(--landing-duration) ease, box-shadow 320ms ease
 
-        & + &
-            border-left: 1px solid var(--landing-color-border)
+    +motion-reduce
+        transition: none
 
-        &:first-child
-            padding-left: 2.75rem
+    // The scene, full bleed.
+    &::before
+        content: ''
+        position: absolute
+        z-index: -2
+        inset: 0
+        background: var(--hero-facts-art) 75% 35% / cover no-repeat
 
-    dt
-        font-size: 0.75rem
-        font-weight: 800
-        letter-spacing: 0.08em
-        text-transform: uppercase
+        +motion-ok
+            transition: scale 700ms var(--landing-ease)
 
-    dd
-        margin: 0.125rem 0 0
-        font-size: 0.875rem
-        line-height: calc(1.5 * var(--landing-leading))
-        color: var(--landing-color-text-muted)
+    // A blue wash over the whole scene, brighter in the top corner, so the frame reads as one tone.
+    &::after
+        content: ''
+        position: absolute
+        z-index: -1
+        inset: 0
+        background: radial-gradient(120% 80% at 85% 0%, color-mix(in srgb, var(--hero-facts-blue) 22%, transparent), transparent 60%), linear-gradient(to bottom, color-mix(in srgb, var(--landing-night-stage) 15%, transparent), color-mix(in srgb, var(--landing-night-stage) 55%, transparent))
 
-.hero-facts__icon
-    position: absolute
-    top: 0
-    left: 0
-    color: var(--landing-color-accent)
+    @media (hover: hover)
+        &:hover
+            border-color: color-mix(in srgb, var(--landing-color-band-accent) 60%, var(--landing-color-band-border))
+            box-shadow: var(--landing-shadow), 0 18px 48px -28px var(--landing-color-band-accent)
 
-    @media (min-width: 1180px)
-        .hero-facts__item + .hero-facts__item &
-            left: 1rem
+            +motion-ok
+                transform: translateY(-4px)
+
+                &::before
+                    scale: 1.06
+
+    .hero-facts[data-inview='false'] &
+        +motion-ok
+            opacity: 0
+            translate: 0 24px
+
+// The scene shows through, blurred and tinted blue, behind the title and rows.
+.hero-facts__glass
+    display: flex
+    flex: 1
+    flex-direction: column
+    min-width: 0
+    padding: 1.125rem 1.125rem 1.25rem
+    background: color-mix(in srgb, var(--hero-facts-glass) 24%, transparent)
+    border: 1px solid color-mix(in srgb, var(--landing-color-on-band) 12%, transparent)
+    border-radius: max(0px, calc(var(--landing-radius-lg) - 0.25rem))
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--landing-color-on-band) 14%, transparent)
+    backdrop-filter: blur(1.5px) saturate(120%)
+    // Light glass lets the scene read, so all text takes the brightest night colour and a soft shadow.
+    --landing-color-text-muted: var(--landing-color-on-band)
+    text-shadow: 0 1px 8px var(--landing-night-stage)
+
+.hero-facts__title
+    display: grid
+    gap: 0.375rem
+    margin: 0
+    padding-bottom: 1rem
+    border-bottom: 1px solid color-mix(in srgb, var(--landing-color-on-band) 12%, transparent)
+
+.hero-facts__term
+    display: flex
+    align-items: center
+    gap: 0.5rem
+    font-size: 0.75rem
+    font-weight: 800
+    letter-spacing: 0.08em
+    text-transform: uppercase
+    color: var(--landing-color-text-muted)
 
     svg
-        width: 28px
-        height: 28px
-        stroke-width: 1.5
+        flex: none
+        width: 18px
+        height: 18px
+        color: var(--landing-color-accent)
+        stroke-width: 1.75
 
-// Lines break between values first; a value longer than the column still wraps inside itself.
-.hero-facts__value
-    display: inline-block
+.hero-facts__headline
+    font-family: var(--landing-font-heading)
+    font-size: 1.5rem
+    font-weight: 800
+    line-height: 1.15
+    letter-spacing: -0.01em
+    color: var(--landing-color-text)
+
+.hero-facts__list
+    display: grid
+    gap: 0.625rem
+    margin: 1rem 0 0
+    padding: 0
+    list-style: none
+
+.hero-facts__row
+    display: grid
+    grid-template-columns: 1.125rem minmax(0, 1fr) auto
+    align-items: start
+    column-gap: 0.625rem
+    font-size: 0.875rem
+    line-height: 1.4
+
+    svg
+        width: 18px
+        height: 18px
+        margin-top: 1px
+        color: var(--landing-color-accent)
+        stroke-width: 1.75
+
+.hero-facts__label
+    font-weight: 600
+    color: var(--landing-color-text)
+
+.hero-facts__detail
+    font-size: 0.8125rem
+    font-weight: 700
+    font-variant-numeric: tabular-nums
+    white-space: nowrap
+    color: var(--landing-color-text-muted)
+
+// Years as a share of the whole career, filling from the left on entrance.
+.hero-facts__meter
+    grid-column: 2 / -1
+    height: 4px
+    margin-top: 0.5rem
+    overflow: hidden
+    background: var(--landing-color-surface-muted)
+    border-radius: 999px
+
+    &::before
+        content: ''
+        display: block
+        width: calc(var(--meter) * 100%)
+        height: 100%
+        background: linear-gradient(90deg, color-mix(in srgb, var(--landing-color-accent) 55%, transparent), var(--landing-color-accent))
+        border-radius: inherit
+        transform-origin: left center
+
+        +motion-ok
+            transition: scale 900ms var(--landing-ease) calc(450ms + var(--i, 0) * 90ms)
+
+        .hero-facts[data-inview='false'] &
+            +motion-ok
+                scale: 0 1
 
 @media (max-width: 480px)
     .hero__kicker

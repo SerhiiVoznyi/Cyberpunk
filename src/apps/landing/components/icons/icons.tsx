@@ -206,3 +206,96 @@ export const ShieldCheckIcon = (props: IconProps) => (
     <path d="m8.5 12 2.5 2.5 4.5-5" />
   </StrokeIcon>
 )
+
+export const TrendIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M3 20h18M4 16l5-5 4 3 7-7M15 7h5v5" />
+  </StrokeIcon>
+)
+
+export const BankIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M3 9.5 12 4l9 5.5H3ZM5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 20h18" />
+  </StrokeIcon>
+)
+
+export const PieIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M12 3a9 9 0 1 0 9 9h-9V3Z" />
+    <path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5Z" />
+  </StrokeIcon>
+)
+
+export const BuildingIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <rect
+      x="5"
+      y="3"
+      width="14"
+      height="18"
+      rx="1.5"
+    />
+    <path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10.5 21v-2.5h3V21" />
+  </StrokeIcon>
+)
+
+export const SparkleIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7ZM19 15.5c.2 1.6 1 2.3 2.5 2.5-1.5.2-2.3 1-2.5 2.5-.2-1.5-1-2.3-2.5-2.5 1.5-.2 2.3-1 2.5-2.5Z" />
+  </StrokeIcon>
+)
+
+export const TerminalIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <rect
+      x="3"
+      y="4"
+      width="18"
+      height="16"
+      rx="2"
+    />
+    <path d="m7 9 3 3-3 3M12.5 15H17" />
+  </StrokeIcon>
+)
+
+export const CodeIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" />
+  </StrokeIcon>
+)
+
+export const CursorIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M5 3.5 19 10l-6 2-2 6L5 3.5Z" />
+    <path d="m13 12 6 6" />
+  </StrokeIcon>
+)
+
+export const AwardIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <circle
+      cx="12"
+      cy="9"
+      r="6"
+    />
+    <path d="m8.5 13.8-1.5 7.2 5-2.5 5 2.5-1.5-7.2M10 9l1.5 1.5L14.5 7.5" />
+  </StrokeIcon>
+)
+
+export const UserCheckIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <circle
+      cx="10"
+      cy="8"
+      r="4"
+    />
+    <path d="M3 20a7 7 0 0 1 11.5-5.4M15.5 18l2 2 4-4" />
+  </StrokeIcon>
+)
+
+export const BadgeCheckIcon = (props: IconProps) => (
+  <StrokeIcon {...props}>
+    <path d="M15.64 3.22 20.78 8.36v7.28l-5.14 5.14H8.36l-5.14-5.14V8.36l5.14-5.14Z" />
+    <path d="m8.5 12.4 2.4 2.4 4.6-4.8" />
+  </StrokeIcon>
+)

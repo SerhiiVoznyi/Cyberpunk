@@ -1,4 +1,4 @@
-import { PROFILE_FACTS } from '@/shared/profile'
+import { PROFILE_FACTS, SINCE, yearsLabel } from '@/shared/profile'
 
 export type StackGroup = {
   area: string
@@ -36,7 +36,7 @@ export const PROFILE = {
     { area: 'Languages', items: ['C#', 'TypeScript', 'JavaScript', 'VB.NET'] },
     { area: '.NET', items: ['.NET 5–10', 'ASP.NET Core', 'Web API', 'Entity Framework'] },
     {
-      area: 'AWS · 6+ years',
+      area: `AWS · ${yearsLabel(SINCE.aws)}`,
       items: [
         'Lambda',
         'API Gateway',
@@ -49,7 +49,7 @@ export const PROFILE = {
       ],
     },
     {
-      area: 'Azure · 3+ years',
+      area: `Azure · ${yearsLabel(SINCE.azure)}`,
       items: ['AKS', 'Container Apps', 'Service Bus', 'Cosmos DB', 'Azure SQL'],
     },
     { area: 'Front end', items: ['React', 'Angular', 'Node.js', 'Sass', 'Mantine'] },
@@ -60,7 +60,7 @@ export const PROFILE = {
     { label: 'Focus', value: 'AI-native delivery' },
     { label: 'Toolchain', value: 'Claude · Cursor' },
     { label: 'Cloud', value: 'AWS · Azure' },
-    { label: 'In the field', value: '12+ years' },
+    { label: 'In the field', value: PROFILE_FACTS.experience },
   ],
   education: {
     degree: "Master's degree",

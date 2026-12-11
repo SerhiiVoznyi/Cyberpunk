@@ -20,6 +20,7 @@ const GROUPS = {
   proof: { ids: ['orbit'], widths: [1920, 1280, 960] },
   contact: { ids: ['signal'], widths: [1920, 1280, 960] },
   approach: { ids: ['assess', 'design', 'enable', 'scale'], widths: [960, 640] },
+  facts: { ids: ['experience', 'cloud', 'toolchain', 'credentials'], widths: [960, 640] },
 }
 
 const encode = async (master, width, budget) => {

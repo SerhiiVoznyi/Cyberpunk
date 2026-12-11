@@ -1,22 +1,41 @@
 import './home-hero.sass'
 
-import { type ComponentType, Fragment, useRef } from 'react'
+import { type ComponentType, type CSSProperties, useRef } from 'react'
 import { Link } from 'react-router-dom'
 
 import {
   ArrowRightIcon,
+  AwardIcon,
+  BadgeCheckIcon,
+  BankIcon,
   BrainIcon,
   BriefcaseIcon,
+  BuildingIcon,
   BulbIcon,
   ChipIcon,
   CloudIcon,
+  CodeIcon,
   CompassStarIcon,
+  CursorIcon,
   ExternalIcon,
+  PieIcon,
   ShieldCheckIcon,
+  SparkleIcon,
   TargetIcon,
+  TerminalIcon,
+  TrendIcon,
+  UserCheckIcon,
   UsersIcon,
 } from '@landing/components/icons/icons'
-import { HERO, type HeroIcon, PROFILES, SECTIONS, TELEGRAM } from '@landing/content/home'
+import {
+  HERO,
+  type HeroIcon,
+  PROFILES,
+  type SectionArt,
+  SECTIONS,
+  TELEGRAM,
+} from '@landing/content/home'
+import { useEntrance } from '@landing/lib/motion/use-entrance'
 
 import { HeroSky } from './hero-sky'
 import { useHeroParallax } from './use-hero-parallax'
@@ -30,6 +49,17 @@ const ICONS: Record<HeroIcon, ComponentType> = {
   cloud: CloudIcon,
   chip: ChipIcon,
   shield: ShieldCheckIcon,
+  trend: TrendIcon,
+  bank: BankIcon,
+  pie: PieIcon,
+  building: BuildingIcon,
+  sparkle: SparkleIcon,
+  terminal: TerminalIcon,
+  code: CodeIcon,
+  cursor: CursorIcon,
+  award: AwardIcon,
+  userCheck: UserCheckIcon,
+  badge: BadgeCheckIcon,
 }
 
 const Accent = ({
@@ -44,9 +74,21 @@ const Accent = ({
   </>
 )
 
+/** A CSS `image-set()` from a scene's `srcSet`, its narrowest width as 1x. */
+const imageSet = ({ srcSet }: SectionArt) => {
+  const candidates = srcSet.split(', ').map((candidate) => {
+    const [url, width] = candidate.split(' ')
+    return { url, width: Number.parseInt(width, 10) }
+  })
+  const base = Math.min(...candidates.map(({ width }) => width))
+  return `image-set(${candidates.map(({ url, width }) => `url("${url}") ${width / base}x`).join(', ')})`
+}
+
 export const HomeHero = () => {
   const heroRef = useRef<HTMLElement>(null)
   useHeroParallax(heroRef)
+  const factsRef = useRef<HTMLUListElement>(null)
+  const factsEntrance = useEntrance(factsRef)
 
   return (
     <section
@@ -174,36 +216,53 @@ export const HomeHero = () => {
           </span>
         </p>
         <h2 className="visually-hidden">{HERO.factsLabel}</h2>
-        <dl className="hero-facts">
-          {HERO.facts.map((fact) => {
+        <ul
+          ref={factsRef}
+          className="hero-facts"
+          data-inview={factsEntrance}>
+          {HERO.facts.map((fact, index) => {
             const Icon = ICONS[fact.icon]
             return (
-              <div
-                key={fact.term}
-                className="hero-facts__item">
-                <dt>
-                  <span
-                    className="hero-facts__icon"
-                    aria-hidden="true">
-                    <Icon />
-                  </span>
-                  {fact.term}
-                </dt>
-                <dd>
-                  {fact.value.map((item, index) => (
-                    <Fragment key={item}>
-                      {index > 0 ? ' ' : null}
-                      <span className="hero-facts__value">
-                        {item}
-                        {index < fact.value.length - 1 ? ' ·' : null}
-                      </span>
-                    </Fragment>
-                  ))}
-                </dd>
-              </div>
+              <li
+                key={fact.id}
+                className="hero-facts__card"
+                style={{ '--i': index, '--hero-facts-art': imageSet(fact.art) } as CSSProperties}>
+                <div className="hero-facts__glass">
+                  <h3 className="hero-facts__title">
+                    <span className="hero-facts__term">
+                      <Icon />
+                      {fact.term}
+                    </span>{' '}
+                    <span className="hero-facts__headline">{fact.headline}</span>
+                  </h3>
+                  <ul className="hero-facts__list">
+                    {fact.items.map((item) => {
+                      const ItemIcon = ICONS[item.icon]
+                      return (
+                        <li
+                          key={item.label}
+                          className="hero-facts__row">
+                          <ItemIcon />
+                          <span className="hero-facts__label">{item.label}</span>
+                          {item.detail ? (
+                            <span className="hero-facts__detail">{item.detail}</span>
+                          ) : null}
+                          {item.meter === undefined ? null : (
+                            <span
+                              className="hero-facts__meter"
+                              style={{ '--meter': item.meter } as CSSProperties}
+                              aria-hidden="true"
+                            />
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              </li>
             )
           })}
-        </dl>
+        </ul>
       </div>
     </section>
   )

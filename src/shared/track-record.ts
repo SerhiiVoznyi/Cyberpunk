@@ -6,6 +6,8 @@
  * employer or customer names, aliases included.
  */
 
+import { SINCE } from './profile'
+
 export type ImpactMetric = {
   value: string
   label: string
@@ -88,7 +90,11 @@ export const TOOLCHAIN: readonly string[] = [
   'Grok Build',
 ]
 
-export const CLOUD: readonly string[] = ['AWS · 6+ years', 'Azure · 3+ years']
+/** Hands-on use since `since`, shown as "N+ years". */
+export const CLOUD: readonly { name: string; since: number }[] = [
+  { name: 'AWS', since: SINCE.aws },
+  { name: 'Azure', since: SINCE.azure },
+]
 
 export const DOMAINS: readonly string[] = [
   'Fintech',

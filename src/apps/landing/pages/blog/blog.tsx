@@ -3,19 +3,22 @@ import './blog.sass'
 import { Suspense, use, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
+import { BLOG_PATH } from '@/shared/constants/routes'
 import {
   fetchRange,
   fetchTagIndex,
+  findTag,
   getJournalManifest,
   type JournalSource,
-  type TagEntry,
 } from '@/shared/posts'
+import { pageTitle } from '@/shared/site'
 import { ErrorBoundary } from '@landing/components/error-boundary/error-boundary'
-import { useCanonical } from '@landing/components/page-meta/use-canonical'
-import { useMetaDescription } from '@landing/components/page-meta/use-meta-description'
+import { LoadError } from '@landing/components/load-error/load-error'
+import { usePageMeta } from '@landing/components/page-meta/use-page-meta'
 import { PageShell } from '@landing/components/page-shell/page-shell'
 import { PostRow, PostRowSkeleton } from '@landing/components/post-row/post-row'
 import { TagFilter } from '@landing/components/tag-filter/tag-filter'
+import { BLOG_PAGE_SIZE, BLOG_SKELETON_ROWS, BLOG_TAG_CHIPS } from '@landing/constants/ui'
 import { BLOG } from '@landing/content/blog'
 
 type SelectTag = (key: string | null) => void
@@ -28,7 +31,7 @@ const Skeletons = ({ count }: { count: number }) =>
   ))
 
 const PostRange = ({ source, start }: { source: JournalSource; start: number }) => {
-  const posts = use(fetchRange(source, start, BLOG.pageSize))
+  const posts = use(fetchRange(source, start, BLOG_PAGE_SIZE))
   return posts.map((post) => (
     <li
       key={post.slug}
@@ -38,13 +41,11 @@ const PostRange = ({ source, start }: { source: JournalSource; start: number }) 
   ))
 }
 
-const byKey = (key: string) => (entry: TagEntry) => entry.key === key
-
 // Tags past the manifest's top list resolve through the full index, fetched only for them.
-const usePostTotal = (tag: string | null) => {
+const usePostTotal = (key: string | null) => {
   const manifest = getJournalManifest()
-  if (!tag) return manifest.total
-  const entry = manifest.tags.find(byKey(tag)) ?? use(fetchTagIndex()).find(byKey(tag))
+  if (!key) return manifest.total
+  const entry = findTag(manifest.tags, { key }) ?? findTag(use(fetchTagIndex()), { key })
   return entry?.count ?? 0
 }
 
@@ -69,7 +70,7 @@ const PostList = ({ tag, onSelect }: { tag: string | null; onSelect: SelectTag }
     )
   }
 
-  const shown = Math.min(pages * BLOG.pageSize, total)
+  const shown = Math.min(pages * BLOG_PAGE_SIZE, total)
 
   return (
     <>
@@ -78,11 +79,13 @@ const PostList = ({ tag, onSelect }: { tag: string | null; onSelect: SelectTag }
           <Suspense
             key={page}
             fallback={
-              <Skeletons count={Math.min(BLOG.pageSize, total - page * BLOG.pageSize)} />
+              <Skeletons
+                count={Math.min(BLOG_PAGE_SIZE, total - page * BLOG_PAGE_SIZE)}
+              />
             }>
             <PostRange
               source={source}
-              start={page * BLOG.pageSize}
+              start={page * BLOG_PAGE_SIZE}
             />
           </Suspense>
         ))}
@@ -106,24 +109,10 @@ const PostList = ({ tag, onSelect }: { tag: string | null; onSelect: SelectTag }
   )
 }
 
-const LoadError = ({ retry }: { retry: () => void }) => (
-  <div
-    className="blog__empty"
-    role="alert">
-    <p>{BLOG.error}</p>
-    <button
-      type="button"
-      className="landing-button landing-button--secondary"
-      onClick={retry}>
-      {BLOG.retry}
-    </button>
-  </div>
-)
-
 const chipsFor = (selected: string | null) => {
   const { tags } = getJournalManifest()
-  const chips = tags.slice(0, BLOG.tagChips)
-  const extra = selected ? tags.find(byKey(selected)) : undefined
+  const chips = tags.slice(0, BLOG_TAG_CHIPS)
+  const extra = selected ? findTag(tags, { key: selected }) : undefined
   return extra && !chips.includes(extra) ? [...chips, extra] : chips
 }
 
@@ -131,15 +120,14 @@ export const BlogPage = () => {
   const [params, setParams] = useSearchParams()
   const tag = params.get('tag')
   const chips = chipsFor(tag)
-  useMetaDescription(BLOG.description)
-  useCanonical('/blog')
+  usePageMeta({ description: BLOG.description, path: BLOG_PATH })
 
   // Each choice is a history entry, so Back undoes a filter step.
   const select: SelectTag = (key) => setParams(key ? { tag: key } : {})
 
   return (
     <PageShell className="blog">
-      <title>{`${BLOG.title} — Serhii Voznyi`}</title>
+      <title>{pageTitle(BLOG.title)}</title>
       <div className="landing-column landing-column--wide">
         <header className="blog__header">
           <p className="landing-section__kicker landing-section__kicker--display">
@@ -155,11 +143,19 @@ export const BlogPage = () => {
             onSelect={select}
           />
         )}
-        <ErrorBoundary fallback={(retry) => <LoadError retry={retry} />}>
+        <ErrorBoundary
+          fallback={(retry) => (
+            <LoadError
+              className="blog__empty"
+              message={BLOG.error}
+              retryLabel={BLOG.retry}
+              retry={retry}
+            />
+          )}>
           <Suspense
             fallback={
               <ol className="blog__list">
-                <Skeletons count={3} />
+                <Skeletons count={BLOG_SKELETON_ROWS} />
               </ol>
             }>
             <PostList

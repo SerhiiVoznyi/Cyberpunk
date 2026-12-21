@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 
-/** Past this many pixels the header lifts off the page (border and shadow). */
-const SCROLLED_AFTER = 8
+import { HEADER_SCROLLED_AFTER_PX } from '@landing/constants/motion'
 
+/** Whether the header has lifted off the page (border and shadow). */
 export const useHeaderScrolled = () => {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > SCROLLED_AFTER)
+    const update = () => setScrolled(window.scrollY > HEADER_SCROLLED_AFTER_PX)
     update()
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)

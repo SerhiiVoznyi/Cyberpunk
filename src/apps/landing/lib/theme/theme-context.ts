@@ -4,7 +4,7 @@ import type { DerivedPalette } from './custom-palette'
 import type { DisplayKey, DisplaySettings } from './display'
 import type { CustomColors, CustomRole, ThemeId } from './themes'
 
-export type LandingThemeValue = {
+type LandingThemeValue = {
   /** The active theme: a preset, or `custom` while a custom palette is on for this session. */
   theme: ThemeId
   custom: CustomColors

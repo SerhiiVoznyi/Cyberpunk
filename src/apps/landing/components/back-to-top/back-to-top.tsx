@@ -2,23 +2,22 @@ import './back-to-top.sass'
 
 import { useEffect, useState } from 'react'
 
+import { BACK_TO_TOP_ANCHOR_SELECTOR, SITE_HOME_LINK_ID } from '@landing/constants/dom'
+import { BACK_TO_TOP_FALLBACK_RATIO } from '@landing/constants/motion'
 import { BACK_TO_TOP } from '@landing/content/home'
 import { useLandingTheme } from '@landing/lib/theme/use-landing-theme'
 
 import { ArrowUpIcon } from '../icons/icons'
-import { SITE_HOME_LINK_ID } from '../site-header/site-header'
 
-/** Marks the block the button waits for (the home hero): it shows once that block has scrolled out above. */
-const ANCHOR_SELECTOR = '[data-back-to-top-anchor]'
-
-/** Pages without an anchor show the button after this share of a viewport has scrolled by. */
-const FALLBACK_SCROLL_RATIO = 0.75
-
+/**
+ * Past the anchor block once it has scrolled out above; pages without one use a scroll distance.
+ * The anchor is looked up after mount, once the page around this control is in the document.
+ */
 const useScrolledPastAnchor = () => {
   const [past, setPast] = useState(false)
 
   useEffect(() => {
-    const anchor = document.querySelector(ANCHOR_SELECTOR)
+    const anchor = document.querySelector(BACK_TO_TOP_ANCHOR_SELECTOR)
     if (anchor) {
       const observer = new IntersectionObserver(([entry]) => {
         setPast(!entry.isIntersecting && entry.boundingClientRect.top < 0)
@@ -28,7 +27,7 @@ const useScrolledPastAnchor = () => {
     }
 
     const update = () =>
-      setPast(window.scrollY > window.innerHeight * FALLBACK_SCROLL_RATIO)
+      setPast(window.scrollY > window.innerHeight * BACK_TO_TOP_FALLBACK_RATIO)
     update()
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)

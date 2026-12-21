@@ -1,12 +1,17 @@
 import './home-proof.sass'
 
-import { type CSSProperties, useRef } from 'react'
+import { useRef } from 'react'
 
 import { IMPACT, IMPACT_INTRO } from '@/shared/track-record'
-import { PROOF, SECTIONS } from '@landing/content/home'
+import { SceneImage } from '@landing/components/scene-image/scene-image'
+import { SCENE_SIZES } from '@landing/constants/assets'
+import { SECTIONS } from '@landing/constants/routes'
+import { PROOF } from '@landing/content/home'
+import { stagger } from '@landing/lib/motion/stagger'
 import { useEntrance } from '@landing/lib/motion/use-entrance'
 import { useLandingTheme } from '@landing/lib/theme/use-landing-theme'
 
+import { HomeSection } from './home-section'
 import { SectionHead } from './section-head'
 import { countAt, useCountUp } from './use-count-up'
 
@@ -21,22 +26,15 @@ export const HomeProof = () => {
   const progress = useCountUp(grid, reduceMotion)
 
   return (
-    <section
+    <HomeSection
       id={SECTIONS.trackRecord}
-      className="proof landing-band landing-section"
-      aria-labelledby={`${SECTIONS.trackRecord}-title`}>
+      className="proof landing-band">
       <div
         className="proof__scene"
         aria-hidden="true">
-        <img
-          src={PROOF.art.src}
-          srcSet={PROOF.art.srcSet}
-          sizes={PROOF.artSizes}
-          alt=""
-          width={PROOF.art.width}
-          height={PROOF.art.height}
-          loading="lazy"
-          decoding="async"
+        <SceneImage
+          art={PROOF.art}
+          sizes={SCENE_SIZES.proof}
         />
       </div>
       <div className="proof__inner landing-column landing-column--max">
@@ -54,7 +52,7 @@ export const HomeProof = () => {
             <li
               key={metric.label}
               className="proof__item"
-              style={{ '--i': index } as CSSProperties}>
+              style={stagger(index)}>
               <p className="proof__value">
                 <span className="visually-hidden">{metric.value}</span>
                 <span
@@ -70,6 +68,6 @@ export const HomeProof = () => {
           ))}
         </ul>
       </div>
-    </section>
+    </HomeSection>
   )
 }

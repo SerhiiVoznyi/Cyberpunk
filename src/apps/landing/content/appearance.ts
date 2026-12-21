@@ -11,7 +11,6 @@ const FONT_NAMES = {
 
 /** Appearance popup copy. */
 export const APPEARANCE = {
-  button: 'Appearance',
   /** The header button's accessible name, with the visible theme name in it. */
   buttonLabel: (theme: string) => `Appearance, current theme: ${theme}`,
   title: 'Appearance',
@@ -64,7 +63,6 @@ export const APPEARANCE = {
     legend: 'Text and layout',
     intro: 'Works with every theme and is remembered on this device.',
     reset: 'Reset text and layout',
-    fontNames: FONT_NAMES,
     /** "Theme default" names the font it stands for in the active theme. */
     themeDefault: (font: FontId) => `Theme default (${FONT_NAMES[font]})`,
     groups: {

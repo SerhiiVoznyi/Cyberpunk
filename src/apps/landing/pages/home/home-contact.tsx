@@ -2,16 +2,16 @@ import './home-contact.sass'
 
 import { useRef } from 'react'
 
+import { ExternalLink } from '@landing/components/external-link/external-link'
 import { ExternalIcon, MailIcon, SendIcon } from '@landing/components/icons/icons'
-import {
-  CONTACT,
-  CONTACT_BAND,
-  PROFILES,
-  SECTIONS,
-  TELEGRAM,
-} from '@landing/content/home'
+import { SceneImage } from '@landing/components/scene-image/scene-image'
+import { StatusLine } from '@landing/components/status-line/status-line'
+import { SCENE_SIZES } from '@landing/constants/assets'
+import { SECTIONS } from '@landing/constants/routes'
+import { CONTACT, CONTACT_BAND, PROFILES, TELEGRAM } from '@landing/content/home'
 import { useEntrance } from '@landing/lib/motion/use-entrance'
 
+import { HomeSection } from './home-section'
 import { SectionHead } from './section-head'
 
 /**
@@ -23,23 +23,16 @@ export const HomeContact = () => {
   const entrance = useEntrance(inner)
 
   return (
-    <section
+    <HomeSection
       id={SECTIONS.contact}
-      className="contact landing-band landing-section"
-      aria-labelledby={`${SECTIONS.contact}-title`}>
+      className="contact landing-band">
       <div
         className="contact__scene"
         aria-hidden="true">
         <div className="contact__frame">
-          <img
-            src={CONTACT_BAND.art.src}
-            srcSet={CONTACT_BAND.art.srcSet}
-            sizes={CONTACT_BAND.artSizes}
-            alt=""
-            width={CONTACT_BAND.art.width}
-            height={CONTACT_BAND.art.height}
-            loading="lazy"
-            decoding="async"
+          <SceneImage
+            art={CONTACT_BAND.art}
+            sizes={SCENE_SIZES.contact}
           />
           <span className="contact__beam" />
         </div>
@@ -58,40 +51,28 @@ export const HomeContact = () => {
           <p className="contact__invitation">{CONTACT_BAND.invitation}</p>
         </div>
         <div className="contact__actions">
-          <p className="contact__status">
-            <span
-              className="landing-status-dot"
-              aria-hidden="true"
-            />
-            {CONTACT_BAND.status}
-          </p>
+          <StatusLine className="contact__status" />
           <a
             href={CONTACT.href}
             className="landing-button landing-button--primary">
             <MailIcon />
             {CONTACT.label}
           </a>
-          <a
+          <ExternalLink
             href={TELEGRAM.href}
-            className="landing-button landing-button--on-band"
-            target="_blank"
-            rel="noreferrer">
+            className="landing-button landing-button--on-band">
             <SendIcon />
             {TELEGRAM.action}
-            <span className="visually-hidden">(opens in a new tab)</span>
-          </a>
+          </ExternalLink>
           <div className="contact__profiles">
             {PROFILES.map((profile) => (
-              <a
+              <ExternalLink
                 key={profile.label}
                 href={profile.href}
-                className="landing-button landing-button--on-band"
-                target="_blank"
-                rel="noreferrer">
+                className="landing-button landing-button--on-band">
                 {profile.label}
                 <ExternalIcon />
-                <span className="visually-hidden">(opens in a new tab)</span>
-              </a>
+              </ExternalLink>
             ))}
           </div>
           <p className="contact__email">
@@ -99,6 +80,6 @@ export const HomeContact = () => {
           </p>
         </div>
       </div>
-    </section>
+    </HomeSection>
   )
 }

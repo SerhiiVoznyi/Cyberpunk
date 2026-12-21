@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
+import { SECTION_HEADING_SELECTOR } from '@landing/constants/dom'
+
 /**
  * BrowserRouter keeps the scroll position across pages: a new page starts at the top, and a link to
  * `/#section` scrolls to that section and moves focus to its heading. A query change on the same
@@ -17,7 +19,7 @@ export const ScrollToTop = () => {
     if (target) {
       target.scrollIntoView({ block: 'start' })
       target
-        .querySelector<HTMLElement>('[data-section-heading]')
+        .querySelector<HTMLElement>(SECTION_HEADING_SELECTOR)
         ?.focus({ preventScroll: true })
     } else if (lastPathname.current !== pathname) {
       window.scrollTo({ top: 0, behavior: 'instant' })

@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
+import { ACTIVE_SECTION_BAND } from '@landing/constants/motion'
+import { HOME_PATH } from '@landing/constants/routes'
 import { NAV } from '@landing/content/home'
 
 type SectionId = (typeof NAV)[number]['id']
 
-/** A thin band across the middle of the viewport: the section crossing it is the current one. */
-const BAND = '-45% 0px -50% 0px'
-
 /** The home section the reader is in, among the header's anchors; `null` elsewhere or between them. */
 export const useActiveSection = (): SectionId | null => {
   const { pathname } = useLocation()
-  const onHome = pathname === '/'
+  const onHome = pathname === HOME_PATH
   const [active, setActive] = useState<SectionId | null>(null)
 
   useEffect(() => {
@@ -25,7 +24,7 @@ export const useActiveSection = (): SectionId | null => {
         }
         setActive(NAV.find((item) => visible.has(item.id))?.id ?? null)
       },
-      { rootMargin: BAND },
+      { rootMargin: ACTIVE_SECTION_BAND },
     )
     for (const item of NAV) {
       const section = document.getElementById(item.id)

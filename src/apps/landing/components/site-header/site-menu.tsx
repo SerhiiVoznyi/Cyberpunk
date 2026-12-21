@@ -1,12 +1,16 @@
 import './site-menu.sass'
 
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import { Drawer } from '@mantine/core'
 
-import { HEADER, NAV } from '@landing/content/home'
+import { BLOG_PATH } from '@/shared/constants/routes'
+import { DRAWER_TRANSITION_MS } from '@landing/constants/motion'
+import { MENU_DRAWER } from '@landing/constants/ui'
+import { HEADER } from '@landing/content/home'
 import { useLandingTheme } from '@landing/lib/theme/use-landing-theme'
 
 import { ArrowRightIcon } from '../icons/icons'
+import { NavLinks } from '../nav-links/nav-links'
 
 type SiteMenuProps = {
   id: string
@@ -22,7 +26,13 @@ type SiteMenuProps = {
  * portals it into the body, clear of the header's `backdrop-filter`. Loaded on first open, so it
  * mounts already open; `onClosed` returns focus instead of Mantine.
  */
-const SiteMenu = ({ id, opened, activeSection, onClose, onClosed }: SiteMenuProps) => {
+export const SiteMenu = ({
+  id,
+  opened,
+  activeSection,
+  onClose,
+  onClosed,
+}: SiteMenuProps) => {
   const { reduceMotion } = useLandingTheme()
 
   return (
@@ -33,10 +43,10 @@ const SiteMenu = ({ id, opened, activeSection, onClose, onClosed }: SiteMenuProp
       onExitTransitionEnd={onClosed}
       returnFocus={false}
       position="right"
-      size="min(20rem, 85vw)"
+      size={MENU_DRAWER.size}
       title={HEADER.menuTitle}
-      transitionProps={{ duration: reduceMotion ? 0 : 220 }}
-      overlayProps={{ backgroundOpacity: 0.4, blur: 2 }}
+      transitionProps={{ duration: reduceMotion ? 0 : DRAWER_TRANSITION_MS }}
+      overlayProps={MENU_DRAWER.overlay}
       closeButtonProps={{ 'aria-label': HEADER.menuClose }}
       classNames={{
         content: 'site-menu',
@@ -47,20 +57,14 @@ const SiteMenu = ({ id, opened, activeSection, onClose, onClosed }: SiteMenuProp
       }}>
       <nav aria-label={HEADER.menuNavLabel}>
         <ul className="site-menu__list">
-          {NAV.map((item) => (
-            <li key={item.id}>
-              <Link
-                to={{ pathname: '/', hash: `#${item.id}` }}
-                className="site-menu__link"
-                aria-current={activeSection === item.id ? 'true' : undefined}
-                onClick={() => onClose(true)}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          <NavLinks
+            linkClassName="site-menu__link"
+            activeSection={activeSection}
+            onNavigate={() => onClose(true)}
+          />
           <li>
             <NavLink
-              to="/blog"
+              to={BLOG_PATH}
               className="site-menu__link"
               onClick={() => onClose(true)}>
               {HEADER.blog}
@@ -72,5 +76,3 @@ const SiteMenu = ({ id, opened, activeSection, onClose, onClosed }: SiteMenuProp
     </Drawer>
   )
 }
-
-export default SiteMenu

@@ -2,10 +2,15 @@ import './post-row.sass'
 
 import { Link } from 'react-router-dom'
 
+import { blogPostPath } from '@/shared/constants/routes'
 import type { PostSummary } from '@/shared/posts'
-import { ArrowRightIcon } from '@landing/components/icons/icons'
+import { LIST_COVER_SIZE } from '@landing/constants/assets'
 import { BLOG } from '@landing/content/blog'
-import { formatDate, formatReadingTime } from '@landing/content/format'
+
+import { ArrowRightIcon } from '../icons/icons'
+import { PostMetaLine } from '../post-meta-line/post-meta-line'
+import { SceneImage } from '../scene-image/scene-image'
+import { TagList } from '../tag-list/tag-list'
 
 type PostRowProps = {
   post: PostSummary
@@ -18,25 +23,17 @@ export const PostRow = ({ post }: PostRowProps) => (
       <div
         className="post-row__art"
         aria-hidden="true">
-        <img
-          src={post.listCover}
-          alt=""
-          width={960}
-          height={540}
-          loading="lazy"
-          decoding="async"
-        />
+        <SceneImage art={{ src: post.listCover, ...LIST_COVER_SIZE }} />
       </div>
     )}
     <div className="post-row__body">
-      <p className="post-row__meta">
-        <time dateTime={post.date}>{formatDate(post.date)}</time>
-        <span aria-hidden="true"> · </span>
-        {formatReadingTime(post.readingMinutes)}
-      </p>
+      <PostMetaLine
+        post={post}
+        className="post-row__meta"
+      />
       <h2 className="post-row__title">
         <Link
-          to={`/blog/${encodeURIComponent(post.slug)}`}
+          to={blogPostPath(post.slug)}
           className="post-row__link">
           {post.title}
         </Link>
@@ -44,13 +41,10 @@ export const PostRow = ({ post }: PostRowProps) => (
       {post.summary && <p className="post-row__summary">{post.summary}</p>}
       <div className="post-row__footer">
         {post.tags.length > 0 && (
-          <ul
+          <TagList
+            tags={post.tags}
             className="post-row__tags"
-            aria-label="Tags">
-            {post.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
+          />
         )}
         <span
           className="post-row__cue"

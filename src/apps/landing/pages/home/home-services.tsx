@@ -1,50 +1,22 @@
 import './home-services.sass'
+import { cssVars } from '@/shared/style/css'
 
-import { type ComponentType, type CSSProperties, useRef, useState } from 'react'
-import { preload } from 'react-dom'
+import { useRef, useState } from 'react'
 import { Tabs } from '@mantine/core'
-import { useMediaQuery } from '@mantine/hooks'
 
-import {
-  CheckIcon,
-  CompassIcon,
-  LayersIcon,
-  UsersIcon,
-} from '@landing/components/icons/icons'
-import {
-  SECTIONS,
-  type ServiceIcon,
-  type ServiceId,
-  SERVICES,
-} from '@landing/content/home'
+import { SERVICE_SHEEN_ANIMATION, SERVICES_EXPLORER_ID } from '@landing/constants/dom'
+import { SERVICES_ROW_QUERY } from '@landing/constants/media'
+import { SECTIONS, sectionTitleId } from '@landing/constants/routes'
+import { SERVICES } from '@landing/content/home'
+import { useMedia } from '@landing/lib/media/use-media'
 import { useEntrance } from '@landing/lib/motion/use-entrance'
 
+import { HomeSection } from './home-section'
 import { SectionHead } from './section-head'
-
-const ICONS: Record<ServiceIcon, ComponentType> = {
-  compass: CompassIcon,
-  layers: LayersIcon,
-  users: UsersIcon,
-}
-
-const REASONS = ['cause', 'importance', 'value'] as const
+import { type Service, ServicePanel, ServiceScenes, ServiceTab } from './service-parts'
 
 const indexOf = (id: string | null) =>
   SERVICES.items.findIndex((service) => service.id === id)
-
-const ids = (id: ServiceId) => ({
-  name: `service-${id}-name`,
-  teaser: `service-${id}-teaser`,
-  title: `service-${id}-title`,
-})
-
-/** Hovering or focusing a card fetches its lazy scene, so it is ready when the card is picked. */
-const preloadArt = (service: (typeof SERVICES.items)[number]) =>
-  preload(service.art.src, {
-    as: 'image',
-    imageSrcSet: service.art.srcSet,
-    imageSizes: SERVICES.artSizes,
-  })
 
 /**
  * Three card tabs over one night-stage panel; the first is open on load and one is always selected.
@@ -58,24 +30,29 @@ export const HomeServices = () => {
   // Cleared when the sheen ends, so switching cards later never replays it.
   const [sheen, setSheen] = useState(true)
   const [selection, setSelection] = useState<{
-    id: ServiceId
+    id: Service['id']
     direction: 'next' | 'prev'
   }>({
     id: SERVICES.items[0].id,
     direction: 'next',
   })
   const active = selection.id
-  const activeIndex = indexOf(active)
   // Phones stack the cards, so the tablist turns vertical and Up/Down move between them.
-  const wide = useMediaQuery('(min-width: 768px)', undefined, {
-    getInitialValueInEffect: false,
-  })
+  const wide = useMedia(SERVICES_ROW_QUERY)
+
+  const select = (value: string | null) => {
+    const next = indexOf(value)
+    if (next < 0) return
+    setSelection((current) => ({
+      id: SERVICES.items[next].id,
+      direction: next < indexOf(current.id) ? 'prev' : 'next',
+    }))
+  }
 
   return (
-    <section
+    <HomeSection
       id={SECTIONS.services}
-      className="services landing-section"
-      aria-labelledby={`${SECTIONS.services}-title`}>
+      className="services">
       <div className="landing-column landing-column--max">
         <SectionHead
           id={SECTIONS.services}
@@ -84,134 +61,46 @@ export const HomeServices = () => {
           intro={SERVICES.intro}
         />
         <Tabs
-          id="services-explorer"
+          id={SERVICES_EXPLORER_ID}
           className="services__explorer"
           classNames={{ tabLabel: 'service-tab__label' }}
           unstyled
           value={active}
-          onChange={(value) => {
-            const next = indexOf(value)
-            if (next < 0) return
-            setSelection((current) => ({
-              id: SERVICES.items[next].id,
-              direction: next < indexOf(current.id) ? 'prev' : 'next',
-            }))
-          }}
+          onChange={select}
           activateTabWithKeyboard={false}
           orientation={wide ? 'horizontal' : 'vertical'}>
           <Tabs.List
             ref={tabs}
             className="services__tabs"
-            style={{ '--services-active': activeIndex } as CSSProperties}
+            style={cssVars({ '--services-active': indexOf(active) })}
             data-inview={entrance}
             data-sheen={sheen || undefined}
             onAnimationEnd={(event) => {
-              if (event.animationName === 'service-sheen') setSheen(false)
+              if (event.animationName === SERVICE_SHEEN_ANIMATION) setSheen(false)
             }}
-            aria-labelledby={`${SECTIONS.services}-title`}>
-            {SERVICES.items.map((service, index) => {
-              const Icon = ICONS[service.icon]
-              return (
-                <Tabs.Tab
-                  key={service.id}
-                  value={service.id}
-                  className="service-tab"
-                  style={{ '--i': index } as CSSProperties}
-                  aria-labelledby={ids(service.id).name}
-                  aria-describedby={ids(service.id).teaser}
-                  onPointerEnter={() => preloadArt(service)}
-                  onFocus={() => preloadArt(service)}>
-                  <span
-                    className="service-tab__icon"
-                    aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <span
-                    className="service-tab__number"
-                    aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span
-                    id={ids(service.id).name}
-                    className="service-tab__name">
-                    {service.title}
-                  </span>
-                  <span
-                    id={ids(service.id).teaser}
-                    className="service-tab__teaser">
-                    {service.teaser}
-                  </span>
-                </Tabs.Tab>
-              )
-            })}
+            aria-labelledby={sectionTitleId(SECTIONS.services)}>
+            {SERVICES.items.map((service, index) => (
+              <ServiceTab
+                key={service.id}
+                service={service}
+                index={index}
+              />
+            ))}
           </Tabs.List>
 
           <div
             className="services-stage"
             data-direction={selection.direction}>
-            <div
-              className="services-stage__art"
-              aria-hidden="true">
-              {SERVICES.items.map((service) => (
-                <img
-                  key={service.id}
-                  className="services-stage__image"
-                  data-active={service.id === active || undefined}
-                  src={service.art.src}
-                  srcSet={service.art.srcSet}
-                  sizes={SERVICES.artSizes}
-                  alt=""
-                  width={service.art.width}
-                  height={service.art.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ))}
-            </div>
-
+            <ServiceScenes active={active} />
             {SERVICES.items.map((service) => (
-              <Tabs.Panel
+              <ServicePanel
                 key={service.id}
-                value={service.id}
-                className="service-panel"
-                tabIndex={0}
-                aria-labelledby={ids(service.id).title}>
-                <div className="service-panel__main">
-                  <h3
-                    id={ids(service.id).title}
-                    className="service-panel__title">
-                    {service.title}
-                  </h3>
-                  <p className="service-panel__lead">{service.body}</p>
-                  <div className="service-panel__reasons">
-                    {REASONS.map((reason) => (
-                      <div
-                        key={reason}
-                        className="service-panel__reason">
-                        <h4 className="service-panel__label">
-                          {SERVICES.labels[reason]}
-                        </h4>
-                        <p>{service[reason]}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="service-panel__deliverables">
-                  <h4 className="service-panel__label">{SERVICES.labels.points}</h4>
-                  <ul className="service-panel__points">
-                    {service.points.map((point) => (
-                      <li key={point}>
-                        <CheckIcon />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Tabs.Panel>
+                service={service}
+              />
             ))}
           </div>
         </Tabs>
       </div>
-    </section>
+    </HomeSection>
   )
 }

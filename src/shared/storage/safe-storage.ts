@@ -5,6 +5,15 @@
 export class SafeStorage {
   constructor(private readonly area: () => Storage) {}
 
+  /** Whether the storage can be read at all; blocked storage throws on access. */
+  available(): boolean {
+    try {
+      return this.area().length >= 0
+    } catch {
+      return false
+    }
+  }
+
   get(key: string): string | null {
     try {
       return this.area().getItem(key)

@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { COPY_DONE_RESET_MS } from '@landing/constants/motion'
 import { CONTACT, FOOTER } from '@landing/content/home'
 
 import { CheckIcon, CopyIcon, MailIcon } from '../icons/icons'
 
 type CopyState = 'idle' | 'done' | 'failed'
-
-/** A confirmation is transient; a failure stays until the next attempt. */
-const DONE_RESET_MS = 3000
 
 const selectText = (node: Node) => {
   const selection = window.getSelection()
@@ -31,7 +29,7 @@ export const CopyEmail = () => {
     try {
       await navigator.clipboard.writeText(CONTACT.address)
       setState('done')
-      resetRef.current = window.setTimeout(() => setState('idle'), DONE_RESET_MS)
+      resetRef.current = window.setTimeout(() => setState('idle'), COPY_DONE_RESET_MS)
     } catch {
       if (addressRef.current) selectText(addressRef.current)
       setState('failed')

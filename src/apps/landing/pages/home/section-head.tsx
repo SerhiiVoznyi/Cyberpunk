@@ -1,24 +1,22 @@
+import { sectionTitleId } from '@landing/constants/routes'
+
 type SectionHeadProps = {
-  /** The section's id; the heading gets `${id}-title` for `aria-labelledby`. */
+  /** The section's id; the heading gets `sectionTitleId(id)` for `aria-labelledby`. */
   id: string
   kicker: string
   title: string
   intro?: string
-  className?: string
 }
 
 /**
  * Display kicker (the title's size, glowing accent), `h2` and optional intro. The heading takes
  * focus when a `#section` link lands here.
  */
-export const SectionHead = ({ id, kicker, title, intro, className }: SectionHeadProps) => (
-  <div
-    className={
-      className ? `landing-section__head ${className}` : 'landing-section__head'
-    }>
+export const SectionHead = ({ id, kicker, title, intro }: SectionHeadProps) => (
+  <div className="landing-section__head">
     <p className="landing-section__kicker landing-section__kicker--display">{kicker}</p>
     <h2
-      id={`${id}-title`}
+      id={sectionTitleId(id)}
       className="landing-section__title"
       tabIndex={-1}
       data-section-heading>

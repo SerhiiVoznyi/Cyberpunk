@@ -3,7 +3,8 @@ import './theme-switcher.sass'
 import { lazy, Suspense, useRef, useState } from 'react'
 
 import { APPEARANCE } from '@landing/content/appearance'
-import { readHintSeen, writeHintSeen } from '@landing/lib/theme/theme-storage'
+import { useLazyDisclosure } from '@landing/lib/disclosure/use-lazy-disclosure'
+import { themePreferences } from '@landing/lib/theme/theme-preferences'
 import { swatchesFor } from '@landing/lib/theme/themes'
 import { useLandingTheme } from '@landing/lib/theme/use-landing-theme'
 
@@ -12,26 +13,26 @@ import { ThemeHint } from './theme-hint'
 import { ThemeSwatches } from './theme-swatches'
 
 // The dialog pulls in Mantine's modal stack; load it only when a visitor asks for it.
-const AppearanceDialog = lazy(() => import('./appearance-dialog'))
+const AppearanceDialog = lazy(() =>
+  import('./appearance-dialog').then((module) => ({ default: module.AppearanceDialog })),
+)
 
 /** Header pill that shows the active theme and opens the Appearance dialog. */
 export const ThemeSwitcher = () => {
   const { theme, custom } = useLandingTheme()
-  const [opened, setOpened] = useState(false)
-  const [requested, setRequested] = useState(false)
-  const [hintDone, setHintDone] = useState(readHintSeen)
+  const dialog = useLazyDisclosure()
+  const [hintDone, setHintDone] = useState(() => themePreferences.readHintSeen())
   const buttonRef = useRef<HTMLButtonElement>(null)
   const name = APPEARANCE.themes[theme].short
 
   const finishHint = () => {
-    writeHintSeen()
+    themePreferences.writeHintSeen()
     setHintDone(true)
   }
 
   const open = () => {
     finishHint()
-    setRequested(true)
-    setOpened(true)
+    dialog.open()
   }
 
   return (
@@ -42,7 +43,7 @@ export const ThemeSwitcher = () => {
         className="theme-switcher__button"
         aria-label={APPEARANCE.buttonLabel(name)}
         aria-haspopup="dialog"
-        aria-expanded={opened}
+        aria-expanded={dialog.opened}
         onClick={open}>
         <ThemeSwatches
           colors={swatchesFor(theme, custom)}
@@ -57,11 +58,11 @@ export const ThemeSwitcher = () => {
           onDismiss={finishHint}
         />
       )}
-      {requested ? (
+      {dialog.requested ? (
         <Suspense fallback={null}>
           <AppearanceDialog
-            opened={opened}
-            onClose={() => setOpened(false)}
+            opened={dialog.opened}
+            onClose={dialog.close}
             onClosed={() => buttonRef.current?.focus()}
           />
         </Suspense>

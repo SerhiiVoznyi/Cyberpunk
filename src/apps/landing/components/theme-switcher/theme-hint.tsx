@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useMediaQuery } from '@mantine/hooks'
 
+import { THEME_HINT_DOCKED_QUERY } from '@landing/constants/media'
+import { THEME_HINT_DELAY_MS } from '@landing/constants/motion'
 import { APPEARANCE } from '@landing/content/appearance'
+import { useMedia } from '@landing/lib/media/use-media'
 
 import { CloseIcon } from '../icons/icons'
-
-/** How long a first-time visitor reads the page before the callout appears. */
-const HINT_DELAY_MS = 4000
 
 type ThemeHintProps = {
   /** Opens the Appearance dialog; the opener also retires the callout. */
@@ -24,12 +23,10 @@ export const ThemeHint = ({ onTry, onDismiss }: ThemeHintProps) => {
   const [shown, setShown] = useState(false)
   // Phones dock it at the bottom of the screen. The header's backdrop-filter would make `fixed`
   // relative to the header, so there it renders into the body instead.
-  const docked = useMediaQuery('(max-width: 639px)', undefined, {
-    getInitialValueInEffect: false,
-  })
+  const docked = useMedia(THEME_HINT_DOCKED_QUERY)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShown(true), HINT_DELAY_MS)
+    const timer = window.setTimeout(() => setShown(true), THEME_HINT_DELAY_MS)
     return () => window.clearTimeout(timer)
   }, [])
 

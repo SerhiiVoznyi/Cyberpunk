@@ -1,25 +1,23 @@
 import './home-work.sass'
+import { cssVars } from '@/shared/style/css'
 
-import { type ComponentType, type CSSProperties, useRef } from 'react'
+import { useRef } from 'react'
 
 import { CASE_STUDIES, type CaseStudy } from '@/shared/track-record'
-import {
-  CheckIcon,
-  ChipIcon,
-  CloudIcon,
-  LayersIcon,
-} from '@landing/components/icons/icons'
-import { SECTIONS, WORK } from '@landing/content/home'
+import { ICONS } from '@landing/components/icons/icon-registry'
+import { CheckIcon } from '@landing/components/icons/icons'
+import { SceneImage } from '@landing/components/scene-image/scene-image'
+import { SCENE_SIZES } from '@landing/constants/assets'
+import { SECTIONS } from '@landing/constants/routes'
+import { WORK } from '@landing/content/home'
+import { stagger } from '@landing/lib/motion/stagger'
 import { useEntrance } from '@landing/lib/motion/use-entrance'
 
+import { HomeSection } from './home-section'
 import { SectionHead } from './section-head'
 import { useWorkParallax } from './use-work-parallax'
 
-/** The featured study's focus groups, in order: architecture, platform and data, AI delivery. */
-const FOCUS_ICONS: readonly ComponentType[] = [LayersIcon, CloudIcon, ChipIcon]
-
-/** Stagger index within a list, for the entrance delays in home-work.sass. */
-const order = (index: number) => ({ '--i': index }) as CSSProperties
+const titleId = (study: CaseStudy) => `case-${study.id}`
 
 const Art = ({
   study,
@@ -35,15 +33,9 @@ const Art = ({
     <div
       className={className}
       aria-hidden="true">
-      <img
-        src={art.src}
-        srcSet={art.srcSet}
+      <SceneImage
+        art={art}
         sizes={sizes}
-        alt=""
-        width={art.width}
-        height={art.height}
-        loading="lazy"
-        decoding="async"
       />
     </div>
   ) : null
@@ -56,7 +48,7 @@ const Stack = ({ items }: { items: CaseStudy['stack'] }) => (
     {items.map((item, index) => (
       <li
         key={item}
-        style={order(index)}>
+        style={stagger(index)}>
         {item}
       </li>
     ))}
@@ -78,7 +70,7 @@ const Points = ({ points }: { points: readonly string[] }) => (
     {points.map((point, index) => (
       <li
         key={point}
-        style={order(index)}>
+        style={stagger(index)}>
         <CheckIcon />
         {point}
       </li>
@@ -90,18 +82,21 @@ const Featured = ({ study }: { study: CaseStudy }) => {
   const card = useRef<HTMLElement>(null)
   const tiles = useRef<HTMLDivElement>(null)
   const meta = useRef<HTMLDivElement>(null)
+  const cardEntrance = useEntrance(card)
+  const tilesEntrance = useEntrance(tiles)
+  const metaEntrance = useEntrance(meta)
   useWorkParallax(card)
 
   return (
     <article
       ref={card}
       className="case-featured"
-      data-inview={useEntrance(card)}
-      aria-labelledby={`case-${study.id}`}>
+      data-inview={cardEntrance}
+      aria-labelledby={titleId(study)}>
       <Art
         study={study}
         className="case-featured__scene"
-        sizes={WORK.artSizes.featured}
+        sizes={SCENE_SIZES.workFeatured}
       />
       <div className="case-featured__body">
         <div className="case-featured__intro">
@@ -110,7 +105,7 @@ const Featured = ({ study }: { study: CaseStudy }) => {
             {study.domain}
           </p>
           <h3
-            id={`case-${study.id}`}
+            id={titleId(study)}
             className="case-featured__title">
             {study.title}
           </h3>
@@ -121,16 +116,16 @@ const Featured = ({ study }: { study: CaseStudy }) => {
         <div
           ref={tiles}
           className="case-featured__focus"
-          data-inview={useEntrance(tiles)}>
+          data-inview={tilesEntrance}>
           <p className="case__label">{WORK.focus}</p>
           <div className="case-featured__tiles">
             {study.focus.map((group, index) => {
-              const Icon = FOCUS_ICONS[index % FOCUS_ICONS.length]
+              const Icon = ICONS[WORK.focusIcons[index % WORK.focusIcons.length]]
               return (
                 <div
                   key={group.title}
                   className="case-tile"
-                  style={{ '--tile': index } as CSSProperties}>
+                  style={cssVars({ '--tile': index })}>
                   <span
                     className="case-tile__icon"
                     aria-hidden="true">
@@ -147,7 +142,7 @@ const Featured = ({ study }: { study: CaseStudy }) => {
         <div
           ref={meta}
           className="case-featured__meta"
-          data-inview={useEntrance(meta)}>
+          data-inview={metaEntrance}>
           <Team team={study.team} />
           <Stack items={study.stack} />
         </div>
@@ -158,23 +153,24 @@ const Featured = ({ study }: { study: CaseStudy }) => {
 
 const Compact = ({ study, index }: { study: CaseStudy; index: number }) => {
   const card = useRef<HTMLElement>(null)
+  const entrance = useEntrance(card)
 
   return (
     <article
       ref={card}
       className="case-compact"
-      style={{ '--card': index } as CSSProperties}
-      data-inview={useEntrance(card)}
-      aria-labelledby={`case-${study.id}`}>
+      style={cssVars({ '--card': index })}
+      data-inview={entrance}
+      aria-labelledby={titleId(study)}>
       <Art
         study={study}
         className="case-compact__art"
-        sizes={WORK.artSizes.compact}
+        sizes={SCENE_SIZES.workCompact}
       />
       <div className="case-compact__body">
         <p className="case__eyebrow">{study.domain}</p>
         <h3
-          id={`case-${study.id}`}
+          id={titleId(study)}
           className="case-compact__title">
           {study.title}
         </h3>
@@ -202,10 +198,9 @@ const Compact = ({ study, index }: { study: CaseStudy; index: number }) => {
 export const HomeWork = () => {
   const [featured, ...rest] = CASE_STUDIES
   return (
-    <section
+    <HomeSection
       id={SECTIONS.work}
-      className="work landing-section"
-      aria-labelledby={`${SECTIONS.work}-title`}>
+      className="work">
       <div className="landing-column landing-column--max">
         <SectionHead
           id={SECTIONS.work}
@@ -226,6 +221,6 @@ export const HomeWork = () => {
           </div>
         </div>
       </div>
-    </section>
+    </HomeSection>
   )
 }

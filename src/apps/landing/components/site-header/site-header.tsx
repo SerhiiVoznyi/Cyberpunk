@@ -1,48 +1,46 @@
 import './site-header.sass'
 
 import { lazy, Suspense, useRef, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { useMediaQuery } from '@mantine/hooks'
+import { NavLink } from 'react-router-dom'
 
-import { PROFILE_FACTS } from '@/shared/profile'
-import { HEADER, NAV } from '@landing/content/home'
+import { BLOG_PATH } from '@/shared/constants/routes'
+import { SITE_HOME_LINK_ID, SITE_MENU_ID } from '@landing/constants/dom'
+import { HEADER_MENU_QUERY } from '@landing/constants/media'
+import { HEADER } from '@landing/content/home'
+import { useLazyDisclosure } from '@landing/lib/disclosure/use-lazy-disclosure'
+import { useMedia } from '@landing/lib/media/use-media'
 
 import { ArrowRightIcon, MenuIcon } from '../icons/icons'
+import { NavLinks } from '../nav-links/nav-links'
 import { ThemeSwitcher } from '../theme-switcher/theme-switcher'
+import { Wordmark } from '../wordmark/wordmark'
 import { useActiveSection } from './use-active-section'
 import { useHeaderScrolled } from './use-header-scrolled'
 
 // The drawer pulls in Mantine's modal stack; load it only when a visitor opens the menu.
-const SiteMenu = lazy(() => import('./site-menu'))
-
-/** The back-to-top control returns focus here. */
-export const SITE_HOME_LINK_ID = 'site-home-link'
-
-const MENU_ID = 'site-menu'
+const SiteMenu = lazy(() =>
+  import('./site-menu').then((module) => ({ default: module.SiteMenu })),
+)
 
 export const SiteHeader = () => {
   const scrolled = useHeaderScrolled()
   const activeSection = useActiveSection()
-  const narrow = useMediaQuery('(max-width: 767px)', undefined, {
-    getInitialValueInEffect: false,
-  })
-  const [menuOpened, setMenuOpened] = useState(false)
-  const [menuRequested, setMenuRequested] = useState(false)
+  const narrow = useMedia(HEADER_MENU_QUERY)
+  const menu = useLazyDisclosure()
   const [restoreFocus, setRestoreFocus] = useState(true)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   // The menu exists only on phones; widening the window closes it.
-  if (menuOpened && !narrow) setMenuOpened(false)
+  if (menu.opened && !narrow) menu.close()
 
   const openMenu = () => {
     setRestoreFocus(true)
-    setMenuRequested(true)
-    setMenuOpened(true)
+    menu.open()
   }
 
   const closeMenu = (navigated: boolean) => {
     setRestoreFocus(!navigated)
-    setMenuOpened(false)
+    menu.close()
   }
 
   return (
@@ -50,34 +48,24 @@ export const SiteHeader = () => {
       className="site-header"
       data-scrolled={scrolled}>
       <div className="site-header__row landing-column landing-column--max">
-        <Link
+        <Wordmark
+          block="site-header"
           id={SITE_HOME_LINK_ID}
-          to="/"
-          className="site-header__mark"
-          aria-label={`${PROFILE_FACTS.name}, home`}>
-          <span className="site-header__name">{PROFILE_FACTS.name}</span>
-          <span className="site-header__motto">{HEADER.motto}</span>
-        </Link>
+        />
         <nav
           className="site-header__nav"
           aria-label={HEADER.navLabel}>
           <ul className="site-header__links">
-            {NAV.map((item) => (
-              <li key={item.id}>
-                <Link
-                  to={{ pathname: '/', hash: `#${item.id}` }}
-                  className="site-header__link"
-                  aria-current={activeSection === item.id ? 'true' : undefined}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            <NavLinks
+              linkClassName="site-header__link"
+              activeSection={activeSection}
+            />
           </ul>
         </nav>
         <div className="site-header__actions">
           <ThemeSwitcher />
           <NavLink
-            to="/blog"
+            to={BLOG_PATH}
             className="site-header__cta">
             {HEADER.blog}
             <ArrowRightIcon className="site-header__cta-icon" />
@@ -88,18 +76,18 @@ export const SiteHeader = () => {
             className="site-header__menu-button"
             aria-label={HEADER.menuOpen}
             aria-haspopup="dialog"
-            aria-expanded={menuOpened}
-            aria-controls={menuOpened ? MENU_ID : undefined}
+            aria-expanded={menu.opened}
+            aria-controls={menu.opened ? SITE_MENU_ID : undefined}
             onClick={openMenu}>
             <MenuIcon />
           </button>
         </div>
       </div>
-      {menuRequested ? (
+      {menu.requested ? (
         <Suspense fallback={null}>
           <SiteMenu
-            id={MENU_ID}
-            opened={menuOpened}
+            id={SITE_MENU_ID}
+            opened={menu.opened}
             activeSection={activeSection}
             onClose={closeMenu}
             onClosed={() => {

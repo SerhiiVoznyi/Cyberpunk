@@ -1,5 +1,7 @@
 import { type RefObject, useEffect, useState } from 'react'
 
+import { COUNT_UP_MS, ENTRANCE_ROOT_MARGIN } from '@landing/constants/motion'
+
 /** A prefix, the first number (with its decimals) and the rest: "~30%", "−40%", "99.9%+". */
 const METRIC = /^(\D*?)(\d+(?:\.\d+)?)(.*)$/
 
@@ -20,15 +22,10 @@ export const countAt = (value: string, progress: number) => {
 /**
  * Progress of a one-time count-up for the numbers inside `ref`. It is 1 (the real values) unless the
  * element first reports below the fold with motion allowed; then 0 until it scrolls into view, and it
- * eases to 1 over `duration`. State changes only in observer and frame callbacks, so the real values
- * show before this runs and without IntersectionObserver.
+ * eases to 1. State changes only in observer and frame callbacks, so the real values show before
+ * this runs and without IntersectionObserver.
  */
-export const useCountUp = (
-  ref: RefObject<Element | null>,
-  reduceMotion: boolean,
-  duration = 1200,
-  rootMargin = '0px 0px -12% 0px',
-) => {
+export const useCountUp = (ref: RefObject<Element | null>, reduceMotion: boolean) => {
   const [progress, setProgress] = useState(1)
 
   useEffect(() => {
@@ -55,20 +52,20 @@ export const useCountUp = (
         }
         const start = performance.now()
         const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / duration)
+          const t = Math.min(1, (now - start) / COUNT_UP_MS)
           setProgress(t < 1 ? easeOut(t) : 1)
           if (t < 1) frame = requestAnimationFrame(tick)
         }
         frame = requestAnimationFrame(tick)
       },
-      { rootMargin },
+      { rootMargin: ENTRANCE_ROOT_MARGIN },
     )
     observer.observe(element)
     return () => {
       observer.disconnect()
       cancelAnimationFrame(frame)
     }
-  }, [ref, reduceMotion, duration, rootMargin])
+  }, [ref, reduceMotion])
 
   return reduceMotion ? 1 : progress
 }

@@ -1,56 +1,34 @@
 import type { CSSProperties } from 'react'
 import { Modal } from '@mantine/core'
-import { useMediaQuery } from '@mantine/hooks'
 
-import { APPEARANCE } from '@landing/content/appearance'
+import { DIALOG_FULL_SCREEN_QUERY } from '@landing/constants/media'
 import {
-  DISPLAY_KEYS,
-  type DisplayKey,
-  type DisplaySettings,
-  optionsFor,
+  CORNER_PREVIEW,
+  CUSTOM_ROLES,
+  SIZE_PREVIEW,
   THEME_FONTS,
-} from '@landing/lib/theme/display'
-import {
-  type CustomRole,
-  swatchesFor,
   THEME_IDS,
-  type ThemeId,
-} from '@landing/lib/theme/themes'
+} from '@landing/constants/theme'
+import { APPEARANCE_MODAL } from '@landing/constants/ui'
+import { APPEARANCE } from '@landing/content/appearance'
+import { useMedia } from '@landing/lib/media/use-media'
+import { DISPLAY_KEYS, type DisplayKey, optionsFor } from '@landing/lib/theme/display'
+import { swatchesFor } from '@landing/lib/theme/themes'
 import { useLandingTheme } from '@landing/lib/theme/use-landing-theme'
 
 import { CheckIcon, ChevronDownIcon } from '../icons/icons'
 import { ThemeSwatches } from './theme-swatches'
 
-const ROLES: readonly CustomRole[] = ['background', 'primary', 'accent']
-
-/** Text size options preview their own scale. */
-const SIZE_PREVIEW: Record<DisplaySettings['size'], string> = {
-  sm: '0.9em',
-  md: '1em',
-  lg: '1.125em',
-  xl: '1.25em',
-}
-
-/** Corner options draw a small corner in their own radius. */
-const CORNER_PREVIEW: Record<DisplaySettings['corners'], string> = {
-  theme: 'var(--landing-theme-radius)',
-  rounded: '0.5rem',
-  soft: '1rem',
-  sharp: '0',
-}
+// Widened for lookups by an option value of any setting.
+const SIZES: Readonly<Record<string, string>> = SIZE_PREVIEW
+const CORNERS: Readonly<Record<string, string>> = CORNER_PREVIEW
 
 const isFontKey = (key: DisplayKey): key is 'heading' | 'body' =>
   key === 'heading' || key === 'body'
 
 /** One display setting as a row of radio chips; each option previews itself. */
-const DisplayGroup = <K extends DisplayKey>({
-  name,
-  theme,
-}: {
-  name: K
-  theme: ThemeId
-}) => {
-  const { display, setDisplay } = useLandingTheme()
+const DisplayGroup = <K extends DisplayKey>({ name }: { name: K }) => {
+  const { theme, display, setDisplay } = useLandingTheme()
   const group = APPEARANCE.display.groups[name]
   const labels: Record<string, string> = group.options
 
@@ -59,8 +37,7 @@ const DisplayGroup = <K extends DisplayKey>({
       const font = value === 'theme' ? THEME_FONTS[theme][name] : value
       return { fontFamily: `var(--landing-font-${font})` }
     }
-    if (name === 'size')
-      return { fontSize: SIZE_PREVIEW[value as DisplaySettings['size']] }
+    if (name === 'size') return { fontSize: SIZES[value] }
     return undefined
   }
 
@@ -88,10 +65,7 @@ const DisplayGroup = <K extends DisplayKey>({
             {name === 'corners' ? (
               <span
                 className="appearance__corner"
-                style={{
-                  borderTopLeftRadius:
-                    CORNER_PREVIEW[value as DisplaySettings['corners']],
-                }}
+                style={{ borderTopLeftRadius: CORNERS[value] }}
                 aria-hidden="true"
               />
             ) : null}
@@ -104,7 +78,7 @@ const DisplayGroup = <K extends DisplayKey>({
 }
 
 const DisplayPanel = () => {
-  const { theme, resetDisplay } = useLandingTheme()
+  const { resetDisplay } = useLandingTheme()
 
   // Collapsed by default, so the popup opens on the themes; each setting row is its own fieldset.
   return (
@@ -120,7 +94,6 @@ const DisplayPanel = () => {
         <DisplayGroup
           key={key}
           name={key}
-          theme={theme}
         />
       ))}
       <div className="appearance__footer">
@@ -145,7 +118,7 @@ const CustomColorsPanel = () => {
     <fieldset className="appearance__custom">
       <legend className="appearance__legend">{APPEARANCE.custom.legend}</legend>
       <div className="appearance__colors">
-        {ROLES.map((role) => (
+        {CUSTOM_ROLES.map((role) => (
           <label
             key={role}
             className="appearance__color">
@@ -196,8 +169,12 @@ type AppearanceDialogProps = {
  * The Appearance dialog: preset themes, a custom three-colour palette, and text and layout settings. Loaded on first open, so
  * it mounts already open and Mantine's own focus return never sees the opener; `onClosed` covers it.
  */
-const AppearanceDialog = ({ opened, onClose, onClosed }: AppearanceDialogProps) => {
-  const fullScreen = useMediaQuery('(max-width: 480px)')
+export const AppearanceDialog = ({
+  opened,
+  onClose,
+  onClosed,
+}: AppearanceDialogProps) => {
+  const fullScreen = useMedia(DIALOG_FULL_SCREEN_QUERY)
   const { theme, custom, setTheme } = useLandingTheme()
 
   return (
@@ -207,10 +184,10 @@ const AppearanceDialog = ({ opened, onClose, onClosed }: AppearanceDialogProps) 
       onExitTransitionEnd={onClosed}
       returnFocus={false}
       title={APPEARANCE.title}
-      size="lg"
+      size={APPEARANCE_MODAL.size}
       centered
       fullScreen={fullScreen}
-      overlayProps={{ backgroundOpacity: 0.4 }}
+      overlayProps={APPEARANCE_MODAL.overlay}
       closeButtonProps={{ 'aria-label': APPEARANCE.close }}
       classNames={{
         content: 'appearance',
@@ -251,5 +228,3 @@ const AppearanceDialog = ({ opened, onClose, onClosed }: AppearanceDialogProps) 
     </Modal>
   )
 }
-
-export default AppearanceDialog

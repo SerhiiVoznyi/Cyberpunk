@@ -1,6 +1,7 @@
 import './tag-filter.sass'
 
 import type { TagEntry } from '@/shared/posts'
+import { BLOG } from '@landing/content/blog'
 
 type TagFilterProps = {
   tags: readonly TagEntry[]
@@ -12,14 +13,14 @@ type TagFilterProps = {
 export const TagFilter = ({ tags, selected, onSelect }: TagFilterProps) => (
   <ul
     className="tag-filter"
-    aria-label="Filter by tag">
+    aria-label={BLOG.filter.label}>
     <li>
       <button
         type="button"
         className="tag-filter__chip"
         aria-pressed={selected === null}
         onClick={() => onSelect(null)}>
-        All
+        {BLOG.filter.all}
       </button>
     </li>
     {tags.map((tag) => (
@@ -33,7 +34,7 @@ export const TagFilter = ({ tags, selected, onSelect }: TagFilterProps) => (
           <span className="tag-filter__count">
             <span className="visually-hidden">, </span>
             {tag.count}
-            <span className="visually-hidden"> {tag.count === 1 ? 'post' : 'posts'}</span>
+            <span className="visually-hidden"> {BLOG.filter.count(tag.count)}</span>
           </span>
         </button>
       </li>

@@ -1,3 +1,5 @@
+import { PALETTE_RULES as RULES } from '@landing/constants/theme'
+
 import type { ColorScheme, CustomColors } from './themes'
 
 /**
@@ -18,33 +20,6 @@ export type DerivedPalette = {
 
 type Rgb = readonly [number, number, number]
 
-const AA = 4.5
-const WHITE = '#ffffff'
-const BLACK = '#000000'
-const NEAR_WHITE = '#f8fafc'
-const NEAR_BLACK = '#0f172a'
-
-/** Every token the custom theme sets inline; the presets set the same names in variables.sass. */
-export const THEME_TOKEN_NAMES = [
-  '--landing-color-bg',
-  '--landing-color-surface',
-  '--landing-color-surface-muted',
-  '--landing-color-text',
-  '--landing-color-text-muted',
-  '--landing-color-border',
-  '--landing-color-accent',
-  '--landing-color-accent-hover',
-  '--landing-color-on-accent',
-  '--landing-color-focus',
-  '--landing-color-success',
-  '--landing-color-band',
-  '--landing-color-on-band',
-  '--landing-color-band-muted',
-  '--landing-color-band-accent',
-  '--landing-color-band-border',
-  '--landing-shadow',
-] as const
-
 export const isHexColor = (value: unknown): value is string =>
   typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
 
@@ -53,16 +28,14 @@ const toRgb = (hex: string): Rgb => {
   return [(value >> 16) & 255, (value >> 8) & 255, value & 255]
 }
 
-const toHex = (rgb: Rgb) =>
+const toHex = (rgb: readonly number[]) =>
   `#${rgb.map((channel) => Math.round(channel).toString(16).padStart(2, '0')).join('')}`
 
 /** Mixes `from` toward `to` by `amount` (0 to 1) in sRGB. */
-export const mix = (from: string, to: string, amount: number) => {
+const mix = (from: string, to: string, amount: number) => {
   const a = toRgb(from)
   const b = toRgb(to)
-  return toHex(
-    [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * amount) as [number, number, number],
-  )
+  return toHex(a.map((channel, i) => channel + (b[i] - channel) * amount))
 }
 
 const luminance = (hex: string) => {
@@ -73,7 +46,7 @@ const luminance = (hex: string) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
-export const contrast = (a: string, b: string) => {
+const contrast = (a: string, b: string) => {
   const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x)
   return (light + 0.05) / (dark + 0.05)
 }
@@ -95,10 +68,11 @@ const ensureContrast = (
   backgrounds: readonly string[],
   toward: string,
 ) => {
-  if (worstContrast(color, backgrounds) >= AA) return { color, adjusted: false }
-  for (let step = 1; step <= 20; step += 1) {
-    const candidate = mix(color, toward, step / 20)
-    if (worstContrast(candidate, backgrounds) >= AA)
+  if (worstContrast(color, backgrounds) >= RULES.minContrast)
+    return { color, adjusted: false }
+  for (let step = 1; step <= RULES.contrastSteps; step += 1) {
+    const candidate = mix(color, toward, step / RULES.contrastSteps)
+    if (worstContrast(candidate, backgrounds) >= RULES.minContrast)
       return { color: candidate, adjusted: true }
   }
   return { color: toward, adjusted: true }
@@ -106,22 +80,27 @@ const ensureContrast = (
 
 /** The tone that reads on `backgrounds`: near-white or near-black, else pure white or black. */
 const readableText = (backgrounds: readonly string[]) => {
-  const near = bestOf([NEAR_WHITE, NEAR_BLACK], backgrounds)
-  return worstContrast(near, backgrounds) >= AA
+  const near = bestOf([RULES.nearWhite, RULES.nearBlack], backgrounds)
+  return worstContrast(near, backgrounds) >= RULES.minContrast
     ? near
-    : bestOf([WHITE, BLACK], backgrounds)
+    : bestOf([RULES.white, RULES.black], backgrounds)
 }
 
 /** Surfaces tint toward the text colour, unless that would cost the text its contrast. */
 const surfacesFor = (background: string, text: string, scheme: ColorScheme) => {
-  const away = luminance(text) > 0.5 ? BLACK : WHITE
+  const away = luminance(text) > RULES.lightText ? RULES.black : RULES.white
   const tint = (amount: number) => {
     const toward = mix(background, text, amount)
-    return contrast(text, toward) >= AA ? toward : mix(background, away, amount * 2)
+    return contrast(text, toward) >= RULES.minContrast
+      ? toward
+      : mix(background, away, amount * 2)
   }
   return scheme === 'light'
-    ? { surface: mix(background, WHITE, 0.7), surfaceMuted: tint(0.06) }
-    : { surface: tint(0.08), surfaceMuted: tint(0.04) }
+    ? {
+        surface: mix(background, RULES.white, RULES.surface.light),
+        surfaceMuted: tint(RULES.surfaceMuted.light),
+      }
+    : { surface: tint(RULES.surface.dark), surfaceMuted: tint(RULES.surfaceMuted.dark) }
 }
 
 export const derivePalette = ({
@@ -131,12 +110,14 @@ export const derivePalette = ({
 }: CustomColors): DerivedPalette => {
   const adjustments: Adjustment[] = []
   const scheme: ColorScheme =
-    contrast(background, WHITE) >= contrast(background, BLACK) ? 'dark' : 'light'
+    contrast(background, RULES.white) >= contrast(background, RULES.black)
+      ? 'dark'
+      : 'light'
 
   let text = readableText([background])
   let { surface, surfaceMuted } = surfacesFor(background, text, scheme)
-  if (worstContrast(text, [background, surface, surfaceMuted]) < AA) {
-    text = bestOf([WHITE, BLACK], [background, surface, surfaceMuted])
+  if (worstContrast(text, [background, surface, surfaceMuted]) < RULES.minContrast) {
+    text = bestOf([RULES.white, RULES.black], [background, surface, surfaceMuted])
     const surfaces = surfacesFor(background, text, scheme)
     surface = surfaces.surface
     surfaceMuted = surfaces.surfaceMuted
@@ -145,22 +126,22 @@ export const derivePalette = ({
   const pageBackgrounds = [background, surface, surfaceMuted]
 
   const textMuted = ensureContrast(
-    mix(text, background, 0.3),
+    mix(text, background, RULES.textMuted),
     pageBackgrounds,
     text,
   ).color
-  const border = mix(background, text, scheme === 'light' ? 0.14 : 0.18)
+  const border = mix(background, text, RULES.border[scheme])
 
   const link = ensureContrast(primary, pageBackgrounds, text)
   if (link.adjusted) adjustments.push('primary')
   const linkHover = ensureContrast(
-    mix(link.color, text, 0.25),
+    mix(link.color, text, RULES.linkHover),
     pageBackgrounds,
     text,
   ).color
-  const onAccent = bestOf([WHITE, NEAR_BLACK], [link.color, linkHover])
+  const onAccent = bestOf([RULES.white, RULES.nearBlack], [link.color, linkHover])
 
-  const band = mix(accent, BLACK, scheme === 'light' ? 0.72 : 0.78)
+  const band = mix(accent, RULES.black, RULES.band[scheme])
   const onBand = readableText([band])
   const bandAccent = ensureContrast(accent, [band], onBand)
   if (bandAccent.adjusted) adjustments.push('accent')
@@ -179,20 +160,17 @@ export const derivePalette = ({
       '--landing-color-accent-hover': linkHover,
       '--landing-color-on-accent': onAccent,
       '--landing-color-focus': link.color,
-      '--landing-color-success': scheme === 'light' ? '#16a34a' : '#22c55e',
+      '--landing-color-success': RULES.success[scheme],
       '--landing-color-band': band,
       '--landing-color-on-band': onBand,
       '--landing-color-band-muted': ensureContrast(
-        mix(onBand, band, 0.25),
+        mix(onBand, band, RULES.bandMuted),
         [band],
         onBand,
       ).color,
       '--landing-color-band-accent': bandAccent.color,
-      '--landing-color-band-border': mix(band, onBand, 0.16),
-      '--landing-shadow':
-        scheme === 'light'
-          ? '0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px rgb(15 23 42 / 0.06)'
-          : '0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25)',
+      '--landing-color-band-border': mix(band, onBand, RULES.bandBorder),
+      '--landing-shadow': RULES.shadow[scheme],
     },
   }
 }

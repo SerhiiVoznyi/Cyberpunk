@@ -15,32 +15,25 @@ import './styles/base.sass'
 
 import { preload } from 'react-dom'
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
-import { createTheme, MantineProvider } from '@mantine/core'
+import { MantineProvider } from '@mantine/core'
 
-import { ScrollToTop } from './components/scroll-to-top/scroll-to-top'
-import { LandingThemeProvider } from './lib/theme/theme-provider'
-import { BlogPage } from './pages/blog/blog'
-import { HomePage } from './pages/home/home'
-import { NotFoundPage } from './pages/not-found/not-found'
-import { PostPage } from './pages/post/post'
-
-const FONT_LATIN =
-  '/assets/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-wght-normal.woff2'
-
-const theme = createTheme({
-  // The theme and the visitor's display settings choose the fonts (styles/variables.sass).
-  fontFamily: 'var(--landing-font-body)',
-  headings: { fontFamily: 'var(--landing-font-heading)' },
-  primaryColor: 'cyan',
-  defaultRadius: 'md',
-})
+import { blogPostPath } from '@/shared/constants/routes'
+import { ScrollToTop } from '@landing/components/scroll-to-top/scroll-to-top'
+import { FONT_LATIN } from '@landing/constants/assets'
+import { ROUTES } from '@landing/constants/routes'
+import { MANTINE_THEME } from '@landing/constants/ui'
+import { LandingThemeProvider } from '@landing/lib/theme/theme-provider'
+import { BlogPage } from '@landing/pages/blog/blog'
+import { HomePage } from '@landing/pages/home/home'
+import { NotFoundPage } from '@landing/pages/not-found/not-found'
+import { PostPage } from '@landing/pages/post/post'
 
 // Links to the artbook's old Read mode (`/blog/:slug/read`) open the plain landing post instead.
 const ReadModeRedirect = () => {
   const { slug = '' } = useParams()
   return (
     <Navigate
-      to={`/blog/${encodeURIComponent(slug)}`}
+      to={blogPostPath(slug)}
       replace
     />
   )
@@ -51,30 +44,30 @@ export const LandingApp = () => {
 
   return (
     <MantineProvider
-      theme={theme}
+      theme={MANTINE_THEME}
       defaultColorScheme="auto">
       <LandingThemeProvider>
         <BrowserRouter>
           <ScrollToTop />
           <Routes>
             <Route
-              path="/"
+              path={ROUTES.home}
               element={<HomePage />}
             />
             <Route
-              path="/blog"
+              path={ROUTES.blog}
               element={<BlogPage />}
             />
             <Route
-              path="/blog/:slug"
+              path={ROUTES.post}
               element={<PostPage />}
             />
             <Route
-              path="/blog/:slug/read"
+              path={ROUTES.readMode}
               element={<ReadModeRedirect />}
             />
             <Route
-              path="*"
+              path={ROUTES.notFound}
               element={<NotFoundPage />}
             />
           </Routes>

@@ -1,10 +1,16 @@
 import './home-approach.sass'
 
-import { type CSSProperties, useRef } from 'react'
+import { useRef } from 'react'
 
-import { APPROACH, SECTIONS } from '@landing/content/home'
+import { SceneImage } from '@landing/components/scene-image/scene-image'
+import { SCENE_SIZES } from '@landing/constants/assets'
+import { SECTIONS } from '@landing/constants/routes'
+import { APPROACH } from '@landing/content/home'
+import { stepNumber } from '@landing/lib/format/format'
+import { stagger } from '@landing/lib/motion/stagger'
 import { useEntrance } from '@landing/lib/motion/use-entrance'
 
+import { HomeSection } from './home-section'
 import { SectionHead } from './section-head'
 
 /**
@@ -16,10 +22,9 @@ export const HomeApproach = () => {
   const entrance = useEntrance(steps)
 
   return (
-    <section
+    <HomeSection
       id={SECTIONS.approach}
-      className="approach landing-section"
-      aria-labelledby={`${SECTIONS.approach}-title`}>
+      className="approach">
       <div className="landing-column landing-column--max">
         <SectionHead
           id={SECTIONS.approach}
@@ -35,25 +40,19 @@ export const HomeApproach = () => {
             <li
               key={step.id}
               className="approach__step"
-              style={{ '--i': index } as CSSProperties}>
+              style={stagger(index)}>
               <span
                 className="approach__number"
                 aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
+                {stepNumber(index)}
               </span>
               <div className="approach__card">
                 <div
                   className="approach__art"
                   aria-hidden="true">
-                  <img
-                    src={step.art.src}
-                    srcSet={step.art.srcSet}
-                    sizes={APPROACH.artSizes}
-                    alt=""
-                    width={step.art.width}
-                    height={step.art.height}
-                    loading="lazy"
-                    decoding="async"
+                  <SceneImage
+                    art={step.art}
+                    sizes={SCENE_SIZES.approach}
                   />
                 </div>
                 <div className="approach__content">
@@ -69,6 +68,6 @@ export const HomeApproach = () => {
           ))}
         </ol>
       </div>
-    </section>
+    </HomeSection>
   )
 }

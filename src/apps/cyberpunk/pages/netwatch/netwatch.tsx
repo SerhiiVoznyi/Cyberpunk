@@ -1,29 +1,42 @@
 import './netwatch.sass'
+import './netwatch.mobile.sass'
 
-import type { CSSVars } from '@cyberpunk/lib/cx'
-import { Plate, SheetScene } from '@cyberpunk/lib/sheet-stack'
+import { Spread } from '@cyberpunk/components'
+import { PLATES } from '@cyberpunk/constants/assets'
+import { DEPTH } from '@cyberpunk/constants/depth'
+import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 
 import { NetwatchSurveillance, NetwatchWarning } from './netwatch-sections'
 
-export const NetwatchPage = () => (
-  <SheetScene
-    kind="art"
-    className="netwatch">
+const layers = (glitch: boolean) => (
+  <>
     <Plate
-      src="/assets/art/blackwall-wall.webp"
-      depth={3}
-      glitch
+      src={PLATES.blackwall}
+      depth={DEPTH.backdrop}
+      glitch={glitch}
       className="netwatch__plate"
     />
-    <div
-      className="layer netwatch__surveil-layer"
-      style={{ '--layer-depth': 1.5 } as CSSVars}>
+    <Layer
+      depth={DEPTH.surveillance}
+      className="netwatch__surveil-layer">
       <NetwatchSurveillance />
-    </div>
-    <div
-      className="netwatch__panel layer"
-      style={{ '--layer-depth': 0 } as CSSVars}>
-      <NetwatchWarning />
-    </div>
-  </SheetScene>
+    </Layer>
+  </>
+)
+
+const panel = (
+  <Layer
+    depth={DEPTH.panel}
+    className="netwatch__panel">
+    <NetwatchWarning />
+  </Layer>
+)
+
+export const NetwatchPage = () => (
+  <Spread
+    kind="art"
+    block="netwatch"
+    desktop={{ overlay: null, layers: layers(true), title: panel }}
+    phone={{ layers: layers(false), title: panel }}
+  />
 )

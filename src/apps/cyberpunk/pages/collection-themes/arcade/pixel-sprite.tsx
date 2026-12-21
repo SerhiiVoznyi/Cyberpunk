@@ -1,32 +1,5 @@
-import { cx } from '@cyberpunk/lib/cx'
-
-/** Pixel art as rows of `#` (lit) and `.` (empty); drawn in `currentColor`. */
-const SPRITES = {
-  invader: [
-    '..#.....#..',
-    '...#...#...',
-    '..#######..',
-    '.##.###.##.',
-    '###########',
-    '#.#######.#',
-    '#.#.....#.#',
-    '...##.##...',
-  ],
-  ghost: [
-    '...####...',
-    '.########.',
-    '##..##..##',
-    '##..##..##',
-    '##########',
-    '##########',
-    '##########',
-    '#.##..##.#',
-  ],
-  heart: ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'],
-  coin: ['..###..', '.#...#.', '#..#..#', '#..#..#', '#..#..#', '.#...#.', '..###..'],
-} as const
-
-export type SpriteName = keyof typeof SPRITES
+import { cx } from '@/shared/dom/style'
+import { type SpriteName, SPRITES } from '@cyberpunk/constants/collections'
 
 /** A decorative pixel sprite; the caller hides it from assistive tech with its wrapper. */
 export const PixelSprite = ({

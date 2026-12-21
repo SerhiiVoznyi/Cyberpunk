@@ -1,7 +1,6 @@
-import { cssVars } from '@/shared/style/css'
-
 import { useRef } from 'react'
 
+import { cssVars } from '@/shared/dom/style'
 import { ICONS } from '@landing/components/icons/icon-registry'
 import { HERO } from '@landing/content/home'
 import { imageSet } from '@landing/lib/media/scene-art'

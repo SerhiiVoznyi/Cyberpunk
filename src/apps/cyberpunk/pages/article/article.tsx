@@ -1,108 +1,164 @@
 import './article.sass'
+import './article.mobile.sass'
 
 import { Suspense, use } from 'react'
 import { useHref, useParams } from 'react-router-dom'
 
-import { BackToMap, CyanPill, DisplayTitle } from '@cyberpunk/components'
+import { CyanPill, DisplayTitle, MobileHeader, Spread } from '@cyberpunk/components'
+import { PLATES } from '@cyberpunk/constants/assets'
+import { DEPTH } from '@cyberpunk/constants/depth'
 import { readModePath } from '@cyberpunk/content/spreads'
-import type { CSSVars } from '@cyberpunk/lib/cx'
+import { useReader } from '@cyberpunk/lib/reader'
+import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 import {
-  Plate,
-  Sheet,
-  SheetScene,
-  SheetStack,
-  SheetStackProvider,
-} from '@cyberpunk/lib/sheet-stack'
-import { fetchPost, formatPostDate, getJournalManifest } from '@cyberpunk/services'
+  fetchPost,
+  formatPostDate,
+  formatReadingTime,
+  getJournalManifest,
+} from '@cyberpunk/services'
 
 import { SignalLostPage } from '../signal-lost/signal-lost'
 import { ArticleEntry, ArticleMetadata, ArticleRelated } from './article-sections'
-import { ARTICLE_ORDER, ARTICLE_SHEETS } from './article-sheets'
+import { ARTICLE_SHEETS } from './article-sheets'
 
-const ArticleLoading = () => (
-  <SheetScene
-    kind="split"
-    className="article"
-    overlay={<BackToMap className="spread-back" />}>
+/** The entry's art: a side plate on desktop, a dimmed backdrop on phones. */
+const articlePlate = (src: string, desktop: 'glitch' | 'dim') => ({
+  desktop: (
     <Plate
-      src="/assets/art/city-plate-night.webp"
-      depth={2}
+      src={src}
+      depth={DEPTH.sidePlate}
       region="right"
+      glitch={desktop === 'glitch'}
+      tone={desktop === 'dim' ? 'dim' : undefined}
+    />
+  ),
+  phone: (
+    <Plate
+      src={src}
+      depth={DEPTH.backdrop}
       tone="dim"
     />
-    <div
-      className="article__title layer"
-      style={{ '--layer-depth': 1 } as CSSVars}>
-      <p className="spread-kicker">Journal entry // decrypting shard</p>
-      <DisplayTitle
-        lines={['Loading entry']}
-        size="md"
-        spreadHeading
-      />
-    </div>
-  </SheetScene>
-)
+  ),
+})
+
+const ArticleLoading = () => {
+  const plate = articlePlate(PLATES.night, 'dim')
+  return (
+    <Spread
+      kind="split"
+      block="article"
+      desktop={{
+        layers: plate.desktop,
+        title: (
+          <Layer
+            depth={DEPTH.title}
+            className="article__title">
+            <p className="spread-kicker">Journal entry // decrypting shard</p>
+            <DisplayTitle
+              lines={['Loading entry']}
+              size="md"
+              spreadHeading
+            />
+          </Layer>
+        ),
+      }}
+      phone={{
+        layers: plate.phone,
+        title: (
+          <MobileHeader
+            lines={['Loading entry']}
+            clamp={2}
+          />
+        ),
+      }}
+    />
+  )
+}
 
 const ArticleContent = ({ slug }: { slug: string }) => {
   const post = use(fetchPost(slug))
   const readModeHref = useHref(readModePath(slug))
+  const { isPhone } = useReader()
   if (!post) return <SignalLostPage />
 
   const { total } = getJournalManifest()
+  const plate = articlePlate(post.cover ?? PLATES.night, 'glitch')
+  const readMode = (
+    <CyanPill
+      href={readModeHref}
+      newTab
+      icon="la-book-open">
+      Read mode
+    </CyanPill>
+  )
 
   return (
-    <SheetScene
+    <Spread
       kind="split"
-      className="article"
-      overlay={<BackToMap className="spread-back" />}>
-      <SheetStackProvider initialOrder={ARTICLE_ORDER}>
-        <Plate
-          src={post.cover ?? '/assets/art/city-plate-night.webp'}
-          depth={2}
-          region="right"
-          glitch
-        />
-        <div
-          className="article__title layer"
-          style={{ '--layer-depth': 1 } as CSSVars}>
-          <p className="spread-kicker">
-            Journal entry // <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-          </p>
-          <DisplayTitle
-            lines={[post.title]}
-            size="md"
-            spreadHeading
-          />
-          <span className="article__read">
-            <CyanPill
-              href={readModeHref}
-              newTab
-              icon="la-book-open">
-              Read mode
-            </CyanPill>
-          </span>
-        </div>
-        <SheetStack
-          label="Article sheets"
-          region="left">
-          <Sheet
-            {...ARTICLE_SHEETS.entry}
-            teaser={post.summary}
-            aside={<>{post.readingMinutes} min read</>}>
-            <ArticleEntry post={post} />
-          </Sheet>
-          <Sheet {...ARTICLE_SHEETS.metadata}>
-            <ArticleMetadata
-              post={post}
-              total={total}
+      block="article"
+      sheets={{
+        label: 'Article sheets',
+        items: [
+          {
+            meta: { ...ARTICLE_SHEETS.entry, teaser: post.summary },
+            body: (
+              <>
+                {isPhone && (
+                  <div className="article-m__actions">
+                    <p className="article-m__filed">
+                      <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+                      <span aria-hidden="true"> // </span>
+                      {formatReadingTime(post.readingMinutes)}
+                    </p>
+                    {readMode}
+                  </div>
+                )}
+                <ArticleEntry post={post} />
+              </>
+            ),
+            aside: <>{formatReadingTime(post.readingMinutes)}</>,
+          },
+          {
+            meta: ARTICLE_SHEETS.metadata,
+            body: (
+              <ArticleMetadata
+                post={post}
+                total={total}
+              />
+            ),
+          },
+          { meta: ARTICLE_SHEETS.related, body: <ArticleRelated post={post} /> },
+        ],
+      }}
+      desktop={{
+        layers: plate.desktop,
+        title: (
+          <Layer
+            depth={DEPTH.title}
+            className="article__title">
+            <p className="spread-kicker">
+              Journal entry // <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+            </p>
+            <DisplayTitle
+              lines={[post.title]}
+              size="md"
+              spreadHeading
             />
-          </Sheet>
-          <Sheet {...ARTICLE_SHEETS.related}>
-            <ArticleRelated post={post} />
-          </Sheet>
-        </SheetStack>
-      </SheetStackProvider>
-    </SheetScene>
+            <span className="article__read">{readMode}</span>
+          </Layer>
+        ),
+        stack: { region: 'left' },
+      }}
+      phone={{
+        layers: plate.phone,
+        title: (
+          <MobileHeader
+            lines={[post.title]}
+            clamp={2}
+          />
+        ),
+      }}
+    />
   )
 }
 

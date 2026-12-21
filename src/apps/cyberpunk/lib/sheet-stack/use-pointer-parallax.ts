@@ -1,6 +1,8 @@
 import { type RefObject, useEffect } from 'react'
 import { useMediaQuery, useReducedMotion } from '@mantine/hooks'
 
+import { FINE_POINTER_QUERY } from '@/shared/constants/media'
+
 /**
  * Writes the pointer offset (-1..1 from viewport centre) to `--parallax-x` / `--parallax-y` on
  * the node, once per animation frame. Layers turn that into movement in CSS, so pointer motion
@@ -8,7 +10,7 @@ import { useMediaQuery, useReducedMotion } from '@mantine/hooks'
  */
 export const usePointerParallax = (ref: RefObject<HTMLElement | null>) => {
   const reducedMotion = useReducedMotion()
-  const finePointer = useMediaQuery('(pointer: fine)')
+  const finePointer = useMediaQuery(FINE_POINTER_QUERY)
   const enabled = finePointer && !reducedMotion
 
   useEffect(() => {

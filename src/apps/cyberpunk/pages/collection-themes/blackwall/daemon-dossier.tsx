@@ -1,36 +1,27 @@
-import { TagChips } from '@cyberpunk/components'
+import { CODENAME_EXTENSION, RAM_SLOTS } from '@cyberpunk/constants/collections'
 import { formatPostDate } from '@cyberpunk/services'
 
 import type { ThemeItemProps } from '../collection-theme'
+import { ItemChipRows, ItemSections } from '../item-parts'
 import { codenameOf, spreadPosition } from '../theme-helpers'
-import { daemonState, RAM_SLOTS, ramCost } from './daemon'
+import { daemonState, ramCost } from './daemon'
 import { RamBar } from './daemon-list'
+
+const EXTENSION = CODENAME_EXTENSION.blackwall
 
 /** The daemon's readme: what it does, one `// SECTION` block per part. */
 export const DaemonReadme = ({ item }: ThemeItemProps) => (
   <div className="dossier">
     <p className="dossier__boot">
-      <span aria-hidden="true">&gt; </span>cat {codenameOf(item, 'dmn').toLowerCase()}
+      <span aria-hidden="true">&gt; </span>cat {codenameOf(item, EXTENSION).toLowerCase()}
       /README
     </p>
     <p className="sheet-text sheet-text--lead">{item.summary}</p>
-    {item.sections.map((section) => (
-      <section
-        key={section.title}
-        className="dossier__section">
-        <h3 className="dossier__heading">
-          <span aria-hidden="true">// </span>
-          {section.title}
-        </h3>
-        {section.paragraphs.map((paragraph) => (
-          <p
-            key={paragraph}
-            className="sheet-text">
-            {paragraph}
-          </p>
-        ))}
-      </section>
-    ))}
+    <ItemSections
+      item={item}
+      block="dossier"
+      prefix="// "
+    />
   </div>
 )
 
@@ -42,7 +33,7 @@ export const DaemonSignature = ({ item, spread }: ThemeItemProps) => {
     <div className="dossier">
       <dl className="dossier__rows">
         <dt>Daemon</dt>
-        <dd className="dossier__mono">{codenameOf(item, 'dmn')}</dd>
+        <dd className="dossier__mono">{codenameOf(item, EXTENSION)}</dd>
         <dt>State</dt>
         <dd>
           <span className="daemon__state">{daemonState(item.status)}</span>
@@ -60,22 +51,11 @@ export const DaemonSignature = ({ item, spread }: ThemeItemProps) => {
         </dd>
         <dt>Spread</dt>
         <dd>{spreadPosition(spread)}</dd>
-        {item.stack.length > 0 && (
-          <>
-            <dt>Runtime</dt>
-            <dd>
-              <TagChips items={item.stack} />
-            </dd>
-          </>
-        )}
-        {item.tags.length > 0 && (
-          <>
-            <dt>Tags</dt>
-            <dd>
-              <TagChips items={item.tags} />
-            </dd>
-          </>
-        )}
+        <ItemChipRows
+          item={item}
+          stackLabel="Runtime"
+          tagsLabel="Tags"
+        />
       </dl>
       {item.links.length > 0 && (
         <ul className="dossier__links">

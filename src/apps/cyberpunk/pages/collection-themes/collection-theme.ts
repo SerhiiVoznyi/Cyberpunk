@@ -6,17 +6,15 @@ import type { SheetMeta } from '@cyberpunk/lib/sheet-stack'
 
 import type { ItemPlayer } from '../collection-item/collection-item-sheets'
 
-/** `decorated={false}` drops heavy decoration, for layouts that spend no space on it. */
-export type ThemeListProps = { shelf: Shelf; spread: SpreadMeta; decorated?: boolean }
+export type ThemeListProps = { shelf: Shelf; spread: SpreadMeta }
 
 export type ThemeItemProps = {
   item: CollectionItem
   spread: SpreadMeta
   player: ItemPlayer | null
-  decorated?: boolean
 }
 
-export type ThemeSheet = 'index' | 'about' | 'play' | 'overview' | 'details'
+type ThemeSheet = 'index' | 'about' | 'play' | 'overview' | 'details'
 
 /** How a theme dresses a sheet: its title and teaser, plus the treatment its styles hook onto. */
 export type SheetLook = Pick<SheetMeta, 'title' | 'teaser' | 'treatment' | 'edge'>
@@ -29,7 +27,7 @@ export type CollectionTheme = {
   /** How the chapter's art plate is toned: full colour, or dimmed behind busier effects. */
   plateTone: 'color' | 'dim'
   /** An `aria-hidden` effect layer between the plate and the sheets. */
-  Backdrop: ComponentType<{ decorated?: boolean }>
+  Backdrop: ComponentType
   Index: ComponentType<ThemeListProps>
   Overview: ComponentType<ThemeItemProps>
   Details: ComponentType<ThemeItemProps>

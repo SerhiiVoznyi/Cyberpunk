@@ -3,7 +3,8 @@ import './cyan-pill.sass'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
-import { cx } from '@cyberpunk/lib/cx'
+import { cx } from '@/shared/dom/style'
+import { isExternalUrl } from '@/shared/format/url'
 
 type CyanPillProps = {
   children: ReactNode
@@ -47,7 +48,7 @@ export const CyanPill = ({
   }
 
   if (target.href !== undefined) {
-    const newTab = target.newTab ?? /^https?:\/\//.test(target.href)
+    const newTab = target.newTab ?? isExternalUrl(target.href)
     return (
       <a
         href={target.href}

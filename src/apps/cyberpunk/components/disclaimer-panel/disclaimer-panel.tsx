@@ -1,38 +1,17 @@
 import './disclaimer-panel.sass'
 
-import { type KeyboardEvent, type MouseEvent, useId, useRef, useState } from 'react'
+import { useId } from 'react'
 
 import { DISCLAIMER } from '@cyberpunk/content/disclaimer'
 
 import { DisplayTitle } from '../display-title/display-title'
 import { HazardRule } from '../hazard-rule/hazard-rule'
 import { HudButton } from '../hud-button/hud-button'
+import { useModalDialog } from '../modal-dialog/use-modal-dialog'
 
 export const DisclaimerPanel = () => {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  const [isOpen, setIsOpen] = useState(false)
+  const { isOpen, open, close, dialogProps } = useModalDialog()
   const titleId = useId()
-
-  const open = () => {
-    dialogRef.current?.showModal()
-    setIsOpen(true)
-  }
-
-  const close = () => dialogRef.current?.close()
-
-  // The dialog box is fully covered by its body, so a click that targets the dialog itself landed on the backdrop.
-  const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
-    if (event.target === event.currentTarget) close()
-  }
-
-  // Keeps reader hotkeys (arrows turn pages, Escape opens the map) from firing behind the modal.
-  const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
-    event.stopPropagation()
-    if (event.key === 'Escape') {
-      event.preventDefault()
-      close()
-    }
-  }
 
   return (
     <>
@@ -51,12 +30,9 @@ export const DisclaimerPanel = () => {
         </button>
       </div>
       <dialog
-        ref={dialogRef}
+        {...dialogProps}
         className="disclaimer-panel"
-        aria-labelledby={titleId}
-        onClick={handleClick}
-        onKeyDown={handleKeyDown}
-        onClose={() => setIsOpen(false)}>
+        aria-labelledby={titleId}>
         <div className="disclaimer-panel__body">
           <header className="disclaimer-panel__header">
             <p className="disclaimer-panel__kicker">{DISCLAIMER.kicker}</p>

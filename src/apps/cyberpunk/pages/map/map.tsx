@@ -1,83 +1,93 @@
 import './map.sass'
+import './map.mobile.sass'
 
-import { DisplayTitle, HazardRule } from '@cyberpunk/components'
+import { DisplayTitle, HazardRule, MobileHeader, Spread } from '@cyberpunk/components'
+import { PLATES } from '@cyberpunk/constants/assets'
+import { DEPTH } from '@cyberpunk/constants/depth'
 import { PROFILE } from '@cyberpunk/content/profile'
-import {
-  CHAPTERS,
-  formatSpreadNumber,
-  type SpreadMeta,
-  SPREADS,
-} from '@cyberpunk/content/spreads'
-import { type CSSVars } from '@cyberpunk/lib/cx'
-import {
-  Plate,
-  Sheet,
-  SheetScene,
-  SheetStack,
-  SheetStackProvider,
-} from '@cyberpunk/lib/sheet-stack'
+import { CHAPTERS, formatSpreadNumber, SPREADS } from '@cyberpunk/content/spreads'
+import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 
 import { BRIEFINGS } from '../briefings'
 import { MapBackdrop } from './map-backdrop'
 import { ChapterBriefing } from './map-sections'
 import { SkillTree } from './skill-tree'
 
-const spreadNumber = (chapter: SpreadMeta) =>
-  formatSpreadNumber(SPREADS.findIndex((spread) => spread.id === chapter.id))
+const PLATE_FOCUS = 'right center'
+
+// One briefing sheet per chapter; the board on desktop promotes the chapter it is aimed at.
+const briefings = () =>
+  CHAPTERS.map((chapter, index) => ({
+  meta: {
+    id: chapter.id,
+    index: index + 1,
+    title: chapter.label,
+    teaser: chapter.teaser,
+    treatment: 'ink' as const,
+    edge: 'notched' as const,
+  },
+  body: <ChapterBriefing chapter={chapter}>{BRIEFINGS[chapter.id]?.()}</ChapterBriefing>,
+  aside: <>Spread {formatSpreadNumber(SPREADS.indexOf(chapter))}</>,
+}))
 
 export const MapPage = () => (
-  <SheetScene
+  <Spread
     kind="map"
-    className="map">
-    <SheetStackProvider initialOrder={CHAPTERS.map((chapter) => chapter.id)}>
-      <Plate
-        src="/assets/art/map-netrunner.webp"
-        focus="right center"
-        depth={3}
-        glitch
-        className="map__plate">
-        <MapBackdrop />
-        <span
-          className="map__shade"
-          aria-hidden="true"
+    block="map"
+    sheets={{ label: 'Chapter briefings', items: briefings() }}
+    desktop={{
+      overlay: null,
+      layers: (
+        <Plate
+          src={PLATES.map}
+          focus={PLATE_FOCUS}
+          depth={DEPTH.backdrop}
+          glitch
+          className="map__plate">
+          <MapBackdrop />
+          <span
+            className="map__shade"
+            aria-hidden="true"
+          />
+          <SkillTree />
+        </Plate>
+      ),
+      title: (
+        <Layer
+          depth={DEPTH.title}
+          className="map__title">
+          <p className="spread-kicker">Night file // {PROFILE.location}</p>
+          <DisplayTitle
+            lines={[PROFILE.firstName, PROFILE.lastName]}
+            size="lg"
+            spreadHeading
+          />
+          <HazardRule className="map__rule" />
+          <p className="map__role">
+            {PROFILE.role}
+            <br />
+            {PROFILE.title}
+          </p>
+        </Layer>
+      ),
+      stack: { region: 'map' },
+    }}
+    // The website map lives in the navigation drawer on phones, so the board is not drawn here.
+    phone={{
+      layers: (
+        <Plate
+          src={PLATES.map}
+          focus={PLATE_FOCUS}
+          depth={DEPTH.backdrop}
+          tone="dim"
         />
-        <SkillTree />
-      </Plate>
-      <div
-        className="map__title layer"
-        style={{ '--layer-depth': 1 } as CSSVars}>
-        <p className="spread-kicker">Night file // {PROFILE.location}</p>
-        <DisplayTitle
-          lines={[PROFILE.firstName, PROFILE.lastName]}
-          size="lg"
-          spreadHeading
+      ),
+      title: (
+        <MobileHeader
+          lines={[PROFILE.name]}
+          kicker={PROFILE.role}
         />
-        <HazardRule className="map__rule" />
-        <p className="map__role">
-          {PROFILE.role}
-          <br />
-          {PROFILE.title}
-        </p>
-      </div>
-      <SheetStack
-        label="Chapter briefings"
-        region="map">
-        {CHAPTERS.map((chapter, index) => (
-          <Sheet
-            key={chapter.id}
-            id={chapter.id}
-            index={index + 1}
-            title={chapter.label}
-            teaser={chapter.teaser}
-            treatment="ink"
-            edge="notched"
-            aside={<>Spread {spreadNumber(chapter)}</>}>
-            <ChapterBriefing chapter={chapter}>
-              {BRIEFINGS[chapter.id]?.()}
-            </ChapterBriefing>
-          </Sheet>
-        ))}
-      </SheetStack>
-    </SheetStackProvider>
-  </SheetScene>
+      ),
+    }}
+  />
 )

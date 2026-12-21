@@ -1,62 +1,35 @@
 import './nav-drawer.sass'
 
-import {
-  type KeyboardEvent,
-  type MouseEvent,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useEffect, useId } from 'react'
+import { useLocation } from 'react-router-dom'
 
-import { PROFILE } from '@cyberpunk/content/profile'
+import { CHROME } from '@cyberpunk/content/chrome'
 import { useSoundtrack } from '@cyberpunk/lib/audio'
 import { useSpreadNavigation } from '@cyberpunk/lib/reader'
 
-import { DisplayTitle } from '../display-title/display-title'
 import { FxToggle } from '../fx-toggle/fx-toggle'
-import { HudButton, HudLink } from '../hud-button/hud-button'
+import { HudButton } from '../hud-button/hud-button'
+import { MainSiteLink } from '../main-site-link/main-site-link'
+import { useModalDialog } from '../modal-dialog/use-modal-dialog'
+import { Wordmark } from '../wordmark/wordmark'
 import { SiteMapList } from './site-map-list'
 import { SoundtrackControls } from './soundtrack-controls'
 import { SpreadCounter } from './spread-counter'
 
 /** Phone chrome: the top bar, spread pagination, soundtrack and website map in one left drawer. */
 export const NavDrawer = () => {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  const [isOpen, setIsOpen] = useState(false)
+  // A link to the spread already on screen changes no path, so links close the drawer too.
+  const { isOpen, open, close, dialogProps } = useModalDialog({ closeOnLink: true })
+  const { ref } = dialogProps
   const titleId = useId()
   const { pathname } = useLocation()
   const { spread } = useSpreadNavigation()
   const { isHinting } = useSoundtrack()
 
-  const open = () => {
-    dialogRef.current?.showModal()
-    setIsOpen(true)
-  }
-
-  const close = () => dialogRef.current?.close()
-
   // Any navigation, from a link, the counter or Back, lands on a new spread with the drawer shut.
   useEffect(() => {
-    dialogRef.current?.close()
-  }, [pathname])
-
-  // A click on the dialog itself landed on the backdrop; a link to the spread already on screen
-  // changes no path, so it closes the drawer here.
-  const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
-    const target = event.target as Element
-    if (target === event.currentTarget || target.closest('a[href]')) close()
-  }
-
-  // Keeps reader hotkeys (arrows turn pages, Escape opens the map) from firing behind the modal.
-  const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
-    event.stopPropagation()
-    if (event.key === 'Escape') {
-      event.preventDefault()
-      close()
-    }
-  }
+    ref.current?.close()
+  }, [pathname, ref])
 
   return (
     <>
@@ -71,31 +44,17 @@ export const NavDrawer = () => {
         />
       </div>
       <dialog
-        ref={dialogRef}
+        {...dialogProps}
         className="nav-drawer"
-        aria-labelledby={titleId}
-        onClick={handleClick}
-        onKeyDown={handleKeyDown}
-        onClose={() => setIsOpen(false)}>
+        aria-labelledby={titleId}>
         <div className="nav-drawer__body">
           <header className="nav-drawer__header">
-            <Link
-              to="/"
+            <Wordmark
               className="nav-drawer__wordmark"
-              aria-label={`${PROFILE.name}, back to the map`}>
-              <DisplayTitle
-                lines={[PROFILE.name]}
-                level="none"
-                size="md"
-                tone="yellow"
-              />
-            </Link>
-            <FxToggle />
-            <HudLink
-              href="/"
-              icon="la-sign-out-alt"
-              label="Main site"
+              size="md"
             />
+            <FxToggle />
+            <MainSiteLink />
             <HudButton
               icon="la-times"
               label="Close navigation"
@@ -106,7 +65,7 @@ export const NavDrawer = () => {
             id={titleId}
             className="nav-drawer__kicker">
             Navigation <span aria-hidden="true">//</span>{' '}
-            <span className="nav-drawer__chapter">{spread?.chapter ?? 'Unmapped'}</span>
+            <span className="nav-drawer__chapter">{spread?.chapter ?? CHROME.unmapped}</span>
           </h2>
           <SpreadCounter />
           <SiteMapList />

@@ -1,32 +1,12 @@
 import { useMemo } from 'react'
 import { useElementSize } from '@mantine/hooks'
 
+import { BLEED, type BleedTab } from '@cyberpunk/constants/reader-bleed'
+
 type Point = readonly [number, number]
-// Position along the edge (fraction of its length), flat width in px, depth in px.
-// Positive depth raises a tab off the band, negative bites a notch into it.
-type Tab = readonly [at: number, width: number, depth: number]
-
-const TOP_THICKNESS = 5
-const CORNER = 12
-const TIP = 14
-const END_SLANT = 26
-
-const TOP_TABS: readonly Tab[] = [
-  [0.05, 18, 4],
-  [0.17, 44, -2],
-  [0.31, 10, 5],
-  [0.46, 26, 3],
-  [0.6, 64, -2],
-  [0.76, 12, 4],
-  [0.9, 30, 2],
-]
-
-const TOP_TICKS = [0.11, 0.39, 0.55, 0.71, 0.84]
-
-const RIGHT_TICKS = [0.2, 0.6, 0.84]
 
 // Tabs are 45-degree trapezoids, so every bend reads as a cut rather than a slope.
-const edge = (length: number, tabs: readonly Tab[]): Point[] =>
+const edge = (length: number, tabs: readonly BleedTab[]): Point[] =>
   tabs.flatMap(([at, width, depth]) => {
     const start = at * length
     const ramp = Math.abs(depth)
@@ -49,19 +29,20 @@ const toPath = (points: readonly Point[]) =>
     .join('') + 'Z'
 
 const buildBleed = (width: number, height: number) => {
-  // Mirrors --app-chrome-gutter (clamp(0.75rem, 3vw, 2.5rem)); the bar fills half of it.
-  const side = Math.min(40, Math.max(12, width * 0.03)) * 0.5
-  const notch = -side * 0.35
-  const startX = width * 0.36
-  const endY = height * 0.74
+  const { topThickness, corner, tip, endSlant, gutter, ticks } = BLEED
+  const side = Math.min(gutter.max, Math.max(gutter.min, width * gutter.share)) * gutter.fill
+  const notch = -side * BLEED.notch
+  const startX = width * BLEED.startX
+  const endY = height * BLEED.endY
   const inner = width - side
-  const rightTop = TOP_THICKNESS + CORNER
-  const rightBottom = endY - END_SLANT
+  const rightTop = topThickness + corner
+  const rightBottom = endY - endSlant
   const rightLength = rightBottom - rightTop
-  const topRight = inner - CORNER
-  const topLength = topRight - (startX + TIP)
+  const topRight = inner - corner
+  const topLength = topRight - (startX + tip)
 
-  const rightTabs: readonly Tab[] = [
+  // The right edge scales with the reader's height, so its tabs are laid out per size.
+  const rightTabs: readonly BleedTab[] = [
     [0.08, 34, notch],
     [0.27, 14, 4],
     [0.42, rightLength * 0.15, notch],
@@ -77,30 +58,34 @@ const buildBleed = (width: number, height: number) => {
     [inner, rightBottom],
     ...edge(rightLength, rightTabs).map(([s, d]): Point => [inner - d, rightBottom - s]),
     [inner, rightTop],
-    [topRight, TOP_THICKNESS],
-    ...edge(topLength, TOP_TABS).map(([s, d]): Point => [
+    [topRight, topThickness],
+    ...edge(topLength, BLEED.topTabs).map(([s, d]): Point => [
       topRight - s,
-      TOP_THICKNESS + d,
+      topThickness + d,
     ]),
-    [startX + TIP, TOP_THICKNESS],
+    [startX + tip, topThickness],
   ])
 
   const barcode = (count: number, draw: (index: number) => string) =>
     Array.from({ length: count }, (_, index) => draw(index)).join('')
 
-  const ticks = [
-    ...TOP_TICKS.map((at) => {
+  const tickPaths = [
+    ...BLEED.topTicks.map((at) => {
       const x = round(topRight - at * topLength)
-      return barcode(6, (index) => rect(x - index * 3, TOP_THICKNESS + 2, 1, 3))
+      return barcode(ticks.top, (index) =>
+        rect(x - index * ticks.pitch, topThickness + 2, 1, 3),
+      )
     }),
-    ...RIGHT_TICKS.map((at) => {
+    ...BLEED.rightTicks.map((at) => {
       const y = round(rightBottom - at * rightLength)
-      return barcode(5, (index) => rect(inner - 5, y - index * 3, 3, 1))
+      return barcode(ticks.right, (index) => rect(inner - 5, y - index * ticks.pitch, 3, 1))
     }),
-    barcode(5, (index) => rect(round(inner - 14.4), round(endY - 3 - index * 7), 5, 3)),
+    barcode(ticks.end, (index) =>
+      rect(round(inner - ticks.endInset), round(endY - 3 - index * ticks.endPitch), 5, 3),
+    ),
   ].join('')
 
-  return { band, ticks }
+  return { band, ticks: tickPaths }
 }
 
 /** Yellow hazard band hugging the top and right edges of the reader. */

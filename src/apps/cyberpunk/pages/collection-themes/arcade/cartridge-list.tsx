@@ -1,20 +1,24 @@
 import { Link } from 'react-router-dom'
 
+import {
+  CODENAME_EXTENSION,
+  HI_SCORE,
+  SCREEN_SPRITES,
+} from '@cyberpunk/constants/collections'
 import type { CollectionItem } from '@cyberpunk/content/collections'
 import { childPath, type SpreadMeta } from '@cyberpunk/content/spreads'
-import { formatPostDate } from '@cyberpunk/services'
+import { formatPostDate, pad2 } from '@cyberpunk/services'
 
 import type { ThemeListProps } from '../collection-theme'
-import { codenameOf, pad2 } from '../theme-helpers'
-import { PixelSprite, type SpriteName } from './pixel-sprite'
-
-const SCREEN_SPRITES: readonly SpriteName[] = ['invader', 'ghost', 'heart', 'coin']
+import { codenameOf } from '../theme-helpers'
+import { PixelSprite } from './pixel-sprite'
 
 // A stable, silly hi-score per cartridge, so every card has a number to beat.
 const hiScoreOf = (slug: string) => {
-  let hash = 7
-  for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) % 1_000_000
-  return String(hash).padStart(6, '0')
+  let hash: number = HI_SCORE.seed
+  for (const char of slug)
+    hash = (hash * HI_SCORE.multiplier + char.charCodeAt(0)) % 10 ** HI_SCORE.digits
+  return String(hash).padStart(HI_SCORE.digits, '0')
 }
 
 const CartridgeCard = ({
@@ -37,7 +41,7 @@ const CartridgeCard = ({
           className="cartridge__sprite"
         />
         <span className="cartridge__ribbon">{item.status}</span>
-        <span className="cartridge__code">{codenameOf(item, 'cart')}</span>
+        <span className="cartridge__code">{codenameOf(item, CODENAME_EXTENSION.arcade)}</span>
       </div>
       <div className="cartridge__body">
         <h3 className="cartridge__title">

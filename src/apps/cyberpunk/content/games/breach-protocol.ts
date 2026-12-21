@@ -1,3 +1,5 @@
+import { BREACH_GAME } from '@cyberpunk/constants/breach'
+
 import type { CollectionItem } from '../collections'
 
 export const BREACH_PROTOCOL: CollectionItem = {
@@ -10,7 +12,7 @@ export const BREACH_PROTOCOL: CollectionItem = {
   tags: ['puzzle', 'cyberpunk', 'browser'],
   facts: [
     { label: 'Players', value: '1' },
-    { label: 'Run', value: '15 s' },
+    { label: 'Run', value: `${BREACH_GAME.desktop.timeMs / 1000} s` },
     { label: 'Difficulty', value: 'Medium' },
     { label: 'Controls', value: 'Mouse · touch · keys' },
   ],
@@ -18,7 +20,7 @@ export const BREACH_PROTOCOL: CollectionItem = {
   links: [
     {
       label: 'Source on GitHub',
-      href: 'https://github.com/SerhiiVoznyi/Cyberpunk/tree/main/src/lib/breach',
+      href: 'https://github.com/SerhiiVoznyi/Cyberpunk/tree/main/src/apps/cyberpunk/lib/breach',
       icon: 'la-github',
     },
   ],

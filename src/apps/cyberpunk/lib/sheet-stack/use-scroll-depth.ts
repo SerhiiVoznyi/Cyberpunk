@@ -1,10 +1,6 @@
 import { type RefObject, useEffect } from 'react'
 
-const THRESHOLD = 140
-const COOLDOWN_MS = 700
-// Trackpad momentum keeps emitting wheel events after an inner scroller hits its end;
-// a fresh gesture is required before the stack itself moves.
-const MOMENTUM_GRACE_MS = 450
+import { SCROLL_DEPTH } from '@cyberpunk/constants/gestures'
 
 const canScrollInside = (
   target: EventTarget | null,
@@ -59,16 +55,16 @@ export const useScrollDepth = (
 
       event.preventDefault()
       // One stack step per gesture: events still streaming in keep extending the grace window.
-      if (now < lockedUntil || now - lastInnerScroll < MOMENTUM_GRACE_MS) {
+      if (now < lockedUntil || now - lastInnerScroll < SCROLL_DEPTH.momentumGraceMs) {
         lastInnerScroll = now
         return
       }
 
       accumulated += event.deltaY
-      if (Math.abs(accumulated) >= THRESHOLD) {
+      if (Math.abs(accumulated) >= SCROLL_DEPTH.threshold) {
         advance(accumulated > 0 ? 1 : -1)
         accumulated = 0
-        lockedUntil = now + COOLDOWN_MS
+        lockedUntil = now + SCROLL_DEPTH.cooldownMs
       }
     }
 

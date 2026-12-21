@@ -57,6 +57,13 @@ export type Shelf<T extends CollectionItem = CollectionItem> = {
   empty: string
 }
 
+/** How the Blackwall theme names an item's status: Live installs, Beta uploads, Archived sleeps. */
+export const DAEMON_STATES: Readonly<Record<string, string>> = {
+  live: 'Installed',
+  beta: 'Uploading',
+  archived: 'Dormant',
+}
+
 export const countOf = (shelf: Shelf, count = shelf.items.length) =>
   `${count} ${shelf.noun[count === 1 ? 0 : 1]}`
 

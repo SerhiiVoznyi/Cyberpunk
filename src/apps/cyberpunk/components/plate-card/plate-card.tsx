@@ -1,10 +1,13 @@
 import './plate-card.sass'
 
-import { Link, useHref } from 'react-router-dom'
+import { useHref } from 'react-router-dom'
 
+import { cssVars, cx } from '@/shared/dom/style'
 import { entryPath, readModePath } from '@cyberpunk/content/spreads'
-import { type CSSVars, cx } from '@cyberpunk/lib/cx'
-import { formatPostDate, type PostSummary, prefetchPost } from '@cyberpunk/services'
+import { formatPostDate, pad2, type PostSummary } from '@cyberpunk/services'
+
+import { EntryLink } from '../entry-link/entry-link'
+import { prefetchOnIntent } from '../entry-link/prefetch-on-intent'
 
 type PlateCardProps = {
   post: PostSummary
@@ -21,12 +24,11 @@ export const PlateCard = ({ post, compact = false, className }: PlateCardProps) 
   return (
     <article
       className={cx('plate-card', compact && 'plate-card--compact', className)}
-      style={{ '--plate-src': art ? `url('${art}')` : 'none' } as CSSVars}>
-      <Link
+      style={cssVars({ '--plate-src': art ? `url('${art}')` : 'none' })}>
+      <EntryLink
         to={entryPath(post.slug)}
-        className="plate-card__link"
-        onPointerEnter={() => prefetchPost(post.slug)}
-        onFocus={() => prefetchPost(post.slug)}>
+        slug={post.slug}
+        className="plate-card__link">
         {!compact && art && (
           <span
             className={cx('plate-card__art', altArt && 'plate-card__art--alt')}
@@ -34,7 +36,7 @@ export const PlateCard = ({ post, compact = false, className }: PlateCardProps) 
           />
         )}
         <span className="plate-card__meta">
-          <span>PLATE {String(post.position).padStart(2, '0')}</span>
+          <span>PLATE {pad2(post.position)}</span>
           <time dateTime={post.date}>{formatPostDate(post.date)}</time>
           <span>{post.readingMinutes} MIN</span>
         </span>
@@ -47,7 +49,7 @@ export const PlateCard = ({ post, compact = false, className }: PlateCardProps) 
             ))}
           </span>
         )}
-      </Link>
+      </EntryLink>
       {!compact && (
         <a
           href={readModeHref}
@@ -55,8 +57,7 @@ export const PlateCard = ({ post, compact = false, className }: PlateCardProps) 
           target="_blank"
           rel="noreferrer"
           aria-label={`Read “${post.title}” in read mode (opens in a new tab)`}
-          onPointerEnter={() => prefetchPost(post.slug)}
-          onFocus={() => prefetchPost(post.slug)}>
+          {...prefetchOnIntent(post.slug)}>
           <i
             className="las la-book-open"
             aria-hidden="true"

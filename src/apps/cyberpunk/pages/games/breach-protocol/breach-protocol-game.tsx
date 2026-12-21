@@ -2,6 +2,7 @@ import './breach-protocol-game.sass'
 
 import type { ReactNode } from 'react'
 
+import { FREE_PLAY_SEED } from '@cyberpunk/constants/breach'
 import {
   BreachGameProvider,
   BreachProtocol,
@@ -9,27 +10,25 @@ import {
   useBreachGame,
 } from '@cyberpunk/lib/breach'
 
-const SEED = 'game:breach-protocol'
-
 // Free play never unlocks a route, so a solved run only waits for the next one.
 const ignoreSolved = () => undefined
 
 /** Holds the run above the sheet stack, so it survives the Play sheet being stacked. */
 export const BreachProtocolSession = ({ children }: { children: ReactNode }) => (
   <BreachGameProvider
-    seed={SEED}
+    seed={FREE_PLAY_SEED}
     onSolved={ignoreSolved}>
     {children}
   </BreachGameProvider>
 )
 
 export const BreachProtocolPlay = () => {
-  const { phase, retry } = useBreachGame()
+  const { run, retry } = useBreachGame()
 
   return (
     <div className="breach-protocol-game">
       <BreachProtocol />
-      {phase === 'solved' && (
+      {run.phase === 'solved' && (
         <button
           type="button"
           className="breach-game__retry breach-protocol-game__again"

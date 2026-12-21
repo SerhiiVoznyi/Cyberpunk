@@ -1,26 +1,13 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useReducer } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useReducedMotion } from '@mantine/hooks'
 
-import {
-  childOf,
-  findSpreadIndex,
-  spreadOrder,
-  SPREADS,
-} from '@cyberpunk/content/spreads'
+import { SKIP_BREACH_KEYS } from '@cyberpunk/constants/hotkeys'
+import { TURN } from '@cyberpunk/constants/timing'
+import { childOf, spreadAt, spreadOrder } from '@cyberpunk/content/spreads'
 
 import { useBreachGate, useReader, useVisits } from '../reader'
-
-export type SpreadPhase = 'idle' | 'exiting' | 'breaching' | 'entering'
-export type TurnDirection = 'forward' | 'backward'
-
-export const TURN_EXIT_MS = 280
-export const BREACH_MS = 1800
-export const TURN_ENTER_MS = 420
-const REDUCED_ENTER_MS = 160
-
-// Escape is also the reader's zoom-out / back-to-map hotkey, so a skip must not leak to it.
-const SKIP_KEYS = new Set(['Escape', 'Enter', ' '])
+import { initialTurn, turnReducer } from './turn-machine'
 
 /**
  * Holds the rendered location back while the current spread turns away, then swaps it in.
@@ -33,14 +20,10 @@ export const useSpreadTransition = () => {
   const { resetZoom, fx } = useReader()
   const { visited } = useVisits()
   const lockedNow = useBreachGate().isLocked(location.pathname)
-
-  const [displayed, setDisplayed] = useState(location)
-  const [displayedLocked, setDisplayedLocked] = useState(lockedNow)
-  const [target, setTarget] = useState(location.pathname)
-  const [targetLocked, setTargetLocked] = useState(lockedNow)
-  const [phase, setPhase] = useState<SpreadPhase>('idle')
-  const [direction, setDirection] = useState<TurnDirection>('forward')
-  const [breach, setBreach] = useState(false)
+  const [turn, dispatch] = useReducer(turnReducer, null, () =>
+    initialTurn(location, lockedNow),
+  )
+  const { displayed, target, targetLocked, phase, breach } = turn
 
   // Child pages (journal entries, applications, games) never breach: there may be thousands,
   // and each one is a first visit. A locked route already shows the playable riddle, so it gets
@@ -48,56 +31,48 @@ export const useSpreadTransition = () => {
   const shouldBreach = (pathname: string, locked: boolean) => {
     if (locked || reducedMotion || fx === 'reduced') return false
     if (childOf(pathname) !== null) return false
-    const spread = SPREADS[findSpreadIndex(pathname)]
-    return Boolean(spread) && !visited.has(spread.id)
+    const spread = spreadAt(pathname)
+    return spread !== undefined && !visited.has(spread.id)
   }
 
   // Decided here, before the shell records the visit, and kept for the whole turn.
   if (location.pathname !== target) {
     const from = spreadOrder(displayed.pathname)
     const to = spreadOrder(location.pathname)
-    setTarget(location.pathname)
-    setTargetLocked(lockedNow)
-    setDirection(from >= 0 && to >= 0 && to < from ? 'backward' : 'forward')
-    setBreach(shouldBreach(location.pathname, lockedNow))
-    setPhase('exiting')
+    dispatch({
+      type: 'navigate',
+      location,
+      locked: lockedNow,
+      direction: from >= 0 && to >= 0 && to < from ? 'backward' : 'forward',
+      breach: shouldBreach(location.pathname, lockedNow),
+    })
   } else if (lockedNow !== targetLocked) {
-    // Cracking (or relocking) the route on screen turns the riddle into the page, or back.
-    setTargetLocked(lockedNow)
-    setDirection('forward')
-    setBreach(false)
-    setPhase('exiting')
+    dispatch({ type: 'lockChanged', locked: lockedNow })
   } else if (
     location.pathname === displayed.pathname &&
     (location.search !== displayed.search || location.hash !== displayed.hash)
   ) {
-    // Query changes (Journal search, filters, pages) stay on the same spread without a turn.
-    setDisplayed(location)
+    dispatch({ type: 'queryChanged', location })
   }
 
-  const exitMs = reducedMotion ? 0 : TURN_EXIT_MS
-  const enterMs = reducedMotion ? REDUCED_ENTER_MS : TURN_ENTER_MS
+  const exitMs = reducedMotion ? 0 : TURN.exitMs
+  const enterMs = reducedMotion ? TURN.reducedEnterMs : TURN.enterMs
 
-  const commitTurn = useCallback(() => {
-    setDisplayed(location)
-    setDisplayedLocked(targetLocked)
-    setPhase('entering')
-  }, [location, targetLocked])
+  const commitTurn = useCallback(() => dispatch({ type: 'commit', location }), [location])
 
   useEffect(() => {
     if (phase === 'exiting') {
       const timer = window.setTimeout(() => {
         // Before the breach mounts: it lives inside the zoomed, panned stage canvas.
         resetZoom()
-        if (breach) setPhase('breaching')
-        else commitTurn()
+        dispatch({ type: 'exited', location })
       }, exitMs)
       return () => window.clearTimeout(timer)
     }
     if (phase === 'breaching') {
-      const timer = window.setTimeout(commitTurn, BREACH_MS)
+      const timer = window.setTimeout(commitTurn, TURN.breachMs)
       const onKeyDown = (event: KeyboardEvent) => {
-        if (!SKIP_KEYS.has(event.key)) return
+        if (!SKIP_BREACH_KEYS.has(event.key)) return
         event.preventDefault()
         event.stopPropagation()
         commitTurn()
@@ -109,19 +84,19 @@ export const useSpreadTransition = () => {
       }
     }
     if (phase === 'entering') {
-      const timer = window.setTimeout(() => setPhase('idle'), enterMs)
+      const timer = window.setTimeout(() => dispatch({ type: 'entered' }), enterMs)
       return () => window.clearTimeout(timer)
     }
-  }, [phase, breach, exitMs, enterMs, resetZoom, commitTurn])
+  }, [phase, breach, exitMs, enterMs, resetZoom, commitTurn, location])
 
   return {
     displayed,
-    displayedLocked,
+    displayedLocked: turn.displayedLocked,
     target,
     phase,
-    direction,
+    direction: turn.direction,
     exitMs,
-    breachMs: BREACH_MS,
+    breachMs: TURN.breachMs,
     enterMs,
     skipBreach: commitTurn,
   }

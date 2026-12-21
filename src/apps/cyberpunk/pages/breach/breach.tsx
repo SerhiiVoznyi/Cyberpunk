@@ -1,21 +1,24 @@
 import './breach.sass'
+import './breach.mobile.sass'
 
 import { useCallback } from 'react'
 
-import { BackToMap, DisplayTitle } from '@cyberpunk/components'
+import { DisplayTitle, MobileHeader, Spread } from '@cyberpunk/components'
+import { PLATES } from '@cyberpunk/constants/assets'
+import { DEPTH } from '@cyberpunk/constants/depth'
+import { entrySlugOf, spreadAt } from '@cyberpunk/content/spreads'
 import { BreachGameProvider, BreachProtocol } from '@cyberpunk/lib/breach'
-import type { CSSVars } from '@cyberpunk/lib/cx'
 import { useBreachGate } from '@cyberpunk/lib/reader'
-import {
-  Plate,
-  Sheet,
-  SheetScene,
-  SheetStack,
-  SheetStackProvider,
-} from '@cyberpunk/lib/sheet-stack'
+import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 
 import { BreachManual } from './breach-sections'
-import { BREACH_ORDER, BREACH_SHEETS, breachTargetLabel } from './breach-sheets'
+import { BREACH_SHEETS } from './breach-sheets'
+
+/** What the riddle stands in front of, for the kicker: a chapter, or an entry of the Journal. */
+const targetLabel = (pathname: string) =>
+  entrySlugOf(pathname) !== null
+    ? 'Journal entry'
+    : (spreadAt(pathname)?.label ?? 'Restricted file')
 
 type BreachPageProps = {
   /** The protected-route rule this riddle opens. */
@@ -27,48 +30,69 @@ type BreachPageProps = {
 export const BreachPage = ({ rule, pathname }: BreachPageProps) => {
   const { unlock } = useBreachGate()
   const onSolved = useCallback(() => unlock(rule), [unlock, rule])
+  const target = targetLabel(pathname)
 
   return (
-    <SheetScene
+    <Spread
       kind="split"
-      className="breach"
-      overlay={<BackToMap className="spread-back" />}>
-      <BreachGameProvider
-        seed={rule}
-        onSolved={onSolved}>
-        <SheetStackProvider initialOrder={BREACH_ORDER}>
+      block="breach"
+      // The run lives above the stack, which unmounts its stacked sheets' bodies.
+      wrap={(content) => (
+        <BreachGameProvider
+          seed={rule}
+          onSolved={onSolved}>
+          {content}
+        </BreachGameProvider>
+      )}
+      sheets={{
+        label: 'Breach sheets',
+        items: [
+          { meta: BREACH_SHEETS.protocol, body: <BreachProtocol /> },
+          { meta: BREACH_SHEETS.manual, body: <BreachManual /> },
+        ],
+      }}
+      desktop={{
+        layers: (
           <Plate
-            src="/assets/art/server-hall.webp"
-            depth={2}
+            src={PLATES.serverHall}
+            depth={DEPTH.sidePlate}
             region="right"
             tone="mono"
             glitch
             caption="ICE wall // restricted"
           />
-          <div
-            className="breach__title layer"
-            style={{ '--layer-depth': 1 } as CSSVars}>
+        ),
+        title: (
+          <Layer
+            depth={DEPTH.title}
+            className="breach__title">
             <p className="spread-kicker spread-kicker--red">
-              ICE <span aria-hidden="true">//</span> {breachTargetLabel(pathname)}
+              ICE <span aria-hidden="true">//</span> {target}
             </p>
             <DisplayTitle
               lines={['Breach']}
               spreadHeading
             />
-          </div>
-          <SheetStack
-            label="Breach sheets"
-            region="left"
-            scrollDepth={false}>
-            <Sheet {...BREACH_SHEETS.protocol}>
-              <BreachProtocol />
-            </Sheet>
-            <Sheet {...BREACH_SHEETS.manual}>
-              <BreachManual />
-            </Sheet>
-          </SheetStack>
-        </SheetStackProvider>
-      </BreachGameProvider>
-    </SheetScene>
+          </Layer>
+        ),
+        stack: { region: 'left', scrollDepth: false },
+      }}
+      phone={{
+        layers: (
+          <Plate
+            src={PLATES.serverHall}
+            depth={DEPTH.backdrop}
+            tone="dim"
+          />
+        ),
+        title: (
+          <MobileHeader
+            lines={['Breach']}
+            kicker={`ICE // ${target}`}
+          />
+        ),
+        stack: { scrollDepth: false },
+      }}
+    />
   )
 }

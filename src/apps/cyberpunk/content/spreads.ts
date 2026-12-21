@@ -1,12 +1,13 @@
-import { getJournalManifest, peekPost } from '@cyberpunk/services'
+import { BOARD, boardRow } from '@cyberpunk/constants/map'
+import { ENTRY_ID_PREFIX, MAP_PATH, READ_MODE_SUFFIX } from '@cyberpunk/constants/routes'
+import { getJournalManifest, pad2, peekPost } from '@cyberpunk/services'
 
 import { APPLICATIONS } from './applications'
 import type { CollectionItem } from './collections'
 import { GAMES } from './games'
+import { normalizePath } from './paths'
 import type { PerkIcon } from './perks'
 import { STICKERS } from './stickers'
-
-export type SpreadKind = 'map' | 'art' | 'paper' | 'split'
 
 /** How a chapter shows on the Map: its perk, the place in its tooltip and its briefing sticker. */
 export type ChapterPerk = {
@@ -16,7 +17,7 @@ export type ChapterPerk = {
 }
 
 /**
- * Where a chapter's perk sits on the board (500 units tall): a row of the chapter column, or a
+ * Where a chapter's perk sits on the board (`BOARD.height` units tall): a row of the chapter column, or a
  * free cell (`[x, y]`) beside its parent. A cell's wire may run along an outer `lane` (a board
  * `y` above or below every tile) so it never crosses another bundle.
  */
@@ -38,10 +39,7 @@ export type SpreadMeta = {
   path: string
   label: string
   chapter: string
-  kind: SpreadKind
   teaser: string
-  /** Filing date, for journal entries shown alongside the chapters. */
-  date?: string
   /** Set on chapters: a perk on the Map and a briefing sheet beside it. */
   perk?: ChapterPerk
   /** The chapter it opens from on the Map; the Map itself when unset. */
@@ -66,10 +64,9 @@ const collectionChildren = (
 export const SPREADS: readonly SpreadMeta[] = [
   {
     id: 'map',
-    path: '/',
+    path: MAP_PATH,
     label: 'Map',
     chapter: 'Map',
-    kind: 'map',
     teaser: 'Every chapter of the file, one jump away.',
   },
   {
@@ -77,42 +74,38 @@ export const SPREADS: readonly SpreadMeta[] = [
     path: '/profile',
     label: 'Profile',
     chapter: 'Profile',
-    kind: 'art',
     teaser: 'Who is behind the visor.',
     perk: { icon: 'profile', place: 'Identity core', sticker: STICKERS.terminal },
-    board: { row: 96 },
+    board: { row: boardRow(0) },
   },
   {
     id: 'contact',
     path: '/contact',
     label: 'Contact',
     chapter: 'Contact',
-    kind: 'split',
     teaser: 'Open a channel.',
     perk: { icon: 'contact', place: 'Open channel', sticker: STICKERS.antenna },
     parent: 'profile',
-    board: { cell: [472, 96] },
+    board: { cell: [BOARD.entryX, boardRow(0)] },
   },
   {
     id: 'experience',
     path: '/experience',
     label: 'Experience',
     chapter: 'Experience',
-    kind: 'split',
     teaser: 'What I build, and the stack I build it with.',
     perk: { icon: 'experience', place: 'Combat record', sticker: STICKERS.server },
-    board: { row: 252 },
+    board: { row: BOARD.root[1] },
   },
   {
     id: 'applications',
     path: '/experience/applications',
     label: 'Applications',
     chapter: 'Applications',
-    kind: 'paper',
     teaser: 'Software I designed, built and shipped.',
     perk: { icon: 'applications', place: 'Software foundry', sticker: STICKERS.cloud },
     parent: 'experience',
-    board: { cell: [472, 200] },
+    board: { cell: [BOARD.entryX, boardRow(1)] },
     children: collectionChildren('applications', APPLICATIONS),
   },
   {
@@ -120,11 +113,10 @@ export const SPREADS: readonly SpreadMeta[] = [
     path: '/experience/games',
     label: 'Games',
     chapter: 'Games',
-    kind: 'paper',
     teaser: 'Small games you can play right here.',
     perk: { icon: 'games', place: 'Braindance arcade', sticker: STICKERS.chip },
     parent: 'experience',
-    board: { cell: [472, 304] },
+    board: { cell: [BOARD.entryX, boardRow(2)] },
     children: collectionChildren('games', GAMES),
   },
   {
@@ -132,12 +124,11 @@ export const SPREADS: readonly SpreadMeta[] = [
     path: '/blog',
     label: 'Archive',
     chapter: 'Archive',
-    kind: 'paper',
     teaser: 'Field notes on architecture, cloud and leadership.',
     perk: { icon: 'archive', place: 'Memory shards', sticker: STICKERS.nodes },
-    board: { row: 408 },
+    board: { row: boardRow(3) },
     children: {
-      idPrefix: 'post',
+      idPrefix: ENTRY_ID_PREFIX,
       // Entries sort newest first, so turning from one entry to an older one turns forward.
       order: (slug) => {
         const position = peekPost(slug)?.position
@@ -153,9 +144,6 @@ export const CHAPTERS = SPREADS.filter((spread) => spread.perk)
 export const spreadById = (id: string) => SPREADS.find((spread) => spread.id === id)
 
 export const JOURNAL_INDEX = SPREADS.findIndex((spread) => spread.id === 'journal')
-
-const normalize = (pathname: string) =>
-  pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
 
 export type SpreadChild = {
   spreadIndex: number
@@ -176,7 +164,7 @@ const slugUnder = (spread: SpreadMeta, path: string) => {
 
 /** The chapter and slug of a child page (`/blog/:slug`, `/experience/games/:slug`, …), or `null`. */
 export const childOf = (pathname: string): SpreadChild | null => {
-  const path = normalize(pathname)
+  const path = normalizePath(pathname)
   for (const [spreadIndex, spread] of SPREADS.entries()) {
     if (!hasChildren(spread)) continue
     const slug = slugUnder(spread, path)
@@ -201,14 +189,14 @@ export const entrySlugOf = (pathname: string) => {
 export const entryPath = (slug: string) => childPath(SPREADS[JOURNAL_INDEX], slug)
 
 /** A plain reading view of an entry, outside the artbook and its reading order. */
-export const READ_MODE_ROUTE = '/blog/:slug/read'
+export const READ_MODE_ROUTE = `${SPREADS[JOURNAL_INDEX].path}/:slug${READ_MODE_SUFFIX}`
 
-export const readModePath = (slug: string) => `${entryPath(slug)}/read`
+export const readModePath = (slug: string) => `${entryPath(slug)}${READ_MODE_SUFFIX}`
 
 /** Child pages belong to their chapter; the counter shows the chapter's number. */
 export const findSpreadIndex = (pathname: string) =>
   childOf(pathname)?.spreadIndex ??
-  SPREADS.findIndex((spread) => spread.path === normalize(pathname))
+  SPREADS.findIndex((spread) => spread.path === normalizePath(pathname))
 
 /**
  * A sortable reading position: child pages sit between their chapter and the next one, so
@@ -220,5 +208,19 @@ export const spreadOrder = (pathname: string) => {
   return findSpreadIndex(pathname)
 }
 
-export const formatSpreadNumber = (index: number) =>
-  index < 0 ? '--' : String(index + 1).padStart(2, '0')
+export const formatSpreadNumber = (index: number) => (index < 0 ? '--' : pad2(index + 1))
+
+/** "03 of 07": a chapter's place among all chapters. */
+export const formatSpreadPosition = (index: number) =>
+  `${formatSpreadNumber(index)} of ${pad2(SPREADS.length)}`
+
+/** The chapter a path belongs to; child pages count as their chapter. */
+export const spreadAt = (pathname: string): SpreadMeta | undefined =>
+  SPREADS[findSpreadIndex(pathname)]
+
+/** The visit and map id of a journal entry. */
+export const entryVisitId = (slug: string) => `${ENTRY_ID_PREFIX}:${slug}`
+
+/** The slug in an entry id from `entryVisitId`, or null for any other id. */
+export const slugOfEntryId = (id: string) =>
+  id.startsWith(`${ENTRY_ID_PREFIX}:`) ? id.slice(ENTRY_ID_PREFIX.length + 1) : null

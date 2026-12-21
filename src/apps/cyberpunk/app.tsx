@@ -18,24 +18,17 @@ import {
   useMatch,
   useParams,
 } from 'react-router-dom'
-import { createTheme, MantineProvider } from '@mantine/core'
+import { MantineProvider } from '@mantine/core'
 
 import { DisclaimerPanel } from './components/disclaimer-panel/disclaimer-panel'
 import { ReaderShell } from './components/reader-shell/reader-shell'
+import { MANTINE_THEME } from './constants/ui'
 import { NETWATCH } from './content/netwatch'
 import { entryPath, READ_MODE_ROUTE } from './content/spreads'
 import { AudioProvider } from './lib/audio'
 import { ReaderProvider, useBlackwallGate, useBreachGate } from './lib/reader'
 import { BlackwallLockdown, ReadModePage } from './pages'
 import { AppRouter } from './router'
-
-const theme = createTheme({
-  fontFamily: "'Source Sans 3', system-ui, sans-serif",
-  fontFamilyMonospace: "'Share Tech Mono', ui-monospace, monospace",
-  headings: { fontFamily: "'Chakra Petch', 'Source Sans 3', sans-serif" },
-  primaryColor: 'yellow',
-  defaultRadius: 0,
-})
 
 const Artbook = () => (
   <ReaderProvider>
@@ -104,7 +97,7 @@ type CyberpunkAppProps = {
 
 export const CyberpunkApp = ({ basename }: CyberpunkAppProps) => (
   <MantineProvider
-    theme={theme}
+    theme={MANTINE_THEME}
     forceColorScheme="dark">
     <BrowserRouter basename={basename}>
       <Site />

@@ -1,3 +1,5 @@
+import { AUDIO_DIR } from '@cyberpunk/constants/assets'
+
 export type Track = {
   id: string
   title: string
@@ -11,12 +13,12 @@ export const SOUNDTRACK: readonly Track[] = [
     id: 'the-rebel-path',
     title: 'The Rebel Path',
     artist: 'Cyberpunk 2077 OST',
-    src: '/assets/audio/the-rebel-path.mp3',
+    src: `${AUDIO_DIR}/the-rebel-path.mp3`,
   },
   {
     id: 'v',
     title: 'V',
     artist: 'Cyberpunk 2077 OST',
-    src: '/assets/audio/v.mp3',
+    src: `${AUDIO_DIR}/v.mp3`,
   },
 ]

@@ -1,10 +1,10 @@
-const base = '/assets/art/stickers'
+import { STICKER_DIR } from '@cyberpunk/constants/assets'
 
 export const STICKERS = {
-  antenna: `${base}/antenna.webp`,
-  chip: `${base}/chip.webp`,
-  cloud: `${base}/cloud.webp`,
-  nodes: `${base}/nodes.webp`,
-  server: `${base}/server.webp`,
-  terminal: `${base}/terminal.webp`,
+  antenna: `${STICKER_DIR}/antenna.webp`,
+  chip: `${STICKER_DIR}/chip.webp`,
+  cloud: `${STICKER_DIR}/cloud.webp`,
+  nodes: `${STICKER_DIR}/nodes.webp`,
+  server: `${STICKER_DIR}/server.webp`,
+  terminal: `${STICKER_DIR}/terminal.webp`,
 } as const

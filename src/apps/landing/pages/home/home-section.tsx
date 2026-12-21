@@ -1,7 +1,6 @@
-import { cx } from '@/shared/style/css'
-
 import type { ReactNode } from 'react'
 
+import { cx } from '@/shared/dom/style'
 import { type SectionId, sectionTitleId } from '@landing/constants/routes'
 
 type HomeSectionProps = {

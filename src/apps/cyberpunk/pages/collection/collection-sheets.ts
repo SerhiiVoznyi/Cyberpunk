@@ -11,5 +11,3 @@ export const collectionSheets = (
   index: { ...looks.index, id: 'index', index: 1 },
   about: { ...looks.about, id: 'about', index: 2 },
 })
-
-export const COLLECTION_ORDER: ListSheetId[] = ['index', 'about']

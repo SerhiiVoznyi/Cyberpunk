@@ -1,14 +1,15 @@
 import { type ReactNode, useRef } from 'react'
 
-import { type CSSVars, cx } from '../cx'
+import { cssVars, cx } from '@/shared/dom/style'
+
 import { useReader } from '../reader'
 import { useSheetStack } from './sheet-stack-context'
 import { useScrollDepth } from './use-scroll-depth'
 import { useSwipeDepth } from './use-swipe-depth'
 
-export type SheetRegion = 'full' | 'left' | 'right' | 'map'
+type SheetRegion = 'full' | 'left' | 'right' | 'map'
 
-type SheetStackProps = {
+export type SheetStackProps = {
   label: string
   region?: SheetRegion
   scrollDepth?: boolean
@@ -35,7 +36,7 @@ export const SheetStack = ({
       role="group"
       aria-label={label}
       className={cx('sheet-stack', `sheet-stack--${region}`, className)}
-      style={{ '--sheet-count': order.length } as CSSVars}>
+      style={cssVars({ '--sheet-count': order.length })}>
       {children}
     </div>
   )

@@ -1,10 +1,12 @@
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 
-import { type CSSVars, cx } from '../cx'
+import { cssVars } from '@/shared/dom/style'
+import { pad2 } from '@cyberpunk/services/format'
+
 import { useSheetState } from './sheet-stack-context'
 
-export type SheetTreatment = 'paper' | 'ink' | 'yellow'
-export type SheetEdge = 'clean' | 'torn' | 'notched'
+type SheetTreatment = 'paper' | 'ink' | 'yellow'
+type SheetEdge = 'clean' | 'torn' | 'notched'
 
 type SheetProps = {
   id: string
@@ -15,7 +17,6 @@ type SheetProps = {
   edge?: SheetEdge
   /** Extra header content for the front state, e.g. a status readout. */
   aside?: ReactNode
-  className?: string
   children: ReactNode
 }
 
@@ -33,14 +34,13 @@ export const Sheet = ({
   treatment = 'paper',
   edge = 'clean',
   aside,
-  className,
   children,
 }: SheetProps) => {
   const { depth, count, isFront, wasPromoted, shouldTakeFocus, promote } =
     useSheetState(id)
   const headingId = useId()
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const number = String(index).padStart(2, '0')
+  const number = pad2(index)
 
   useEffect(() => {
     if (isFront && shouldTakeFocus) headingRef.current?.focus({ preventScroll: true })
@@ -49,18 +49,16 @@ export const Sheet = ({
   return (
     <section
       aria-labelledby={headingId}
-      className={cx('sheet', 'layer', className)}
+      className="sheet layer"
       data-state={isFront ? 'front' : 'stacked'}
       data-promoted={isFront && wasPromoted ? '' : undefined}
       data-treatment={treatment}
       data-edge={edge}
-      style={
-        {
-          '--layer-depth': depth,
-          '--sheet-rot-sign': index % 2 === 0 ? 1 : -1,
-          zIndex: count - depth,
-        } as CSSVars
-      }>
+      style={cssVars({
+        '--layer-depth': depth,
+        '--sheet-rot-sign': index % 2 === 0 ? 1 : -1,
+        zIndex: count - depth,
+      })}>
       <div className="sheet__paper">
         {isFront ? (
           <>

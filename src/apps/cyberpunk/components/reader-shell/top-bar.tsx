@@ -1,27 +1,19 @@
-import { Link } from 'react-router-dom'
-
+import { CHROME } from '@cyberpunk/content/chrome'
 import { PROFILE } from '@cyberpunk/content/profile'
 import { useSpreadNavigation } from '@cyberpunk/lib/reader'
 
-import { DisplayTitle } from '../display-title/display-title'
 import { FxToggle } from '../fx-toggle/fx-toggle'
+import { Wordmark } from '../wordmark/wordmark'
 
 export const TopBar = () => {
   const { spread } = useSpreadNavigation()
 
   return (
     <header className="top-bar">
-      <Link
-        to="/"
+      <Wordmark
         className="top-bar__wordmark"
-        aria-label={`${PROFILE.name}, back to the map`}>
-        <DisplayTitle
-          lines={[PROFILE.name]}
-          level="none"
-          size="xl"
-          tone="yellow"
-        />
-      </Link>
+        size="xl"
+      />
       <div className="top-bar__chip">
         <span className="top-bar__handle">{PROFILE.handle}</span>
         <FxToggle />
@@ -32,7 +24,7 @@ export const TopBar = () => {
           aria-hidden="true"
         />
         <span className="top-bar__status-label">Chapter</span>
-        <span className="top-bar__status-value">{spread?.chapter ?? 'Unmapped'}</span>
+        <span className="top-bar__status-value">{spread?.chapter ?? CHROME.unmapped}</span>
       </p>
     </header>
   )

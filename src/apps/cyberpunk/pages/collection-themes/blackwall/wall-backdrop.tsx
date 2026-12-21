@@ -1,12 +1,16 @@
 import './blackwall.sass'
 import './blackwall.mobile.sass'
 
+import { DEPTH } from '@cyberpunk/constants/depth'
+import { useDecorated } from '@cyberpunk/lib/reader'
 import { Plate } from '@cyberpunk/lib/sheet-stack'
 
 /** The wall itself: code streams, a scan band and glitch slices over the plate. Decorative. */
-export const WallBackdrop = ({ decorated = true }: { decorated?: boolean }) => (
+export const WallBackdrop = () => {
+  const decorated = useDecorated()
+  return (
   <Plate
-    depth={2.5}
+    depth={DEPTH.themeBackdrop}
     className="wall-backdrop">
     <div
       className="wall-backdrop__fx"
@@ -22,4 +26,5 @@ export const WallBackdrop = ({ decorated = true }: { decorated?: boolean }) => (
       <span className="wall-backdrop__vignette" />
     </div>
   </Plate>
-)
+  )
+}

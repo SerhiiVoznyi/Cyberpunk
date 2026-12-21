@@ -1,9 +1,6 @@
 import { type RefObject, useEffect, useRef } from 'react'
 
-const DISTANCE = 50
-// A swipe must be clearly sideways, so a vertical scroll that drifts never flips the sheet.
-const DOMINANCE = 1.5
-const CLICK_GRACE_MS = 400
+import { SWIPE_DEPTH } from '@cyberpunk/constants/gestures'
 
 /** A sideways touch swipe across the stack moves one sheet through it, left for the next. */
 export const useSwipeDepth = (
@@ -39,9 +36,10 @@ export const useSwipeDepth = (
       if (event.pointerId !== pointer || fired) return
       const dx = event.clientX - startX
       const dy = event.clientY - startY
-      if (Math.abs(dx) < DISTANCE || Math.abs(dx) < Math.abs(dy) * DOMINANCE) return
+      if (Math.abs(dx) < SWIPE_DEPTH.distance ||
+        Math.abs(dx) < Math.abs(dy) * SWIPE_DEPTH.dominance) return
       fired = true
-      suppressUntil = performance.now() + CLICK_GRACE_MS
+      suppressUntil = performance.now() + SWIPE_DEPTH.clickGraceMs
       advanceRef.current(dx < 0 ? 1 : -1)
     }
 

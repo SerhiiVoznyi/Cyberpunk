@@ -1,7 +1,7 @@
 import './netwatch-logo.sass'
 
+import { cssVars, cx } from '@/shared/dom/style'
 import { NETWATCH } from '@cyberpunk/content/netwatch'
-import { type CSSVars, cx } from '@cyberpunk/lib/cx'
 
 type NetwatchLogoProps = {
   /** `live` breathes and glitches now and then; `corrupt` is torn and tinted Blackwall red. */
@@ -13,7 +13,7 @@ type NetwatchLogoProps = {
 export const NetwatchLogo = ({ tone = 'live', className }: NetwatchLogoProps) => (
   <span
     className={cx('netwatch-logo', `netwatch-logo--${tone}`, className)}
-    style={{ '--netwatch-logo': `url('${NETWATCH.logo}')` } as CSSVars}
+    style={cssVars({ '--netwatch-logo': `url('${NETWATCH.logo}')` })}
     role="img"
     aria-label={`Netwatch, ${NETWATCH.motto}`}>
     <span

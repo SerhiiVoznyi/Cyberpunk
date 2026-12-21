@@ -1,5 +1,5 @@
-import { PlateCard, TagChip } from '@cyberpunk/components'
-import { formatSpreadNumber, JOURNAL_INDEX, SPREADS } from '@cyberpunk/content/spreads'
+import { PlateCard, TagChips } from '@cyberpunk/components'
+import { formatSpreadPosition, JOURNAL_INDEX } from '@cyberpunk/content/spreads'
 import { formatCount, formatPostDate, type PostDetail } from '@cyberpunk/services'
 
 type PostProps = { post: PostDetail }
@@ -23,9 +23,7 @@ export const ArticleMetadata = ({ post, total }: PostProps & { total: number }) 
     <dt>Read time</dt>
     <dd>{post.readingMinutes} min</dd>
     <dt>Spread</dt>
-    <dd>
-      {formatSpreadNumber(JOURNAL_INDEX)} of {String(SPREADS.length).padStart(2, '0')}
-    </dd>
+    <dd>{formatSpreadPosition(JOURNAL_INDEX)}</dd>
     <dt>Plate</dt>
     <dd>
       {formatCount(post.position)} of {formatCount(total)}
@@ -34,13 +32,7 @@ export const ArticleMetadata = ({ post, total }: PostProps & { total: number }) 
       <>
         <dt>Tags</dt>
         <dd>
-          <ul className="chip-row">
-            {post.tags.map((tag) => (
-              <li key={tag}>
-                <TagChip tag={tag} />
-              </li>
-            ))}
-          </ul>
+          <TagChips items={post.tags} />
         </dd>
       </>
     )}

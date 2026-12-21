@@ -13,7 +13,7 @@ export type ItemPlayer = {
   Manual?: LazyExoticComponent<ComponentType>
 }
 
-export type ItemSheetId = 'play' | 'overview' | 'details'
+type ItemSheetId = 'play' | 'overview' | 'details'
 
 /** The item's sheets in their initial order; a playable item opens on its Play sheet. */
 export const itemSheets = (

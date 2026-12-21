@@ -2,99 +2,49 @@ import './lockdown-dialogs.sass'
 
 import { useEffect, useRef, useState } from 'react'
 
-import { type CSSVars } from '@cyberpunk/lib/cx'
+import { cssVars } from '@/shared/dom/style'
+import { randomBetween } from '@/shared/random/random'
+import { POPUPS as TUNING } from '@cyberpunk/constants/netwatch'
+import { POPUP_CYCLE, POPUPS, type PopupSpec } from '@cyberpunk/content/netwatch'
+
+type OpenPopup = { id: number; spec: PopupSpec; x: number; y: number }
 
 // Fake system/browser popups that pile up after the breach. They are theatre: the buttons never do
 // anything real, close just respawns, and the whole stack is capped so nothing runs away.
-const OPEN_MAX = 5
-const SPAWN_EVERY_MS = 2300
-
-type DialogKind = 'breach' | 'browser' | 'lowmem' | 'alloc'
-
-type DialogSpec = {
-  kind: DialogKind
-  tone: 'rogue' | 'browser' | 'os'
-  title: string
-  icon: string
-  body: string
-  buttons: string[]
-}
-
-const DIALOGS: Record<DialogKind, DialogSpec> = {
-  breach: {
-    kind: 'breach',
-    tone: 'rogue',
-    title: 'rogue.ai // memory',
-    icon: 'la-skull',
-    body: 'Blackwall breach confirmed. This node will now allocate against your client memory until the heap is exhausted. Reloading will not stop it. There is no Abort.',
-    buttons: ['Proceed', 'Abort'],
-  },
-  browser: {
-    kind: 'browser',
-    tone: 'browser',
-    title: 'Warning',
-    icon: 'la-exclamation-triangle',
-    body: 'This page is slowing down your browser. You can wait for it to become responsive or exit the page.',
-    buttons: ['Wait', 'Exit page'],
-  },
-  lowmem: {
-    kind: 'lowmem',
-    tone: 'os',
-    title: 'System — Low memory',
-    icon: 'la-memory',
-    body: 'Your system is running low on memory. Save your work and close applications to continue.',
-    buttons: ['Close programs', 'Ignore'],
-  },
-  alloc: {
-    kind: 'alloc',
-    tone: 'rogue',
-    title: 'rogue.ai // alloc',
-    icon: 'la-hdd',
-    body: 'heap.grow() :: reserving every page I can reach. thank you for the headroom.',
-    buttons: ['OK'],
-  },
-}
-
-// After the first explanation, the stack keeps shoving these at the reader.
-const CYCLE: DialogKind[] = ['browser', 'lowmem', 'alloc', 'browser', 'lowmem']
-
-type OpenDialog = { id: number; spec: DialogSpec; x: number; y: number }
-
-const between = (min: number, max: number) => min + Math.random() * (max - min)
-
 export const LockdownDialogs = () => {
-  const [open, setOpen] = useState<OpenDialog[]>([])
+  const [open, setOpen] = useState<OpenPopup[]>([])
   const nextId = useRef(0)
   const step = useRef(0)
 
-  const push = (spec: DialogSpec) =>
+  const push = (spec: PopupSpec) =>
     setOpen((current) =>
       [
         ...current,
         {
           id: nextId.current++,
           spec,
-          x: between(16, 62),
-          y: between(16, 58),
+          x: randomBetween(...TUNING.x),
+          y: randomBetween(...TUNING.y),
         },
-      ].slice(-OPEN_MAX),
+      ].slice(-TUNING.max),
     )
+
+  const nextInCycle = () => {
+    const kind = POPUP_CYCLE[step.current % POPUP_CYCLE.length]
+    step.current += 1
+    return POPUPS[kind]
+  }
 
   // A close never really closes: dismissing one shoves the next from the cycle onto the stack.
   const dismiss = (id: number) => {
     setOpen((current) => current.filter((entry) => entry.id !== id))
-    const nextKind = CYCLE[step.current % CYCLE.length]
-    step.current += 1
-    window.setTimeout(() => push(DIALOGS[nextKind]), 420)
+    const next = nextInCycle()
+    window.setTimeout(() => push(next), TUNING.respawnMs)
   }
 
   useEffect(() => {
-    push(DIALOGS.breach)
-    const timer = window.setInterval(() => {
-      const nextKind = CYCLE[step.current % CYCLE.length]
-      step.current += 1
-      push(DIALOGS[nextKind])
-    }, SPAWN_EVERY_MS)
+    push(POPUPS.breach)
+    const timer = window.setInterval(() => push(nextInCycle()), TUNING.everyMs)
     return () => window.clearInterval(timer)
   }, [])
 
@@ -107,13 +57,7 @@ export const LockdownDialogs = () => {
           key={dialog.id}
           className="lockdown-dialog"
           data-tone={dialog.spec.tone}
-          style={
-            {
-              '--x': `${dialog.x}%`,
-              '--y': `${dialog.y}%`,
-              '--z': index,
-            } as CSSVars
-          }>
+          style={cssVars({ '--x': `${dialog.x}%`, '--y': `${dialog.y}%`, '--z': index })}>
           <header className="lockdown-dialog__bar">
             <span className="lockdown-dialog__title">
               <i

@@ -1,18 +1,16 @@
 import { useCallback, useMemo } from 'react'
-import { useLocalStorage } from '@mantine/hooks'
 
+import { STORAGE } from '@cyberpunk/constants/storage'
 import { protectedRuleFor } from '@cyberpunk/content/breach'
+
+import { useStored } from './use-stored'
 
 /**
  * Which protected-route rules this reader has cracked, kept across visits until start-over.
  * Every instance shares the stored list, so the turn, the router and the riddle agree.
  */
 export const useBreachGate = () => {
-  const [unlocked, setUnlocked] = useLocalStorage<string[]>({
-    key: 'sv:breach',
-    defaultValue: [],
-    getInitialValueInEffect: false,
-  })
+  const [unlocked, setUnlocked] = useStored(STORAGE.breach)
 
   const isLocked = useCallback(
     (pathname: string) => {

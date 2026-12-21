@@ -1,11 +1,13 @@
 import {
+  BREACH_GAME,
   BREACH_GAME_DEFAULTS,
   type BreachGameConfig,
-} from '@cyberpunk/content/breach-game'
+} from '@cyberpunk/constants/breach'
 
+import type { ViewMode } from '../reader/reader-context'
 import type { BreachDifficulty } from './breach-code'
 
-export type BreachSettings = {
+type BreachSettings = {
   difficulty: BreachDifficulty
   timeMs: number
   hurryMs: number
@@ -43,3 +45,7 @@ export const resolveBreachSettings = (config: BreachGameConfig): BreachSettings 
     solvedHoldMs,
   }
 }
+
+/** The preset for a view: phones get the smaller, touch-sized grid. */
+export const breachSettingsFor = (viewMode: ViewMode) =>
+  resolveBreachSettings(viewMode === 'phone' ? BREACH_GAME.phone : BREACH_GAME.desktop)

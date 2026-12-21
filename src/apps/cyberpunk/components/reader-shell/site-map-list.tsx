@@ -3,41 +3,38 @@ import './site-map-list.sass'
 import { Link, useLocation } from 'react-router-dom'
 import { VisuallyHidden } from '@mantine/core'
 
-import { perkIconUrl, SITE_ROUTE, type SiteStop } from '@cyberpunk/content/site-map'
-import { entrySlugOf, findSpreadIndex, SPREADS } from '@cyberpunk/content/spreads'
-import { type CSSVars, cx } from '@cyberpunk/lib/cx'
+import { cssVars, cx } from '@/shared/dom/style'
+import { perkIconUrl } from '@cyberpunk/constants/assets'
+import { CHROME } from '@cyberpunk/content/chrome'
+import { SITE_ROUTE, type SiteStop } from '@cyberpunk/content/site-map'
 import {
-  type ResetVisitsState,
-  useBreachGate,
-  useResetVisits,
-  useVisits,
-} from '@cyberpunk/lib/reader'
-import { prefetchPost } from '@cyberpunk/services'
+  entrySlugOf,
+  entryVisitId,
+  slugOfEntryId,
+  spreadAt,
+} from '@cyberpunk/content/spreads'
+import { useBreachGate, useResetVisits, useVisits } from '@cyberpunk/lib/reader'
 
-import { RESET_VISITS_LABEL, ResetStatus } from '../reset-status/reset-status'
-
-const RESET_HINT: Record<ResetVisitsState, string> = {
-  idle: 'Start over',
-  armed: 'Press again',
-  cleared: 'Cleared',
-}
+import { prefetchOnIntent } from '../entry-link/prefetch-on-intent'
+import { ResetStatus } from '../reset-status/reset-status'
 
 // An entry is matched by its own id; any other page by the chapter it belongs to.
 const currentStopId = (pathname: string) => {
   const slug = entrySlugOf(pathname)
-  if (slug !== null) return `post:${slug}`
-  return SPREADS[findSpreadIndex(pathname)]?.id ?? null
+  if (slug !== null) return entryVisitId(slug)
+  return spreadAt(pathname)?.id ?? null
 }
 
-const prefetchFor = (stop: SiteStop) => () => {
-  if (stop.kind === 'entry') prefetchPost(stop.id.slice('post:'.length))
+const prefetchFor = (stop: SiteStop) => {
+  const slug = slugOfEntryId(stop.id)
+  return slug === null ? {} : prefetchOnIntent(slug)
 }
 
 const StopFace = ({ stop, iced = false }: { stop: SiteStop; iced?: boolean }) => (
   <>
     <span
       className="site-map-list__icon"
-      style={{ '--perk-icon': perkIconUrl(iced ? 'locked' : stop.icon) } as CSSVars}
+      style={cssVars({ '--perk-icon': perkIconUrl(iced ? 'locked' : stop.icon) })}
       aria-hidden="true"
     />
     <span
@@ -79,14 +76,14 @@ export const SiteMapList = () => {
                 <button
                   type="button"
                   className="site-map-list__link site-map-list__link--reset"
-                  aria-label={RESET_VISITS_LABEL}
+                  aria-label={CHROME.reset.label}
                   data-reset={reset.state}
                   onClick={reset.press}>
                   <StopFace stop={stop} />
                   <span
                     className="site-map-list__action"
                     aria-hidden="true">
-                    {RESET_HINT[reset.state]}
+                    {CHROME.reset.listHint[reset.state]}
                   </span>
                 </button>
                 <ResetStatus state={reset.state} />
@@ -97,8 +94,7 @@ export const SiteMapList = () => {
                 className="site-map-list__link"
                 aria-current={stop.id === current ? 'page' : undefined}
                 data-visited={visited.has(stop.id) ? '' : undefined}
-                onFocus={prefetchFor(stop)}
-                onPointerEnter={prefetchFor(stop)}>
+                {...prefetchFor(stop)}>
                 <StopFace
                   stop={stop}
                   iced={isLocked(stop.spread.path)}

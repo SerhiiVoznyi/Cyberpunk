@@ -1,6 +1,6 @@
 import './hero-sky.sass'
-import { cssVars } from '@/shared/style/css'
 
+import { cssVars } from '@/shared/dom/style'
 import { SATELLITES } from '@landing/constants/sky'
 import { METEOR_STYLES, SKY_LAYERS, TWINKLES } from '@landing/lib/sky/star-field'
 

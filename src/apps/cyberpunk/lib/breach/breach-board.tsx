@@ -3,49 +3,12 @@ import './breach-board.sass'
 import type { RefObject } from 'react'
 import { VisuallyHidden } from '@mantine/core'
 
-import type { CSSVars } from '../cx'
-import type { BreachPuzzle } from './breach-code'
-import type { BreachFailure, BreachPhase } from './breach-game-context'
-import { type BreachCursor, colOf, matchedCount, rowOf } from './breach-rules'
+import { cssVars } from '@/shared/dom/style'
+import { BREACH_COPY } from '@cyberpunk/content/breach'
 
-const seconds = (ms: number) => Math.round(ms / 1000)
-
-const lineName = ({ axis, line }: BreachCursor) =>
-  `${axis === 'row' ? 'row' : 'column'} ${line + 1}`
-
-type Status = {
-  phase: BreachPhase
-  failure: BreachFailure | null
-  hurry: boolean
-  codes: string[]
-  buffer: number
-  cursor: BreachCursor
-  timeMs: number
-  hurryMs: number
-}
-
-const statusFor = ({
-  phase,
-  failure,
-  hurry,
-  codes,
-  buffer,
-  cursor,
-  timeMs,
-  hurryMs,
-}: Status) => {
-  if (phase === 'solved') return 'Sequence landed. Access granted.'
-  if (phase === 'failed') {
-    return failure === 'timeout'
-      ? 'Time ran out. The ICE held.'
-      : 'Buffer full without the sequence. The ICE held.'
-  }
-  if (phase === 'ready') {
-    return `Pick a code in the top row. The ${seconds(timeMs)} second clock starts on your first pick.`
-  }
-  const left = hurry ? ` ${seconds(hurryMs)} seconds left.` : ''
-  return `Buffer ${codes.length} of ${buffer}: ${codes.join(' ')}. Next, a code in ${lineName(cursor)}.${left}`
-}
+import { colOf, rowOf } from './breach-rules'
+import type { BreachRun } from './breach-run'
+import { seconds, statusFor } from './breach-status'
 
 export type BreachBoardControls = {
   canPick: (cell: number) => boolean
@@ -55,13 +18,7 @@ export type BreachBoardControls = {
 }
 
 type BreachBoardProps = {
-  puzzle: BreachPuzzle
-  phase: BreachPhase
-  picked: readonly number[]
-  codes: string[]
-  cursor: BreachCursor
-  failure: BreachFailure | null
-  hurry: boolean
+  run: BreachRun
   attempt: number
   timeMs: number
   hurryMs: number
@@ -76,15 +33,129 @@ type BreachBoardProps = {
   retryRef?: RefObject<HTMLButtonElement | null>
 }
 
+type CellProps = Pick<BreachBoardProps, 'run' | 'target' | 'controls'> & { cell: number }
+
+const BreachCell = ({ run, cell, target, controls }: CellProps) => {
+  const { puzzle, cursor } = run
+  const code = puzzle.cells[cell]
+  const row = rowOf(puzzle.size, cell)
+  const col = colOf(puzzle.size, cell)
+  const isPicked = run.picked.includes(cell)
+  const isMarked = !isPicked && code === target
+  const onLine = run.playing && (cursor.axis === 'row' ? row : col) === cursor.line
+  const state = {
+    className: 'breach-game__cell',
+    'data-line': onLine ? '' : undefined,
+    'data-picked': isPicked ? '' : undefined,
+    'data-marked': isMarked ? '' : undefined,
+  }
+  if (!controls) return <span {...state}>{code}</span>
+  return (
+    <button
+      type="button"
+      {...state}
+      disabled={!controls.canPick(cell)}
+      aria-label={BREACH_COPY.cell(
+        row + 1,
+        col + 1,
+        code,
+        isPicked ? 'picked' : isMarked ? 'highlighted' : '',
+      )}
+      onClick={() => controls.onPick(cell)}>
+      {code}
+    </button>
+  )
+}
+
+const SequenceReadout = ({
+  run,
+  previewed,
+  controls,
+}: Pick<BreachBoardProps, 'run' | 'previewed' | 'controls'>) => {
+  const { matched, playing } = run
+  return (
+    <div className="breach-game__readout">
+      <span
+        className="breach-game__label"
+        aria-hidden="true">
+        {BREACH_COPY.sequence}
+      </span>
+      <ol
+        className="breach-game__codes"
+        aria-label={BREACH_COPY.sequenceList}>
+        {run.puzzle.sequence.map((code, index) => {
+          const isCurrent = playing && index === matched
+          const state = {
+            className: 'breach-game__code',
+            'data-matched': index < matched ? '' : undefined,
+            'data-current': isCurrent ? '' : undefined,
+          }
+          return (
+            <li key={index}>
+              {controls ? (
+                <button
+                  type="button"
+                  {...state}
+                  disabled={!playing}
+                  aria-pressed={previewed === code}
+                  onClick={() => controls.onPreview(code)}>
+                  {code}
+                  {index < matched && <VisuallyHidden>{BREACH_COPY.landed}</VisuallyHidden>}
+                  {isCurrent && <VisuallyHidden>{BREACH_COPY.next}</VisuallyHidden>}
+                  <VisuallyHidden>{BREACH_COPY.highlight}</VisuallyHidden>
+                </button>
+              ) : (
+                <span {...state}>{code}</span>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  )
+}
+
+const BufferReadout = ({ run }: { run: BreachRun }) => (
+  <div className="breach-game__readout">
+    <span
+      className="breach-game__label"
+      aria-hidden="true">
+      {BREACH_COPY.buffer}
+    </span>
+    <ol
+      className="breach-game__codes"
+      aria-label={BREACH_COPY.bufferList(run.codes.length, run.puzzle.buffer)}>
+      {Array.from({ length: run.puzzle.buffer }, (_, index) => (
+        <li
+          key={index}
+          className="breach-game__slot"
+          data-filled={index < run.codes.length ? '' : undefined}>
+          {run.codes[index] ?? ''}
+        </li>
+      ))}
+    </ol>
+  </div>
+)
+
+const BreachTimer = ({ timeMs, attempt }: { timeMs: number; attempt: number }) => (
+  <div className="breach-game__timer">
+    <span className="breach-game__label">
+      {BREACH_COPY.timer} <span aria-hidden="true">//</span> {seconds(timeMs)} s
+    </span>
+    <span
+      className="breach-game__track"
+      aria-hidden="true">
+      <span
+        key={attempt}
+        className="breach-game__bar"
+      />
+    </span>
+  </div>
+)
+
 /** The riddle's matrix and readouts. The game drives it with controls; the page-turn breach replays it. */
 export const BreachBoard = ({
-  puzzle,
-  phase,
-  picked,
-  codes,
-  cursor,
-  failure,
-  hurry,
+  run,
   attempt,
   timeMs,
   hurryMs,
@@ -94,168 +165,67 @@ export const BreachBoard = ({
   controls,
   matrixRef,
   retryRef,
-}: BreachBoardProps) => {
-  const playing = phase === 'ready' || phase === 'running'
-  const matched =
-    phase === 'solved' ? puzzle.sequence.length : matchedCount(codes, puzzle.sequence)
-
-  return (
+}: BreachBoardProps) => (
+  <div
+    className="breach-game"
+    data-phase={run.phase}
+    data-hurry={run.hurry ? '' : undefined}
+    style={cssVars({ '--breach-size': run.puzzle.size, '--breach-time': `${clockMs}ms` })}>
     <div
-      className="breach-game"
-      data-phase={phase}
-      data-hurry={hurry ? '' : undefined}
-      style={
-        { '--breach-size': puzzle.size, '--breach-time': `${clockMs}ms` } as CSSVars
-      }>
-      <div
-        ref={matrixRef}
-        className="breach-game__matrix"
-        role={controls ? 'group' : undefined}
-        aria-label={controls ? 'Code matrix' : undefined}>
-        {puzzle.cells.map((code, cell) => {
-          const row = rowOf(puzzle.size, cell)
-          const col = colOf(puzzle.size, cell)
-          const isPicked = picked.includes(cell)
-          const isMarked = !isPicked && code === target
-          const onLine = playing && (cursor.axis === 'row' ? row : col) === cursor.line
-          const state = {
-            className: 'breach-game__cell',
-            'data-line': onLine ? '' : undefined,
-            'data-picked': isPicked ? '' : undefined,
-            'data-marked': isMarked ? '' : undefined,
-          }
-          if (!controls) {
-            return (
-              <span
-                key={`${attempt}:${cell}`}
-                {...state}>
-                {code}
-              </span>
-            )
-          }
-          return (
-            <button
-              key={`${attempt}:${cell}`}
-              type="button"
-              {...state}
-              disabled={!controls.canPick(cell)}
-              aria-label={`Row ${row + 1}, column ${col + 1}, code ${code}${isPicked ? ', picked' : isMarked ? ', highlighted' : ''}`}
-              onClick={() => controls.onPick(cell)}>
-              {code}
-            </button>
-          )
-        })}
-      </div>
-      <div className="breach-game__panel">
-        <div className="breach-game__readout">
-          <span
-            className="breach-game__label"
-            aria-hidden="true">
-            Sequence
-          </span>
-          <ol
-            className="breach-game__codes"
-            aria-label="Sequence to land">
-            {puzzle.sequence.map((code, index) => {
-              const isCurrent = playing && index === matched
-              const state = {
-                className: 'breach-game__code',
-                'data-matched': index < matched ? '' : undefined,
-                'data-current': isCurrent ? '' : undefined,
-              }
-              return (
-                <li key={index}>
-                  {controls ? (
-                    <button
-                      type="button"
-                      {...state}
-                      disabled={!playing}
-                      aria-pressed={previewed === code}
-                      onClick={() => controls.onPreview(code)}>
-                      {code}
-                      {index < matched && <VisuallyHidden>, landed</VisuallyHidden>}
-                      {isCurrent && <VisuallyHidden>, next to land</VisuallyHidden>}
-                      <VisuallyHidden>, highlight it in the matrix</VisuallyHidden>
-                    </button>
-                  ) : (
-                    <span {...state}>{code}</span>
-                  )}
-                </li>
-              )
-            })}
-          </ol>
-        </div>
-        <div className="breach-game__readout">
-          <span
-            className="breach-game__label"
-            aria-hidden="true">
-            Buffer
-          </span>
-          <ol
-            className="breach-game__codes"
-            aria-label={`Buffer, ${codes.length} of ${puzzle.buffer} filled`}>
-            {Array.from({ length: puzzle.buffer }, (_, index) => (
-              <li
-                key={index}
-                className="breach-game__slot"
-                data-filled={index < codes.length ? '' : undefined}>
-                {codes[index] ?? ''}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="breach-game__timer">
-          <span className="breach-game__label">
-            Breach time <span aria-hidden="true">//</span> {seconds(timeMs)} s
-          </span>
-          <span
-            className="breach-game__track"
-            aria-hidden="true">
-            <span
-              key={attempt}
-              className="breach-game__bar"
-            />
-          </span>
-        </div>
-        <p
-          className="breach-game__status"
-          role={controls ? 'status' : undefined}>
-          {statusFor({
-            phase,
-            failure,
-            hurry,
-            codes,
-            buffer: puzzle.buffer,
-            cursor,
-            timeMs,
-            hurryMs,
-          })}
-        </p>
-        {controls && phase === 'failed' && (
-          <button
-            ref={retryRef}
-            type="button"
-            className="breach-game__retry"
-            onClick={controls.onRetry}>
-            Retry <span aria-hidden="true">// new matrix</span>
-          </button>
-        )}
-        {controls && playing && (
-          <button
-            type="button"
-            className="breach-game__regen"
-            onClick={controls.onRetry}>
-            New matrix
-          </button>
-        )}
-        {phase === 'solved' && (
-          <p
-            className="breach-game__stamp"
-            aria-hidden="true">
-            Access granted
-          </p>
-        )}
-      </div>
+      ref={matrixRef}
+      className="breach-game__matrix"
+      role={controls ? 'group' : undefined}
+      aria-label={controls ? BREACH_COPY.matrix : undefined}>
+      {run.puzzle.cells.map((_, cell) => (
+        <BreachCell
+          key={`${attempt}:${cell}`}
+          run={run}
+          cell={cell}
+          target={target}
+          controls={controls}
+        />
+      ))}
     </div>
-  )
-}
+    <div className="breach-game__panel">
+      <SequenceReadout
+        run={run}
+        previewed={previewed}
+        controls={controls}
+      />
+      <BufferReadout run={run} />
+      <BreachTimer
+        timeMs={timeMs}
+        attempt={attempt}
+      />
+      <p
+        className="breach-game__status"
+        role={controls ? 'status' : undefined}>
+        {statusFor(run, timeMs, hurryMs)}
+      </p>
+      {controls && run.phase === 'failed' && (
+        <button
+          ref={retryRef}
+          type="button"
+          className="breach-game__retry"
+          onClick={controls.onRetry}>
+          {BREACH_COPY.retry} <span aria-hidden="true">{BREACH_COPY.retryNote}</span>
+        </button>
+      )}
+      {controls && run.playing && (
+        <button
+          type="button"
+          className="breach-game__regen"
+          onClick={controls.onRetry}>
+          {BREACH_COPY.regen}
+        </button>
+      )}
+      {run.phase === 'solved' && (
+        <p
+          className="breach-game__stamp"
+          aria-hidden="true">
+          {BREACH_COPY.granted}
+        </p>
+      )}
+    </div>
+  </div>
+)

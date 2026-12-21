@@ -1,70 +1,76 @@
 import './profile.sass'
+import './profile.mobile.sass'
 
-import { BackToMap, Decal, DisplayTitle } from '@cyberpunk/components'
+import { Decal, DisplayTitle, MobileHeader, Spread } from '@cyberpunk/components'
+import { PLATES, SERPENT_DECAL } from '@cyberpunk/constants/assets'
+import { DEPTH } from '@cyberpunk/constants/depth'
 import { PROFILE } from '@cyberpunk/content/profile'
-import type { CSSVars } from '@cyberpunk/lib/cx'
-import {
-  Plate,
-  Sheet,
-  SheetScene,
-  SheetStack,
-  SheetStackProvider,
-} from '@cyberpunk/lib/sheet-stack'
+import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 
-import {
-  ProfileEducation,
-  ProfileRole,
-  ProfileSummary,
-} from './profile-sections'
-import { PROFILE_ORDER, PROFILE_SHEETS } from './profile-sheets'
+import { ProfileEducation, ProfileRole, ProfileSummary } from './profile-sections'
+import { PROFILE_SHEETS } from './profile-sheets'
+
+const backdrop = (
+  <Plate
+    src={PLATES.street}
+    depth={DEPTH.backdrop}
+    tone="dim"
+  />
+)
 
 export const ProfilePage = () => (
-  <SheetScene
+  <Spread
     kind="art"
-    className="profile"
-    overlay={<BackToMap className="spread-back" />}>
-    <SheetStackProvider initialOrder={PROFILE_ORDER}>
-      <Plate
-        src="/assets/art/city-plate-street.webp"
-        depth={3}
-        tone="dim"
-      />
-      <Plate
-        src="/assets/art/profile-figure.webp"
-        depth={1}
-        region="figure"
-        glitch
-        caption={`Subject // ${PROFILE.name}`}
-        className="profile__figure"
-      />
-      <Decal
-        src="/assets/art/logo-serpent-s.webp"
-        className="profile__decal"
-        rotate={14}
-      />
-      <div
-        className="profile__title layer"
-        style={{ '--layer-depth': 1 } as CSSVars}>
-        <p className="spread-kicker">Subject file // {PROFILE.handle}</p>
-        <DisplayTitle
+    block="profile"
+    sheets={{
+      label: 'Profile sheets',
+      items: [
+        { meta: PROFILE_SHEETS.summary, body: <ProfileSummary /> },
+        { meta: PROFILE_SHEETS.role, body: <ProfileRole /> },
+        { meta: PROFILE_SHEETS.education, body: <ProfileEducation /> },
+      ],
+    }}
+    desktop={{
+      layers: (
+        <>
+          {backdrop}
+          <Plate
+            src={PLATES.profileFigure}
+            depth={DEPTH.title}
+            region="figure"
+            glitch
+            caption={`Subject // ${PROFILE.name}`}
+            className="profile__figure"
+          />
+          <Decal
+            src={SERPENT_DECAL}
+            className="profile__decal"
+            rotate={14}
+          />
+        </>
+      ),
+      title: (
+        <Layer
+          depth={DEPTH.title}
+          className="profile__title">
+          <p className="spread-kicker">Subject file // {PROFILE.handle}</p>
+          <DisplayTitle
+            lines={['Profile']}
+            size="lg"
+            spreadHeading
+          />
+        </Layer>
+      ),
+      stack: { className: 'profile__stack' },
+    }}
+    phone={{
+      layers: backdrop,
+      title: (
+        <MobileHeader
           lines={['Profile']}
-          size="lg"
-          spreadHeading
+          kicker={PROFILE.handle}
         />
-      </div>
-      <SheetStack
-        label="Profile sheets"
-        className="profile__stack">
-        <Sheet {...PROFILE_SHEETS.summary}>
-          <ProfileSummary />
-        </Sheet>
-        <Sheet {...PROFILE_SHEETS.role}>
-          <ProfileRole />
-        </Sheet>
-        <Sheet {...PROFILE_SHEETS.education}>
-          <ProfileEducation />
-        </Sheet>
-      </SheetStack>
-    </SheetStackProvider>
-  </SheetScene>
+      ),
+    }}
+  />
 )

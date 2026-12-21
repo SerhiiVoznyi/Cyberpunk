@@ -1,4 +1,5 @@
-import { useReader, ZOOM_MAX, ZOOM_MIN } from '@cyberpunk/lib/reader'
+import { ZOOM } from '@cyberpunk/constants/reader'
+import { useReader } from '@cyberpunk/lib/reader'
 
 import { HudButton } from '../hud-button/hud-button'
 
@@ -14,14 +15,14 @@ export const ZoomControls = () => {
         icon="la-search-minus"
         label="Zoom out"
         variant="ghost"
-        disabled={zoom <= ZOOM_MIN}
+        disabled={zoom <= ZOOM.min}
         onClick={zoomOut}
       />
       <HudButton
         icon="la-search-plus"
         label="Zoom in"
         variant="ghost"
-        disabled={zoom >= ZOOM_MAX}
+        disabled={zoom >= ZOOM.max}
         onClick={zoomIn}
       />
     </div>

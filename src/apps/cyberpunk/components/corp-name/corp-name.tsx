@@ -2,8 +2,10 @@ import './corp-name.sass'
 
 import { Tooltip } from '@mantine/core'
 
+import { cx } from '@/shared/dom/style'
+import { TOOLTIP_DELAY_MS } from '@cyberpunk/constants/timing'
+import { NDA_TOOLTIP_WIDTH } from '@cyberpunk/constants/ui'
 import { type CorpId, CORPS, NDA_FOOTNOTE, NDA_NOTICE } from '@cyberpunk/content/corps'
-import { cx } from '@cyberpunk/lib/cx'
 
 type CorpNameProps = {
   corp: CorpId
@@ -14,9 +16,9 @@ export const CorpName = ({ corp, className }: CorpNameProps) => (
   <Tooltip
     label={NDA_NOTICE}
     multiline
-    w={280}
+    w={NDA_TOOLTIP_WIDTH}
     events={{ hover: true, focus: true, touch: true }}
-    openDelay={120}
+    openDelay={TOOLTIP_DELAY_MS}
     classNames={{ tooltip: 'hud-tooltip corp-name__tooltip' }}>
     <button
       type="button"

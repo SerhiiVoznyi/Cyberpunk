@@ -1,32 +1,11 @@
-import type { ReactNode } from 'react'
 import { type Location, Navigate, Route, Routes, useParams } from 'react-router-dom'
 
+import { MAP_PATH, MOVED, REDIRECTS } from './constants/routes'
 import { protectedRuleFor } from './content/breach'
 import { NETWATCH } from './content/netwatch'
 import { SPREADS } from './content/spreads'
-import { useBreachGate, useReader } from './lib/reader'
-import {
-  BreachMobile,
-  BreachPage,
-  NetwatchMobile,
-  NetwatchPage,
-  SignalLostMobile,
-  SignalLostPage,
-  SPREAD_PAGES,
-} from './pages'
-
-const REDIRECTS: Record<string, string> = {
-  '/home': '/',
-  '/identity': '/profile',
-  '/dossier': '/experience',
-  '/uplink': '/contact',
-}
-
-/** Chapters that moved, with their child pages: `/games/:slug` lands on `/experience/games/:slug`. */
-const MOVED: Record<string, string> = {
-  '/applications': '/experience/applications',
-  '/games': '/experience/games',
-}
+import { useBreachGate } from './lib/reader'
+import { BreachPage, NetwatchPage, SignalLostPage, SPREAD_PAGES } from './pages'
 
 const MovedChild = ({ to }: { to: string }) => {
   const { slug = '' } = useParams()
@@ -38,10 +17,6 @@ const MovedChild = ({ to }: { to: string }) => {
   )
 }
 
-// Phones get their own layout of every spread; both read the same content sections.
-const pick = (isPhone: boolean, desktop: ReactNode, mobile: ReactNode) =>
-  isPhone ? mobile : desktop
-
 type AppRouterProps = {
   location: Location
   /** The location's protected route is still locked: the riddle stands in for its page. */
@@ -49,21 +24,15 @@ type AppRouterProps = {
 }
 
 export const AppRouter = ({ location, locked }: AppRouterProps) => {
-  const { isPhone } = useReader()
   const { isLocked } = useBreachGate()
   const rule = protectedRuleFor(location.pathname)
 
   if (locked && rule) {
-    return pick(
-      isPhone,
+    return (
       <BreachPage
         rule={rule}
         pathname={location.pathname}
-      />,
-      <BreachMobile
-        rule={rule}
-        pathname={location.pathname}
-      />,
+      />
     )
   }
 
@@ -76,7 +45,7 @@ export const AppRouter = ({ location, locked }: AppRouterProps) => {
           <Route
             key={spread.id}
             path={spread.path}
-            element={pick(isPhone, pages.desktop, pages.mobile)}
+            element={pages.page}
           />,
         ]
         if (pages.child) {
@@ -84,7 +53,7 @@ export const AppRouter = ({ location, locked }: AppRouterProps) => {
             <Route
               key={`${spread.id}:child`}
               path={`${spread.path}/:slug`}
-              element={pick(isPhone, pages.child.desktop, pages.child.mobile)}
+              element={pages.child}
             />,
           )
         }
@@ -115,17 +84,17 @@ export const AppRouter = ({ location, locked }: AppRouterProps) => {
         element={
           isLocked(NETWATCH.gate) ? (
             <Navigate
-              to="/"
+              to={MAP_PATH}
               replace
             />
           ) : (
-            pick(isPhone, <NetwatchPage />, <NetwatchMobile />)
+            <NetwatchPage />
           )
         }
       />
       <Route
         path="*"
-        element={pick(isPhone, <SignalLostPage />, <SignalLostMobile />)}
+        element={<SignalLostPage />}
       />
     </Routes>
   )

@@ -1,23 +1,16 @@
 import './sticker.sass'
 
-import { type CSSVars, cx } from '@cyberpunk/lib/cx'
+import { cssVars, cx } from '@/shared/dom/style'
 
 type StickerProps = {
   src: string
   rotate?: number
   size?: 'sm' | 'md' | 'lg'
-  /** `float` wraps sheet text around the sticker; `inline` sits in a row, e.g. a list marker. */
-  placement?: 'float' | 'inline'
   className?: string
 }
 
-export const Sticker = ({
-  src,
-  rotate = 6,
-  size = 'md',
-  placement = 'float',
-  className,
-}: StickerProps) => (
+/** A sticker floated into sheet text, which wraps around it. */
+export const Sticker = ({ src, rotate = 6, size = 'md', className }: StickerProps) => (
   <img
     src={src}
     alt=""
@@ -25,7 +18,7 @@ export const Sticker = ({
     draggable={false}
     loading="lazy"
     decoding="async"
-    className={cx('sticker', `sticker--${size}`, `sticker--${placement}`, className)}
-    style={{ '--sticker-rotate': `${rotate}deg` } as CSSVars}
+    className={cx('sticker', `sticker--${size}`, 'sticker--float', className)}
+    style={cssVars({ '--sticker-rotate': `${rotate}deg` })}
   />
 )

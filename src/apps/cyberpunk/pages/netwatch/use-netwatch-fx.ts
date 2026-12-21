@@ -1,25 +1,12 @@
 import { useEffect, useState } from 'react'
-import { useLocalStorage, useReducedMotion } from '@mantine/hooks'
 
-/**
- * Reduced motion from the OS or the reader's effects toggle. Reads the stored toggle directly,
- * because the lockdown renders without the reader provider.
- */
-export const useCalmMotion = () => {
-  const reduced = useReducedMotion()
-  const [fx] = useLocalStorage<string>({
-    key: 'sv:fx',
-    defaultValue: 'full',
-    getInitialValueInEffect: false,
-  })
-  return reduced || fx === 'reduced'
-}
+import { TYPING_MS } from '@cyberpunk/constants/netwatch'
 
 /** Types `text` out one character at a time; calm motion shows it whole. */
 export const useTyped = (
   text: string,
   {
-    speed = 24,
+    speed = TYPING_MS.default,
     delay = 0,
     calm = false,
   }: { speed?: number; delay?: number; calm?: boolean },
@@ -43,8 +30,7 @@ export const useTyped = (
     }
   }, [text, speed, delay, calm])
 
-  const shown = calm ? text : text.slice(0, count)
-  return { shown, done: shown.length >= text.length }
+  return calm ? text : text.slice(0, count)
 }
 
 /** Counts 0 to 100 over `duration` ms after `delay`; calm motion lands on 100. */

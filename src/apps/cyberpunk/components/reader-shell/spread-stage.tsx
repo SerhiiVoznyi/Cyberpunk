@@ -7,10 +7,9 @@ import {
   useRef,
 } from 'react'
 
-import type { CSSVars } from '@cyberpunk/lib/cx'
+import { cssVars } from '@/shared/dom/style'
+import { PAN_THRESHOLD } from '@cyberpunk/constants/gestures'
 import { useReader } from '@cyberpunk/lib/reader'
-
-const DRAG_THRESHOLD = 5
 
 const clamp = (value: number, limit: number) => Math.min(limit, Math.max(-limit, value))
 
@@ -64,7 +63,7 @@ export const SpreadStage = ({ children }: { children: ReactNode }) => {
     const dx = event.clientX - state.startX
     const dy = event.clientY - state.startY
     if (!state.moved) {
-      if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return
+      if (Math.hypot(dx, dy) < PAN_THRESHOLD) return
       state.moved = true
       event.currentTarget.setPointerCapture(event.pointerId)
       event.currentTarget.dataset.dragging = ''
@@ -103,7 +102,7 @@ export const SpreadStage = ({ children }: { children: ReactNode }) => {
         <div
           ref={canvasRef}
           className="spread-stage__canvas"
-          style={{ '--stage-scale': zoom } as CSSVars}>
+          style={cssVars({ '--stage-scale': zoom })}>
           {children}
         </div>
       </div>

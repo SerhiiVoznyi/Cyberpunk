@@ -1,10 +1,11 @@
 import { Fragment } from 'react'
 
-import { TagChips } from '@cyberpunk/components'
+import { CODENAME_EXTENSION } from '@cyberpunk/constants/collections'
 import { formatPostDate } from '@cyberpunk/services'
 
 import { ItemManual } from '../../collection-item/collection-item-sections'
 import type { ThemeItemProps } from '../collection-theme'
+import { ItemChipRows, ItemSections } from '../item-parts'
 import { codenameOf, spreadPosition } from '../theme-helpers'
 
 /** The instruction card glued inside the cabinet: what the game is and how to play it. */
@@ -17,20 +18,10 @@ export const Instructions = ({ item, player }: ThemeItemProps) => (
         <ItemManual player={player} />
       </section>
     )}
-    {item.sections.map((section) => (
-      <section
-        key={section.title}
-        className="cartridge-card__section">
-        <h3 className="cartridge-card__heading">{section.title}</h3>
-        {section.paragraphs.map((paragraph) => (
-          <p
-            key={paragraph}
-            className="sheet-text">
-            {paragraph}
-          </p>
-        ))}
-      </section>
-    ))}
+    <ItemSections
+      item={item}
+      block="cartridge-card"
+    />
   </div>
 )
 
@@ -39,7 +30,7 @@ export const CartridgeLabel = ({ item, spread }: ThemeItemProps) => (
   <div className="cartridge-card">
     <dl className="cartridge-card__rows">
       <dt>Cartridge</dt>
-      <dd className="cartridge-card__mono">{codenameOf(item, 'cart')}</dd>
+      <dd className="cartridge-card__mono">{codenameOf(item, CODENAME_EXTENSION.arcade)}</dd>
       <dt>Status</dt>
       <dd>
         <span className="cartridge__badge cartridge__badge--status">{item.status}</span>
@@ -56,22 +47,11 @@ export const CartridgeLabel = ({ item, spread }: ThemeItemProps) => (
       </dd>
       <dt>Spread</dt>
       <dd>{spreadPosition(spread)}</dd>
-      {item.stack.length > 0 && (
-        <>
-          <dt>Built with</dt>
-          <dd>
-            <TagChips items={item.stack} />
-          </dd>
-        </>
-      )}
-      {item.tags.length > 0 && (
-        <>
-          <dt>Genre</dt>
-          <dd>
-            <TagChips items={item.tags} />
-          </dd>
-        </>
-      )}
+      <ItemChipRows
+        item={item}
+        stackLabel="Built with"
+        tagsLabel="Genre"
+      />
     </dl>
     {item.links.length > 0 && (
       <ul className="cartridge-card__links">

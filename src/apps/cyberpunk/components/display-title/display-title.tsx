@@ -1,6 +1,6 @@
 import './display-title.sass'
 
-import { cx } from '@cyberpunk/lib/cx'
+import { cx } from '@/shared/dom/style'
 
 type DisplayTitleProps = {
   lines: readonly string[]

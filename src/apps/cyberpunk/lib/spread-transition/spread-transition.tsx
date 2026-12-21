@@ -1,9 +1,8 @@
-import './spread-transition.sass'
-
 import { type ReactNode, useEffect, useRef } from 'react'
 import type { Location } from 'react-router-dom'
 
-import type { CSSVars } from '../cx'
+import { cssVars } from '@/shared/dom/style'
+
 import { BreachOverlay } from './breach-overlay'
 import { useSpreadTransition } from './use-spread-transition'
 
@@ -44,13 +43,11 @@ export const SpreadTransition = ({ children }: SpreadTransitionProps) => {
       className="spread-transition"
       data-phase={phase}
       data-direction={direction}
-      style={
-        {
-          '--spread-turn-exit': `${exitMs}ms`,
-          '--spread-breach': `${breachMs}ms`,
-          '--spread-turn-enter': `${enterMs}ms`,
-        } as CSSVars
-      }>
+      style={cssVars({
+        '--spread-turn-exit': `${exitMs}ms`,
+        '--spread-breach': `${breachMs}ms`,
+        '--spread-turn-enter': `${enterMs}ms`,
+      })}>
       <div
         key={pageKey}
         className="spread-transition__page">

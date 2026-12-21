@@ -1,56 +1,17 @@
-// The six canonical Breach Protocol codes, plus six more so a dense grid does not
-// read as the same handful of pairs tiled over and over.
-const HEX = [
-  '1C',
-  '55',
-  '7A',
-  'BD',
-  'E9',
-  'FF',
-  '2B',
-  '3D',
-  '4A',
-  '6F',
-  '8C',
-  'D4',
-] as const
+import { SeededRandom } from '@/shared/random/seeded-random'
+import { BREACH_CODES, BREACH_SEED_STREAMS } from '@cyberpunk/constants/breach'
 
-export type BreachCode = { size: number; cells: string[]; path: number[] }
-
-const hashSeed = (seed: string) => {
-  let hash = 2166136261
-  for (let i = 0; i < seed.length; i++) {
-    hash ^= seed.charCodeAt(i)
-    hash = Math.imul(hash, 16777619)
-  }
-  return hash >>> 0
-}
-
-const mulberry32 = (seed: number) => {
-  let state = seed
-  return () => {
-    state = (state + 0x6d2b79f5) | 0
-    let t = state
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
+type BreachCode = { size: number; cells: string[]; path: number[] }
 
 /**
  * A deterministic matrix for a destination, so re-renders never reshuffle it. The path follows
  * the Breach Protocol rule: a cell in row 0, then alternately a free cell in the current column
  * and in the current row.
  */
-export const buildBreachCode = (
-  seed: string,
-  size: number,
-  steps: number,
-): BreachCode => {
-  const random = mulberry32(hashSeed(seed))
-  const pick = <T>(items: readonly T[]) => items[Math.floor(random() * items.length)]
+const buildBreachCode = (seed: string, size: number, steps: number): BreachCode => {
+  const random = SeededRandom.fromString(seed)
 
-  const cells = Array.from({ length: size * size }, () => pick(HEX))
+  const cells = Array.from({ length: size * size }, () => random.pick(BREACH_CODES))
   const path: number[] = []
   let row = 0
   let col = 0
@@ -61,7 +22,7 @@ export const buildBreachCode = (
       alongRow ? row * size + k : k * size + col,
     ).filter((cell) => !path.includes(cell))
     if (free.length === 0) break
-    const cell = pick(free)
+    const cell = random.pick(free)
     path.push(cell)
     row = Math.floor(cell / size)
     col = cell % size
@@ -102,20 +63,19 @@ export const buildBreachPuzzle = (
   const { cells, path } = buildBreachCode(seed, size, lead + sequence)
   const planted = path.slice(lead)
 
-  const reroll = mulberry32(hashSeed(`${seed}:sequence`))
+  const reroll = SeededRandom.fromString(`${seed}:${BREACH_SEED_STREAMS.sequence}`)
   for (let k = 1; k < planted.length; k++) {
     const previous = cells[planted[k - 1]]
     if (cells[planted[k]] !== previous) continue
-    const others = HEX.filter((code) => code !== previous)
-    cells[planted[k]] = others[Math.floor(reroll() * others.length)]
+    cells[planted[k]] = reroll.pick(BREACH_CODES.filter((code) => code !== previous))
   }
   const codes = planted.map((cell) => cells[cell])
 
-  const random = mulberry32(hashSeed(`${seed}:decoys`))
+  const random = SeededRandom.fromString(`${seed}:${BREACH_SEED_STREAMS.decoys}`)
   const open = cells.map((_, cell) => cell).filter((cell) => !path.includes(cell))
   for (let k = 0; k < decoys && open.length > 0; k++) {
-    const [cell] = open.splice(Math.floor(random() * open.length), 1)
-    cells[cell] = codes[Math.floor(random() * codes.length)]
+    const [cell] = open.splice(random.int(open.length), 1)
+    cells[cell] = random.pick(codes)
   }
 
   return { size, cells, sequence: codes, buffer, path }

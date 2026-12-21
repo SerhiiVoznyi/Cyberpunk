@@ -1,27 +1,31 @@
 import { useEffect, useState } from 'react'
 
+import { TRACE_ID } from '@cyberpunk/constants/netwatch'
+import { TRACING } from '@cyberpunk/content/netwatch'
+
 import {
   type ClientRow,
   clientRows,
   fetchClientAddress,
   readClientSnapshot,
   UNRESOLVED,
-} from '@cyberpunk/services'
-
-const TRACING = 'Tracing…'
+} from './client-info'
 
 const traceId = () =>
-  `NW-${Array.from(crypto.getRandomValues(new Uint8Array(4)), (byte) =>
+  `${TRACE_ID.prefix}${Array.from(crypto.getRandomValues(new Uint8Array(TRACE_ID.bytes)), (byte) =>
     byte.toString(16).padStart(2, '0'),
   )
     .join('')
     .toUpperCase()}`
 
+/** `2026-12-21 14:50:34`: an ISO timestamp to the second, as a log line shows it. */
+const logTime = (date: Date) => date.toISOString().replace('T', ' ').slice(0, 19)
+
 /** Everything this browser gives away, read once on mount; the address arrives later. */
 export const useClientTrace = () => {
   const [opened] = useState(() => ({
     id: traceId(),
-    at: new Date().toISOString().replace('T', ' ').slice(0, 19),
+    at: logTime(new Date()),
     client: readClientSnapshot(),
   }))
   const [ip, setIp] = useState<string | null>(null)

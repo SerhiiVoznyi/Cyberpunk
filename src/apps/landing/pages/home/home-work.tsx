@@ -1,8 +1,8 @@
 import './home-work.sass'
-import { cssVars } from '@/shared/style/css'
 
 import { useRef } from 'react'
 
+import { cssVars } from '@/shared/dom/style'
 import { CASE_STUDIES, type CaseStudy } from '@/shared/track-record'
 import { ICONS } from '@landing/components/icons/icon-registry'
 import { CheckIcon } from '@landing/components/icons/icons'

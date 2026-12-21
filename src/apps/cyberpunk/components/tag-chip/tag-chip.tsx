@@ -1,6 +1,6 @@
 import './tag-chip.sass'
 
-import { cx } from '@cyberpunk/lib/cx'
+import { cx } from '@/shared/dom/style'
 
 type TagChipProps = {
   tag: string

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { BREACH_GAME } from '@cyberpunk/content/breach-game'
+import { BREACH_GAME } from '@cyberpunk/constants/breach'
 
 import { buildBreachPuzzle } from './breach-code'
 import { resolveBreachSettings } from './breach-config'

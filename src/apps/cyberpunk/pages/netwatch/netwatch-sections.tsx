@@ -1,12 +1,12 @@
 import { CyanPill, GlitchText, HazardRule } from '@cyberpunk/components'
+import { MAP_PATH } from '@cyberpunk/constants/routes'
 import { NETWATCH } from '@cyberpunk/content/netwatch'
-import { useBlackwallGate } from '@cyberpunk/lib/reader'
+import { useBlackwallGate, useCalmMotion } from '@cyberpunk/lib/reader'
 
 import { ClientDossier } from './client-dossier'
 import { NetwatchAgent } from './netwatch-agent'
 import { NetwatchLogo } from './netwatch-logo'
 import { useClientTrace } from './use-client-trace'
-import { useCalmMotion } from './use-netwatch-fx'
 
 /** Surveillance furniture behind the warning: the shield watermark and a radar sweep. Decorative. */
 export const NetwatchSurveillance = () => (
@@ -59,7 +59,7 @@ export const NetwatchWarning = () => {
           </p>
           <div className="netwatch__actions">
             <CyanPill
-              to="/"
+              to={MAP_PATH}
               icon="la-map-marked-alt"
               tone="yellow">
               Return to map

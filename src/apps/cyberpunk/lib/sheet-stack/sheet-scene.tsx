@@ -1,13 +1,14 @@
-import './sheet-stack.sass'
-
 import { type ReactNode, useRef } from 'react'
 
-import { cx } from '../cx'
+import { cx } from '@/shared/dom/style'
+
 import { useReader } from '../reader'
 import { usePointerParallax } from './use-pointer-parallax'
 
+export type SceneKind = 'map' | 'art' | 'paper' | 'split'
+
 type SheetSceneProps = {
-  kind: 'map' | 'art' | 'paper' | 'split'
+  kind: SceneKind
   className?: string
   /** Flat UI drawn above the 3D rig, outside depth sorting and parallax. */
   overlay?: ReactNode

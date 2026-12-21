@@ -1,21 +1,15 @@
 import './collection.sass'
 
-import { BackToMap, DisplayTitle } from '@cyberpunk/components'
+import { DisplayTitle, MobileHeader, Spread } from '@cyberpunk/components'
+import { DEPTH } from '@cyberpunk/constants/depth'
 import { countOf, type Shelf } from '@cyberpunk/content/collections'
 import { spreadById } from '@cyberpunk/content/spreads'
-import { type CSSVars, cx } from '@cyberpunk/lib/cx'
-import {
-  Plate,
-  Sheet,
-  SheetScene,
-  SheetStack,
-  SheetStackProvider,
-} from '@cyberpunk/lib/sheet-stack'
+import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 
 import { COLLECTION_THEMES } from '../collection-themes/collection-themes'
 import { SignalLostPage } from '../signal-lost/signal-lost'
 import { CollectionAbout } from './collection-sections'
-import { COLLECTION_ORDER, collectionSheets } from './collection-sheets'
+import { collectionSheets } from './collection-sheets'
 
 /** The list spread of a collection chapter, dressed in the chapter's theme. */
 export const CollectionPage = ({ shelf }: { shelf: Shelf }) => {
@@ -25,49 +19,72 @@ export const CollectionPage = ({ shelf }: { shelf: Shelf }) => {
   const theme = COLLECTION_THEMES[shelf.theme]
   const sheets = collectionSheets(theme.sheets)
   const { Backdrop, Index } = theme
+  const layers = (
+    <>
+      <Plate
+        src={shelf.plate}
+        depth={DEPTH.backdrop}
+        tone={theme.plateTone}
+      />
+      <Backdrop />
+    </>
+  )
 
   return (
-    <SheetScene
+    <Spread
       kind="paper"
-      className={cx('collection', theme.className)}
-      overlay={<BackToMap className="spread-back" />}>
-      <SheetStackProvider initialOrder={COLLECTION_ORDER}>
-        <Plate
-          src={shelf.plate}
-          depth={3}
-          tone={theme.plateTone}
-        />
-        <Backdrop />
-        <div
-          className="collection__title layer"
-          style={{ '--layer-depth': 1 } as CSSVars}>
-          <DisplayTitle
+      block="collection"
+      className={theme.className}
+      sheets={{
+        label: `${spread.label} sheets`,
+        items: [
+          {
+            meta: sheets.index,
+            body: (
+              <Index
+                shelf={shelf}
+                spread={spread}
+              />
+            ),
+            aside: <>{countOf(shelf)}</>,
+          },
+          {
+            meta: sheets.about,
+            body: (
+              <CollectionAbout
+                shelf={shelf}
+                spread={spread}
+              />
+            ),
+          },
+        ],
+      }}
+      desktop={{
+        layers,
+        title: (
+          <Layer
+            depth={DEPTH.title}
+            className="collection__title">
+            <DisplayTitle
+              lines={[spread.label]}
+              size="lg"
+              tone={theme.titleTone}
+              spreadHeading
+            />
+            <p className="spread-kicker collection__kicker">{shelf.kicker}</p>
+          </Layer>
+        ),
+        stack: { className: 'collection__stack' },
+      }}
+      phone={{
+        layers,
+        title: (
+          <MobileHeader
             lines={[spread.label]}
-            size="lg"
-            tone={theme.titleTone}
-            spreadHeading
+            kicker={countOf(shelf)}
           />
-          <p className="spread-kicker collection__kicker">{shelf.kicker}</p>
-        </div>
-        <SheetStack
-          label={`${spread.label} sheets`}
-          className="collection__stack">
-          <Sheet
-            {...sheets.index}
-            aside={<>{countOf(shelf)}</>}>
-            <Index
-              shelf={shelf}
-              spread={spread}
-            />
-          </Sheet>
-          <Sheet {...sheets.about}>
-            <CollectionAbout
-              shelf={shelf}
-              spread={spread}
-            />
-          </Sheet>
-        </SheetStack>
-      </SheetStackProvider>
-    </SheetScene>
+        ),
+      }}
+    />
   )
 }

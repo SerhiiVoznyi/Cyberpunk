@@ -1,4 +1,5 @@
 import { useSoundtrack } from '@cyberpunk/lib/audio'
+import { pad2 } from '@cyberpunk/services'
 
 import { HudButton } from '../hud-button/hud-button'
 
@@ -25,7 +26,7 @@ export const SoundtrackControls = () => {
         <p className="soundtrack__readout">
           {isAvailable && track ? (
             <>
-              <span>{String(trackNumber).padStart(2, '0')}</span> — {track.title}
+              <span>{pad2(trackNumber)}</span> — {track.title}
             </>
           ) : (
             <>

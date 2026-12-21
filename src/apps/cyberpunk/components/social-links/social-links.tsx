@@ -1,31 +1,8 @@
 import './social-links.sass'
 
-import { PROFILE } from '@cyberpunk/content/profile'
-import { cx } from '@cyberpunk/lib/cx'
-
-const CHANNELS = [
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    detail: 'in/serhii-voznyi',
-    href: PROFILE.links.linkedIn,
-    icon: 'lab la-linkedin',
-  },
-  {
-    id: 'github',
-    label: 'GitHub',
-    detail: 'SerhiiVoznyi',
-    href: PROFILE.links.gitHub,
-    icon: 'lab la-github',
-  },
-  {
-    id: 'email',
-    label: 'Email',
-    detail: 'serhiivoznyi@gmail.com',
-    href: PROFILE.links.email,
-    icon: 'las la-envelope',
-  },
-] as const
+import { cx } from '@/shared/dom/style'
+import { isExternalUrl } from '@/shared/format/url'
+import { CHANNELS } from '@cyberpunk/content/channels'
 
 type SocialLinksProps = {
   variant?: 'rows' | 'inline'
@@ -35,7 +12,7 @@ type SocialLinksProps = {
 export const SocialLinks = ({ variant = 'rows', className }: SocialLinksProps) => (
   <ul className={cx('social-links', `social-links--${variant}`, className)}>
     {CHANNELS.map((channel) => {
-      const external = channel.href.startsWith('http')
+      const external = isExternalUrl(channel.href)
       return (
         <li key={channel.id}>
           <a

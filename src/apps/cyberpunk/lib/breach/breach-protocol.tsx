@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { BREACH_COPY } from '@cyberpunk/content/breach'
+
 import { BreachBoard } from './breach-board'
-import { matchedCount } from './breach-rules'
 import { useBreachGame } from './use-breach-game'
 
 /** The playable riddle: the board wired to the `BreachGameProvider` above it. */
 export const BreachProtocol = () => {
-  const game = useBreachGame()
-  const { puzzle, phase, picked, codes, attempt, canPick, pick, retry } = game
+  const { run, attempt, timeMs, hurryMs, pick, retry } = useBreachGame()
   const matrixRef = useRef<HTMLDivElement>(null)
   const retryRef = useRef<HTMLButtonElement>(null)
   const acted = useRef(false)
@@ -17,40 +17,41 @@ export const BreachProtocol = () => {
     picks: number
     code: string
   } | null>(null)
-  const playing = phase === 'ready' || phase === 'running'
+  const picks = run.picked.length
   const previewed =
-    playing && preview?.attempt === attempt && preview.picks === picked.length
+    run.playing && preview?.attempt === attempt && preview.picks === picks
       ? preview.code
       : null
   // Without a preview, the code the buffer needs next lights its twins in the matrix.
-  const target = playing
-    ? (previewed ?? puzzle.sequence[matchedCount(codes, puzzle.sequence)])
-    : null
+  const target = run.playing ? (previewed ?? run.nextCode) : null
 
   // A pick disables the button it was made with, so focus follows to the next legal line.
   useEffect(() => {
     if (!acted.current) return
-    if (phase === 'failed') retryRef.current?.focus()
-    else if (phase !== 'solved') {
+    if (run.phase === 'failed') retryRef.current?.focus()
+    else if (run.phase !== 'solved') {
       matrixRef.current
         ?.querySelector<HTMLButtonElement>('button:not(:disabled)')
         ?.focus()
     }
-  }, [picked.length, phase, attempt])
+  }, [picks, run.phase, attempt])
 
   return (
     <BreachBoard
-      {...game}
+      run={run}
+      attempt={attempt}
+      timeMs={timeMs}
+      hurryMs={hurryMs}
       target={target}
       previewed={previewed}
       controls={{
-        canPick,
+        canPick: (cell) => run.canPick(cell),
         onPick: (cell) => {
           acted.current = true
           pick(cell)
         },
         onPreview: (code) =>
-          setPreview(previewed === code ? null : { attempt, picks: picked.length, code }),
+          setPreview(previewed === code ? null : { attempt, picks, code }),
         onRetry: () => {
           acted.current = true
           retry()
@@ -65,21 +66,8 @@ export const BreachProtocol = () => {
 /** The pick rules, shared by the gate's manual and the free-play game's. */
 export const BreachRules = () => (
   <ol className="sheet-list">
-    <li>
-      Your first pick comes from the top row. The sequence rarely starts there, so spend
-      the buffer&rsquo;s spare slots lining it up.
-    </li>
-    <li>
-      Each pick switches direction: after a row, pick from the column through that code,
-      then from the row through the next one, and so on.
-    </li>
-    <li>
-      Picking the same code twice in a row takes no buffer slot, so a repeat lets you turn
-      without spending one.
-    </li>
-    <li>
-      Land the whole sequence, in order and in one unbroken run, before the buffer fills
-      or the clock runs out.
-    </li>
+    {BREACH_COPY.rules.map((rule) => (
+      <li key={rule}>{rule}</li>
+    ))}
   </ol>
 )

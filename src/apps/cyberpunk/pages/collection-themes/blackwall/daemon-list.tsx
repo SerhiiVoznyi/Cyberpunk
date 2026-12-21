@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom'
 
+import { cssVars } from '@/shared/dom/style'
+import { CODENAME_EXTENSION, RAM_SLOTS } from '@cyberpunk/constants/collections'
+import { LIST_STAGGER_MS } from '@cyberpunk/constants/timing'
 import type { CollectionItem } from '@cyberpunk/content/collections'
 import { childPath, type SpreadMeta } from '@cyberpunk/content/spreads'
-import { type CSSVars } from '@cyberpunk/lib/cx'
-import { formatPostDate } from '@cyberpunk/services'
+import { formatPostDate, pad2 } from '@cyberpunk/services'
 
 import type { ThemeListProps } from '../collection-theme'
-import { codenameOf, pad2 } from '../theme-helpers'
-import { daemonState, RAM_SLOTS, ramCost } from './daemon'
+import { codenameOf } from '../theme-helpers'
+import { daemonState, ramCost } from './daemon'
 
 export const RamBar = ({ cost }: { cost: number }) => (
   <span
@@ -35,7 +37,7 @@ const DaemonRow = ({
 }) => (
   <li
     className="daemon"
-    style={{ '--daemon-delay': `${index * 90}ms` } as CSSVars}>
+    style={cssVars({ '--daemon-delay': `${index * LIST_STAGGER_MS}ms` })}>
     <Link
       to={childPath(spread, item.slug)}
       className="daemon__link">
@@ -49,7 +51,7 @@ const DaemonRow = ({
         <span
           className="daemon__codename"
           aria-hidden="true">
-          {codenameOf(item, 'dmn')}
+          {codenameOf(item, CODENAME_EXTENSION.blackwall)}
         </span>
       </span>
       <span className="daemon__state">{daemonState(item.status)}</span>

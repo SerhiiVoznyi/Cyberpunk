@@ -2,8 +2,9 @@ import './netwatch-agent.sass'
 
 import { VisuallyHidden } from '@mantine/core'
 
+import { cx } from '@/shared/dom/style'
+import { AGENT_DELAY_MS, TYPING_MS } from '@cyberpunk/constants/netwatch'
 import { NETWATCH_AGENT } from '@cyberpunk/content/netwatch'
-import { cx } from '@cyberpunk/lib/cx'
 
 import { NetwatchLogo } from './netwatch-logo'
 import { useTyped } from './use-netwatch-fx'
@@ -21,11 +22,11 @@ type NetwatchAgentProps = {
 export const NetwatchAgent = ({
   state,
   calm,
-  delay = 600,
+  delay = AGENT_DELAY_MS,
   className,
 }: NetwatchAgentProps) => {
   const message = state === 'live' ? NETWATCH_AGENT.warning : NETWATCH_AGENT.farewell
-  const { shown } = useTyped(message, { speed: 22, delay, calm })
+  const shown = useTyped(message, { speed: TYPING_MS.agent, delay, calm })
 
   return (
     <section

@@ -2,7 +2,9 @@ import './mobile-header.sass'
 
 import type { ReactNode } from 'react'
 
-import { type CSSVars, cx } from '@cyberpunk/lib/cx'
+import { cx } from '@/shared/dom/style'
+import { DEPTH } from '@cyberpunk/constants/depth'
+import { layerDepth } from '@cyberpunk/lib/sheet-stack'
 
 import { DisplayTitle } from '../display-title/display-title'
 
@@ -26,7 +28,7 @@ export const MobileHeader = ({
   <header
     className={cx('mobile-header', 'layer', className)}
     data-clamp={clamp}
-    style={{ '--layer-depth': 0 } as CSSVars}>
+    style={layerDepth(DEPTH.panel)}>
     <DisplayTitle
       lines={[lines.join(' ')]}
       size="md"

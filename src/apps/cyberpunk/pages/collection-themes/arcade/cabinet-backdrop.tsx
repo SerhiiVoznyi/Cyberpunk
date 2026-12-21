@@ -1,6 +1,8 @@
 import './arcade.sass'
 import './arcade.mobile.sass'
 
+import { DEPTH } from '@cyberpunk/constants/depth'
+import { useDecorated } from '@cyberpunk/lib/reader'
 import { Plate } from '@cyberpunk/lib/sheet-stack'
 
 import { PixelSprite } from './pixel-sprite'
@@ -9,9 +11,11 @@ import { PixelSprite } from './pixel-sprite'
  * The cabinet around the stage: candy side art, a chasing-light marquee, a credits readout,
  * pixel sprites and CRT scanlines. Decorative.
  */
-export const CabinetBackdrop = ({ decorated = true }: { decorated?: boolean }) => (
+export const CabinetBackdrop = () => {
+  const decorated = useDecorated()
+  return (
   <Plate
-    depth={2.5}
+    depth={DEPTH.themeBackdrop}
     className="cabinet-backdrop">
     <div
       className="cabinet-backdrop__fx"
@@ -61,4 +65,5 @@ export const CabinetBackdrop = ({ decorated = true }: { decorated?: boolean }) =
       <span className="cabinet-backdrop__scanlines" />
     </div>
   </Plate>
-)
+  )
+}

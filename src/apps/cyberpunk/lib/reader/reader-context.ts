@@ -3,20 +3,15 @@ import { createContext } from 'react'
 export type ViewMode = 'spread' | 'single' | 'phone'
 export type FxMode = 'full' | 'reduced'
 
-export const ZOOM_MIN = 1
-export const ZOOM_MAX = 2.5
-export const ZOOM_STEP = 0.5
-
-export type ReaderValue = {
+type ReaderValue = {
   viewMode: ViewMode
-  /** Phone portrait: every route renders its mobile component and the chrome lives in a drawer. */
+  /** Phone portrait: every route renders its phone layout and the chrome lives in a drawer. */
   isPhone: boolean
   canToggleView: boolean
   toggleViewMode: () => void
   zoom: number
   zoomIn: () => void
   zoomOut: () => void
-  zoomTo: (zoom: number) => void
   resetZoom: () => void
   fx: FxMode
   toggleFx: () => void

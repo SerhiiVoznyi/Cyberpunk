@@ -1,15 +1,11 @@
 import './experience.sass'
+import './experience.mobile.sass'
 
-import { BackToMap, Decal, DisplayTitle } from '@cyberpunk/components'
+import { Decal, DisplayTitle, MobileHeader, Spread } from '@cyberpunk/components'
+import { PLATES, SERPENT_DECAL } from '@cyberpunk/constants/assets'
+import { DEPTH } from '@cyberpunk/constants/depth'
 import { PROFILE } from '@cyberpunk/content/profile'
-import type { CSSVars } from '@cyberpunk/lib/cx'
-import {
-  Plate,
-  Sheet,
-  SheetScene,
-  SheetStack,
-  SheetStackProvider,
-} from '@cyberpunk/lib/sheet-stack'
+import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 
 import {
   ExperienceCareer,
@@ -17,51 +13,65 @@ import {
   ExperienceProjects,
   ExperienceStack,
 } from './experience-sections'
-import { EXPERIENCE_ORDER, EXPERIENCE_SHEETS } from './experience-sheets'
+import { EXPERIENCE_SHEETS } from './experience-sheets'
 
 export const ExperiencePage = () => (
-  <SheetScene
+  <Spread
     kind="split"
-    className="experience"
-    overlay={<BackToMap className="spread-back" />}>
-    <SheetStackProvider initialOrder={EXPERIENCE_ORDER}>
-      <Plate
-        src="/assets/art/server-hall.webp"
-        depth={2}
-        region="right"
-        glitch
-        caption="Plate // Where the systems live"
-      />
-      <Decal
-        src="/assets/art/logo-serpent-s.webp"
-        className="experience__decal"
-      />
-      <div
-        className="experience__title layer"
-        style={{ '--layer-depth': 1 } as CSSVars}>
-        <p className="spread-kicker">Experience // {PROFILE.experience} in the field</p>
-        <DisplayTitle
-          lines={['Experience']}
-          size="lg"
-          spreadHeading
+    block="experience"
+    sheets={{
+      label: 'Experience sheets',
+      items: [
+        { meta: EXPERIENCE_SHEETS.career, body: <ExperienceCareer /> },
+        { meta: EXPERIENCE_SHEETS.projects, body: <ExperienceProjects /> },
+        { meta: EXPERIENCE_SHEETS.impact, body: <ExperienceImpact /> },
+        { meta: EXPERIENCE_SHEETS.stack, body: <ExperienceStack /> },
+      ],
+    }}
+    desktop={{
+      layers: (
+        <>
+          <Plate
+            src={PLATES.serverHall}
+            depth={DEPTH.sidePlate}
+            region="right"
+            glitch
+            caption="Plate // Where the systems live"
+          />
+          <Decal
+            src={SERPENT_DECAL}
+            className="experience__decal"
+          />
+        </>
+      ),
+      title: (
+        <Layer
+          depth={DEPTH.title}
+          className="experience__title">
+          <p className="spread-kicker">Experience // {PROFILE.experience} in the field</p>
+          <DisplayTitle
+            lines={['Experience']}
+            size="lg"
+            spreadHeading
+          />
+        </Layer>
+      ),
+      stack: { region: 'left' },
+    }}
+    phone={{
+      layers: (
+        <Plate
+          src={PLATES.serverHall}
+          depth={DEPTH.backdrop}
+          tone="dim"
         />
-      </div>
-      <SheetStack
-        label="Experience sheets"
-        region="left">
-        <Sheet {...EXPERIENCE_SHEETS.career}>
-          <ExperienceCareer />
-        </Sheet>
-        <Sheet {...EXPERIENCE_SHEETS.projects}>
-          <ExperienceProjects />
-        </Sheet>
-        <Sheet {...EXPERIENCE_SHEETS.impact}>
-          <ExperienceImpact />
-        </Sheet>
-        <Sheet {...EXPERIENCE_SHEETS.stack}>
-          <ExperienceStack />
-        </Sheet>
-      </SheetStack>
-    </SheetStackProvider>
-  </SheetScene>
+      ),
+      title: (
+        <MobileHeader
+          lines={['Experience']}
+          kicker={PROFILE.experience}
+        />
+      ),
+    }}
+  />
 )

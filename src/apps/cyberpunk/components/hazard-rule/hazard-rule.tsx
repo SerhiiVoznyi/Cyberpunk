@@ -1,6 +1,6 @@
 import './hazard-rule.sass'
 
-import { cx } from '@cyberpunk/lib/cx'
+import { cx } from '@/shared/dom/style'
 
 type HazardRuleProps = {
   tone?: 'yellow' | 'ink' | 'red'

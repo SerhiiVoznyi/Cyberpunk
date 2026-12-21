@@ -3,18 +3,21 @@ import {
   HalftoneOverlay,
   NdaNote,
   Sticker,
-  TagChip,
+  TagChips,
 } from '@cyberpunk/components'
+import { ROLE_STACK_ITEMS } from '@cyberpunk/constants/ui'
 import { EMPLOYERS } from '@cyberpunk/content/career'
 import { PROFILE } from '@cyberpunk/content/profile'
 import { STICKERS } from '@cyberpunk/content/stickers'
+import { useDecorated } from '@cyberpunk/lib/reader'
+
+import { GlanceStrip } from './glance-strip'
 
 const current = EMPLOYERS.at(0)
 
-/** `decorated={false}` drops stickers and overlays, for layouts that spend no space on them. */
-type SectionProps = { decorated?: boolean }
-
-export const ProfileSummary = ({ decorated = true }: SectionProps) => (
+export const ProfileSummary = () => {
+  const decorated = useDecorated()
+  return (
   <>
     {decorated && (
       <>
@@ -26,14 +29,7 @@ export const ProfileSummary = ({ decorated = true }: SectionProps) => (
       </>
     )}
     <p className="sheet-text sheet-text--lead">{PROFILE.summary}</p>
-    <dl className="glance-strip">
-      {PROFILE.glance.map((item) => (
-        <div key={item.label}>
-          <dt>{item.label}</dt>
-          <dd>{item.value}</dd>
-        </div>
-      ))}
-    </dl>
+    <GlanceStrip />
     <p className="sheet-text">{PROFILE.about}</p>
     <h3 className="sheet-subhead">What I focus on</h3>
     <ul className="sheet-list">
@@ -43,9 +39,12 @@ export const ProfileSummary = ({ decorated = true }: SectionProps) => (
     </ul>
     <p className="sheet-text">{PROFILE.values}</p>
   </>
-)
+  )
+}
 
-export const ProfileRole = ({ decorated = true }: SectionProps) => (
+export const ProfileRole = () => {
+  const decorated = useDecorated()
+  return (
   <>
     {decorated && (
       <Sticker
@@ -71,13 +70,16 @@ export const ProfileRole = ({ decorated = true }: SectionProps) => (
       <dt>Experience</dt>
       <dd>{PROFILE.experience}</dd>
       <dt>Stack</dt>
-      <dd>{PROFILE.stack.slice(0, 4).join(' · ')}</dd>
+      <dd>{PROFILE.stack.slice(0, ROLE_STACK_ITEMS).join(' · ')}</dd>
     </dl>
     <NdaNote />
   </>
-)
+  )
+}
 
-export const ProfileEducation = ({ decorated = true }: SectionProps) => (
+export const ProfileEducation = () => {
+  const decorated = useDecorated()
+  return (
   <>
     {decorated && (
       <Sticker
@@ -101,12 +103,7 @@ export const ProfileEducation = ({ decorated = true }: SectionProps) => (
       ))}
     </dl>
     <h3 className="sheet-subhead">Credentials</h3>
-    <ul className="chip-row">
-      {PROFILE.credentials.map((item) => (
-        <li key={item}>
-          <TagChip tag={item} />
-        </li>
-      ))}
-    </ul>
+    <TagChips items={PROFILE.credentials} />
   </>
-)
+  )
+}

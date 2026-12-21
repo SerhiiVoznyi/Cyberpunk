@@ -1,9 +1,10 @@
 import { useLocation } from 'react-router-dom'
 
+import { CHROME } from '@cyberpunk/content/chrome'
 import { NETWATCH } from '@cyberpunk/content/netwatch'
 import { useSpreadNavigation } from '@cyberpunk/lib/reader'
 
-import { HudLink } from '../hud-button/hud-button'
+import { MainSiteLink } from '../main-site-link/main-site-link'
 import { SoundtrackControls } from './soundtrack-controls'
 import { SpreadCounter } from './spread-counter'
 import { ViewModeToggle } from './view-mode-toggle'
@@ -12,7 +13,7 @@ import { ZoomControls } from './zoom-controls'
 export const BottomToolbar = () => {
   const { spread } = useSpreadNavigation()
   const { pathname } = useLocation()
-  const fallback = pathname === NETWATCH.path ? NETWATCH.label : 'Signal lost'
+  const fallback = pathname === NETWATCH.path ? NETWATCH.label : CHROME.signalLost
 
   return (
     <footer className="bottom-toolbar">
@@ -25,11 +26,7 @@ export const BottomToolbar = () => {
         <ViewModeToggle />
         <SoundtrackControls />
         <ZoomControls />
-        <HudLink
-          href="/"
-          icon="la-sign-out-alt"
-          label="Main site"
-        />
+        <MainSiteLink />
       </div>
     </footer>
   )

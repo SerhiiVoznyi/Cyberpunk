@@ -1,56 +1,70 @@
 import './contact.sass'
+import './contact.mobile.sass'
 
-import { BackToMap, Decal, DisplayTitle } from '@cyberpunk/components'
+import { Decal, DisplayTitle, MobileHeader, Spread } from '@cyberpunk/components'
+import { PLATES, SERPENT_DECAL } from '@cyberpunk/constants/assets'
+import { DEPTH } from '@cyberpunk/constants/depth'
 import { PROFILE } from '@cyberpunk/content/profile'
-import type { CSSVars } from '@cyberpunk/lib/cx'
-import {
-  Plate,
-  Sheet,
-  SheetScene,
-  SheetStack,
-  SheetStackProvider,
-} from '@cyberpunk/lib/sheet-stack'
+import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 
 import { ContactChannels, ContactSignal } from './contact-sections'
-import { CONTACT_ORDER, CONTACT_SHEETS } from './contact-sheets'
+import { CONTACT_SHEETS } from './contact-sheets'
 
 export const ContactPage = () => (
-  <SheetScene
+  <Spread
     kind="split"
-    className="contact"
-    overlay={<BackToMap className="spread-back" />}>
-    <SheetStackProvider initialOrder={CONTACT_ORDER}>
-      <Plate
-        src="/assets/art/city-plate-street.webp"
-        depth={2}
-        region="right"
-        glitch
-        caption={`Open relay // ${PROFILE.location}`}
-      />
-      <Decal
-        src="/assets/art/logo-serpent-s.webp"
-        className="contact__decal"
-        rotate={10}
-      />
-      <div
-        className="contact__title layer"
-        style={{ '--layer-depth': 1 } as CSSVars}>
-        <p className="spread-kicker">Contact // open a channel</p>
-        <DisplayTitle
-          lines={['Contact']}
-          spreadHeading
+    block="contact"
+    sheets={{
+      label: 'Contact sheets',
+      items: [
+        { meta: CONTACT_SHEETS.channels, body: <ContactChannels /> },
+        { meta: CONTACT_SHEETS.signal, body: <ContactSignal /> },
+      ],
+    }}
+    desktop={{
+      layers: (
+        <>
+          <Plate
+            src={PLATES.street}
+            depth={DEPTH.sidePlate}
+            region="right"
+            glitch
+            caption={`Open relay // ${PROFILE.location}`}
+          />
+          <Decal
+            src={SERPENT_DECAL}
+            className="contact__decal"
+            rotate={10}
+          />
+        </>
+      ),
+      title: (
+        <Layer
+          depth={DEPTH.title}
+          className="contact__title">
+          <p className="spread-kicker">Contact // open a channel</p>
+          <DisplayTitle
+            lines={['Contact']}
+            spreadHeading
+          />
+        </Layer>
+      ),
+      stack: { region: 'left' },
+    }}
+    phone={{
+      layers: (
+        <Plate
+          src={PLATES.street}
+          depth={DEPTH.backdrop}
+          tone="dim"
         />
-      </div>
-      <SheetStack
-        label="Contact sheets"
-        region="left">
-        <Sheet {...CONTACT_SHEETS.channels}>
-          <ContactChannels />
-        </Sheet>
-        <Sheet {...CONTACT_SHEETS.signal}>
-          <ContactSignal />
-        </Sheet>
-      </SheetStack>
-    </SheetStackProvider>
-  </SheetScene>
+      ),
+      title: (
+        <MobileHeader
+          lines={['Contact']}
+          kicker="Open a channel"
+        />
+      ),
+    }}
+  />
 )

@@ -1,9 +1,9 @@
 import './home-services.sass'
-import { cssVars } from '@/shared/style/css'
 
 import { useRef, useState } from 'react'
 import { Tabs } from '@mantine/core'
 
+import { cssVars } from '@/shared/dom/style'
 import { SERVICE_SHEEN_ANIMATION, SERVICES_EXPLORER_ID } from '@landing/constants/dom'
 import { SERVICES_ROW_QUERY } from '@landing/constants/media'
 import { SECTIONS, sectionTitleId } from '@landing/constants/routes'

@@ -1,3 +1,5 @@
+import { PLATES } from '@cyberpunk/constants/assets'
+
 import { byNewest, type Shelf } from '../collections'
 import { VIDEO_DOWNLOADER } from './video-downloader'
 
@@ -10,7 +12,7 @@ export const APPLICATIONS_SHELF: Shelf = {
   items: APPLICATIONS,
   noun: ['daemon', 'daemons'],
   kicker: 'Blackwall // daemon registry',
-  plate: '/assets/art/blackwall-wall.webp',
+  plate: PLATES.blackwall,
   about: [
     'Behind the Blackwall every application I built runs as a daemon: designed, written and shipped end to end, outside the day job.',
     'Open a daemon to read its readme, its signature and the stack it runs on, then execute it from its links.',

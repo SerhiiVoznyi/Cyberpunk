@@ -1,5 +1,4 @@
-import { cx } from '@/shared/style/css'
-
+import { cx } from '@/shared/dom/style'
 import { PROFILE_FACTS } from '@/shared/profile'
 
 type StatusLineProps = {

@@ -3,14 +3,16 @@ import './read-mode.sass'
 import { Suspense, use } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
-import { CyanPill, DisplayTitle, HazardRule, TagChip } from '@cyberpunk/components'
+import { pageTitle } from '@/shared/site'
+import { CyanPill, DisplayTitle, HazardRule, TagChips } from '@cyberpunk/components'
+import { PROFILE } from '@cyberpunk/content/profile'
 import {
   entryPath,
   JOURNAL_INDEX,
   readModePath,
   SPREADS,
 } from '@cyberpunk/content/spreads'
-import { fetchPost, formatPostDate } from '@cyberpunk/services'
+import { fetchPost, formatPostDate, formatReadingTime } from '@cyberpunk/services'
 
 const JOURNAL_PATH = SPREADS[JOURNAL_INDEX].path
 
@@ -26,7 +28,7 @@ const ReadModeLoading = () => (
 
 const ReadModeMissing = () => (
   <div className="read-mode__sheet">
-    <title>Entry not found — Serhii Voznyi</title>
+    <title>{pageTitle('Entry not found')}</title>
     <p className="read-mode__kicker read-mode__kicker--red">
       Error 404 // entry not found
     </p>
@@ -54,11 +56,11 @@ const ReadModeContent = ({ slug }: { slug: string }) => {
 
   return (
     <article className="read-mode__sheet">
-      <title>{`${post.title} — Serhii Voznyi`}</title>
+      <title>{pageTitle(post.title)}</title>
       <header className="read-mode__header">
         <p className="read-mode__kicker">
           Journal entry // <time dateTime={post.date}>{formatPostDate(post.date)}</time>{' '}
-          // {post.readingMinutes} min read
+          // {formatReadingTime(post.readingMinutes)}
         </p>
         <DisplayTitle
           lines={[post.title]}
@@ -67,15 +69,10 @@ const ReadModeContent = ({ slug }: { slug: string }) => {
           className="read-mode__title"
         />
         {post.tags.length > 0 && (
-          <ul
-            className="chip-row"
-            aria-label="Tags">
-            {post.tags.map((tag) => (
-              <li key={tag}>
-                <TagChip tag={tag} />
-              </li>
-            ))}
-          </ul>
+          <TagChips
+            items={post.tags}
+            label="Tags"
+          />
         )}
         <p className="read-mode__lead">{post.summary}</p>
       </header>
@@ -127,7 +124,7 @@ const ReadMode = ({ slug }: { slug: string }) => (
       <Link
         to={JOURNAL_PATH}
         className="read-mode__brand">
-        Serhii Voznyi <span aria-hidden="true">//</span> <span>Read mode</span>
+        {PROFILE.name} <span aria-hidden="true">//</span> <span>Read mode</span>
       </Link>
       <CyanPill
         to={entryPath(slug)}

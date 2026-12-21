@@ -1,3 +1,5 @@
+import { MAP_PATH } from '@cyberpunk/constants/routes'
+import { LATEST_ON_MAP } from '@cyberpunk/constants/ui'
 import {
   formatCount,
   formatPostDate,
@@ -5,17 +7,16 @@ import {
   type PostSummary,
 } from '@cyberpunk/services'
 
-import { type PerkIcon, perkIconUrl } from './perks'
+import type { PerkIcon } from './perks'
 import {
   type ChapterPerk,
   entryPath,
+  entryVisitId,
   formatSpreadNumber,
   JOURNAL_INDEX,
   type SpreadMeta,
   SPREADS,
 } from './spreads'
-
-export { type PerkIcon, perkIconUrl }
 
 /** One stop of the website map: every spread, plus the newest entries. */
 export type SiteStop = {
@@ -31,24 +32,19 @@ export type SiteStop = {
   place: string
 }
 
-/** The map shows the newest entry; the Archive chapter opens the whole journal. */
-export const LATEST_ON_MAP = 1
-
 const entrySpread = (post: PostSummary): SpreadMeta => ({
-  id: `post:${post.slug}`,
+  id: entryVisitId(post.slug),
   path: entryPath(post.slug),
   label: post.title,
   chapter: 'Journal',
-  kind: 'split',
   teaser: post.summary,
-  date: post.date,
 })
 
 const journalStops = (journal: SpreadMeta): SiteStop[] =>
   getJournalManifest()
     .latest.slice(0, LATEST_ON_MAP)
     .map((post) => ({
-      id: `post:${post.slug}`,
+      id: entryVisitId(post.slug),
       kind: 'entry',
       number: `#${formatCount(post.position)}`,
       spread: entrySpread(post),
@@ -77,7 +73,7 @@ const chapterStop = (
 const buildRoute = (): SiteStop[] =>
   SPREADS.flatMap((spread, index): SiteStop[] => {
     const number = formatSpreadNumber(index)
-    if (spread.path === '/') {
+    if (spread.path === MAP_PATH) {
       return [
         {
           id: spread.id,
@@ -95,6 +91,30 @@ const buildRoute = (): SiteStop[] =>
     const stop = chapterStop(spread, number, spread.perk)
     return index === JOURNAL_INDEX ? [stop, ...journalStops(spread)] : [stop]
   })
+
+/** The Map board's phrasing: tooltips, the start-over hint, the trap socket and the exit plug. */
+export const BOARD_COPY = {
+  kind: { root: 'Root', chapter: 'Chapter', entry: 'Entry' } satisfies Record<
+    SiteStop['kind'],
+    string
+  >,
+  iced: 'ICE protected',
+  resetHint: {
+    idle: 'Press to start over',
+    armed: 'Press again to clear progress',
+    cleared: 'Progress cleared',
+  },
+  trap: {
+    label: 'Unregistered node',
+    teaser: 'Traffic is moving through a socket that is on no map.',
+  },
+  jack: {
+    label: 'Jack out to the main site',
+    name: 'Jack out',
+    place: 'Main site',
+    teaser: 'Unplug from the artbook and return to the standard site.',
+  },
+} as const
 
 /** Every stop in reading order; the board, the drawer list, the counter and prev/next agree. */
 export const SITE_ROUTE: readonly SiteStop[] = buildRoute()

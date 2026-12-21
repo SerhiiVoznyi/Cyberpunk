@@ -1,5 +1,4 @@
-import { cssVars } from '@/shared/style/css'
-
+import { cssVars } from '@/shared/dom/style'
 import { SeededRandom } from '@/shared/random/seeded-random'
 import {
   METEORS,

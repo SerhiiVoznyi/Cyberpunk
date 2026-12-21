@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { type CSSVars, cx } from '../cx'
+import { cssVars, cx } from '@/shared/dom/style'
 
 type PlateProps = {
   /** Raster art for the plate; omit it when the children draw the artwork themselves. */
@@ -33,13 +33,11 @@ export const Plate = ({
       className={cx('plate', 'layer', `plate--${region}`, className)}
       data-tone={tone}
       data-glitch={glitch ? '' : undefined}
-      style={
-        {
-          '--layer-depth': depth,
-          '--plate-src': src ? `url('${src}')` : undefined,
-          '--plate-focus': focus,
-        } as CSSVars
-      }>
+      style={cssVars({
+        '--layer-depth': depth,
+        '--plate-src': src ? `url('${src}')` : undefined,
+        '--plate-focus': focus,
+      })}>
       {src && (
         <div
           className="plate__art"

@@ -1,4 +1,5 @@
-import { CorpName, TagChip } from '@cyberpunk/components'
+import { CorpName, TagChips } from '@cyberpunk/components'
+import { PROJECT_EMBLEM_SIZE, projectEmblem } from '@cyberpunk/constants/assets'
 import type { Project } from '@cyberpunk/content/career'
 
 export const ProjectList = ({ projects }: { projects: readonly Project[] }) => (
@@ -11,10 +12,10 @@ export const ProjectList = ({ projects }: { projects: readonly Project[] }) => (
           <header className="project-card__header">
             <img
               className="project-card__emblem"
-              src={`/assets/art/projects/${project.id}.webp`}
+              src={projectEmblem(project.id)}
               alt=""
-              width={88}
-              height={88}
+              width={PROJECT_EMBLEM_SIZE}
+              height={PROJECT_EMBLEM_SIZE}
               loading="lazy"
               decoding="async"
             />
@@ -54,15 +55,10 @@ export const ProjectList = ({ projects }: { projects: readonly Project[] }) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <ul
-            className="chip-row"
-            aria-label="Stack">
-            {project.stack.map((item) => (
-              <li key={item}>
-                <TagChip tag={item} />
-              </li>
-            ))}
-          </ul>
+          <TagChips
+            items={project.stack}
+            label="Stack"
+          />
         </article>
       </li>
     ))}

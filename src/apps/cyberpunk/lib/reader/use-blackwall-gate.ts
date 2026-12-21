@@ -1,5 +1,8 @@
 import { useCallback, useMemo } from 'react'
-import { useLocalStorage } from '@mantine/hooks'
+
+import { STORAGE } from '@cyberpunk/constants/storage'
+
+import { useStored } from './use-stored'
 
 /**
  * Whether this reader proceeded past the Netwatch warning. Once engaged the Blackwall owns the
@@ -7,11 +10,7 @@ import { useLocalStorage } from '@mantine/hooks'
  * brings the warning back. Every other route keeps working.
  */
 export const useBlackwallGate = () => {
-  const [breached, setBreached] = useLocalStorage<boolean>({
-    key: 'sv:blackwall',
-    defaultValue: false,
-    getInitialValueInEffect: false,
-  })
+  const [breached, setBreached] = useStored(STORAGE.blackwall)
 
   const engage = useCallback(() => setBreached(true), [setBreached])
 

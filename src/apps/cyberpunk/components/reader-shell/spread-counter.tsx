@@ -1,6 +1,6 @@
 import { formatSpreadNumber } from '@cyberpunk/content/spreads'
 import { useSpreadNavigation } from '@cyberpunk/lib/reader'
-import { formatCount } from '@cyberpunk/services'
+import { formatCount, pad2 } from '@cyberpunk/services'
 
 import { HudButton } from '../hud-button/hud-button'
 
@@ -21,7 +21,7 @@ export const SpreadCounter = () => {
       <p className="spread-counter__readout">
         <span className="spread-counter__label">Spread:</span>{' '}
         <strong>{formatSpreadNumber(index)}</strong> <span>of</span>{' '}
-        <strong>{String(total).padStart(2, '0')}</strong>
+        <strong>{pad2(total)}</strong>
         {entry && (
           <span className="spread-counter__entry">
             {' // '}

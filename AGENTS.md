@@ -89,6 +89,8 @@ Lessons from the user's corrections of AI work. Read it before starting; it reco
 - **The working tree already has changes, including under `src/apps/cyberpunk/`.** For the app-scope check, snapshot `git diff --stat -- src/apps/cyberpunk` at the start and compare at the end, rather than expecting it to be empty.
 - **A session custom theme beats the stored preset.** When switching themes for checks by setting `localStorage['landing-theme']`, also set `active: false` in `sessionStorage['landing-theme-custom']`, or the custom palette keeps showing.
 - **The sticky header's `backdrop-filter` traps `position: fixed`.** Anything fixed inside the header is placed against the header, not the viewport (the first docked "try a theme" callout landed above the screen). Render fixed overlays into `document.body` with a portal, and check their rect with `getBoundingClientRect`.
+- **The import sorter treats any path ending in `css`, `scss` or `sass` as a stylesheet**, so a module named `…/css.ts` gets hoisted into the style imports. Name TypeScript modules so they don't end in `css` (the shared style helpers are `@/shared/dom/style`).
+- **Moving a `.sass` import changes the cascade order.** When stylesheets move between modules (merging the phone layouts into one page did), check computed styles before and after on every affected route; equal-specificity rules resolve by bundle order.
 - **Mantine `Tabs` Home and End only move focus**, while its arrow keys also select by default. With `activateTabWithKeyboard={false}` (the services cards) every key only moves focus and Enter or Space selects.
 ### Tool-specific gotchas (Cursor)
 

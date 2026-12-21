@@ -29,7 +29,7 @@ The rest of this section describes the artbook; its paths are relative to `/cybe
 - **Spread registry** (`src/apps/cyberpunk/content/spreads.ts`) — the ordered list of spreads behind the counter, prev/next, the map and turn direction. Each blog post is added as its own spread automatically.
 - **Pages** (`src/apps/cyberpunk/pages/`) — Map (`/`), Profile, Experience, Applications (`/experience/applications`, one page per app), Games (`/experience/games`, one playable page per game), Journal (`/blog`, the Archive on the Map), Article (`/blog/:slug`), Contact, and the Signal Lost 404. Every chapter is one entry in `SPREADS` (`src/apps/cyberpunk/content/spreads.ts`); applications and games are one file each under `src/apps/cyberpunk/content/applications/` and `src/apps/cyberpunk/content/games/`.
 - **Protected routes** (`src/apps/cyberpunk/content/breach.ts`) — list a path, a `'/prefix/*'` rule (everything under it) or a `'/prefix/**'` rule (the path and everything under it; the Journal uses `'/blog/**'`) in `PROTECTED_ROUTES` and it shows a playable Breach Protocol riddle at its own URL until the reader solves it; Retry builds a fresh matrix. It is a game gate, not access control: the content still ships to the browser.
-- **Breach balance** (`src/apps/cyberpunk/content/breach-game.ts`) — grid size, sequence length, buffer (defaults to sequence length + 2), lead-in picks, decoys and timers for the desktop and phone riddle.
+- **Breach balance** (`src/apps/cyberpunk/constants/breach.ts`) — grid size, sequence length, buffer (defaults to sequence length + 2), lead-in picks, decoys and timers for the desktop and phone riddle.
 
 Keyboard: arrow keys page between spreads, `M` mutes, `+` / `-` zoom, `Escape` resets zoom or returns to the map.
 

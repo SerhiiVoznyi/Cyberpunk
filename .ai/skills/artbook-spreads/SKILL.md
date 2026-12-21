@@ -9,57 +9,71 @@ Read [spread-architecture](../../rules/spread-architecture.md) and [design-syste
 
 ## Anatomy of a spread
 
+Every page is one `Spread` (`@cyberpunk/components`), which renders the desktop or the phone layout of the same sheets:
+
 ```tsx
-<SheetScene
+// experience-sheets.ts: ids and indexes come from the keys, front to back.
+export const EXPERIENCE_SHEETS = defineSheets({
+  about: { title: 'About', teaser: '…', edge: 'torn' },
+  focus: { title: 'What I do', teaser: '…' },
+})
+
+// experience.tsx
+<Spread
   kind="split"
-  className="experience"
-  overlay={<BackToMap className="spread-back" />}>
-  <SheetStackProvider initialOrder={['about', 'focus', 'stack']}>
-    <Plate
-      src="/assets/art/server-hall.webp"
-      depth={2}
-      region="right"
-      glitch
-      caption="…"
-    />
-    <Decal
-      src="/assets/art/logo-serpent-s.webp"
-      className="experience__decal"
-    />
-    <div
-      className="experience__title layer"
-      style={{ '--layer-depth': 1 } as CSSVars}>
-      <DisplayTitle
-        lines={['Experience']}
-        size="lg"
-        spreadHeading
+  block="experience"
+  sheets={{
+    label: 'Experience sheets',
+    items: [
+      { meta: EXPERIENCE_SHEETS.about, body: <ExperienceAbout /> },
+      { meta: EXPERIENCE_SHEETS.focus, body: <ExperienceFocus /> },
+    ],
+  }}
+  desktop={{
+    layers: (
+      <>
+        <Plate
+          src={PLATES.serverHall}
+          depth={DEPTH.sidePlate}
+          region="right"
+          glitch
+          caption="…"
+        />
+        <Decal
+          src={SERPENT_DECAL}
+          className="experience__decal"
+        />
+      </>
+    ),
+    title: (
+      <Layer
+        depth={DEPTH.title}
+        className="experience__title">
+        <DisplayTitle
+          lines={['Experience']}
+          size="lg"
+          spreadHeading
+        />
+      </Layer>
+    ),
+    stack: { region: 'left' },
+  }}
+  phone={{
+    layers: (
+      <Plate
+        src={PLATES.serverHall}
+        depth={DEPTH.backdrop}
+        tone="dim"
       />
-    </div>
-    <SheetStack
-      label="Experience sheets"
-      region="left">
-      <Sheet
-        id="about"
-        index={1}
-        title="About"
-        teaser="…"
-        edge="torn">
-        …
-      </Sheet>
-      <Sheet
-        id="focus"
-        index={2}
-        title="What I do"
-        teaser="…">
-        …
-      </Sheet>
-    </SheetStack>
-  </SheetStackProvider>
-</SheetScene>
+    ),
+    title: <MobileHeader lines={['Experience']} />,
+  }}
+/>
 ```
 
+- `Spread` builds the `SheetScene` (class `<block>`, plus `<block>-m` on phones), the `SheetStackProvider` (order from the items), the layers, the title and the `SheetStack`. `BackToMap` is the desktop `overlay` unless set; `wrap` puts providers (a riddle, a game run) around the title and the stack.
 - `kind` matches the registry entry: `map`, `art`, `paper` or `split`.
-- `initialOrder` lists sheet ids front to back.
+- Depths, plate paths and other numbers come from `src/apps/cyberpunk/constants/` (`DEPTH`, `PLATES`); sheet bodies read `useDecorated()` to skip decoration on phones.
 - `SheetStack` regions: `full`, `left`, `right`, `map`, or `full` plus a page class with a custom `inset`.
 - `Plate` props: `depth` (positive is farther), `region` (`full` / `left` / `right` / `figure`), `tone` (`color` / `mono` / `dim`), `glitch` (RGB-split fringe), `caption`, `focus` (crop). Plates have no zoom or magnify button; do not add one.
 - `Decal` defaults to depth `-1`, in front of the front sheet.

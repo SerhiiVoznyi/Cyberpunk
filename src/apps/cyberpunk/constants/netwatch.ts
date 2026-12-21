@@ -83,3 +83,6 @@ export const AGENT_DELAY_MS = 600
 
 /** The trace id: a prefix and this many random bytes. */
 export const TRACE_ID = { prefix: 'NW-', bytes: 4 } as const
+
+/** Placeholder brands Chromium adds to its client hints to defeat sniffing. */
+export const PLACEHOLDER_BRAND = /not.?a.?brand/i

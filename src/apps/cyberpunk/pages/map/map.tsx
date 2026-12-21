@@ -4,6 +4,7 @@ import './map.mobile.sass'
 import { DisplayTitle, HazardRule, MobileHeader, Spread } from '@cyberpunk/components'
 import { PLATES } from '@cyberpunk/constants/assets'
 import { DEPTH } from '@cyberpunk/constants/depth'
+import { MAP_PLATE_FOCUS } from '@cyberpunk/constants/map'
 import { PROFILE } from '@cyberpunk/content/profile'
 import { CHAPTERS, formatSpreadNumber, SPREADS } from '@cyberpunk/content/spreads'
 import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
@@ -13,22 +14,22 @@ import { MapBackdrop } from './map-backdrop'
 import { ChapterBriefing } from './map-sections'
 import { SkillTree } from './skill-tree'
 
-const PLATE_FOCUS = 'right center'
-
 // One briefing sheet per chapter; the board on desktop promotes the chapter it is aimed at.
 const briefings = () =>
   CHAPTERS.map((chapter, index) => ({
-  meta: {
-    id: chapter.id,
-    index: index + 1,
-    title: chapter.label,
-    teaser: chapter.teaser,
-    treatment: 'ink' as const,
-    edge: 'notched' as const,
-  },
-  body: <ChapterBriefing chapter={chapter}>{BRIEFINGS[chapter.id]?.()}</ChapterBriefing>,
-  aside: <>Spread {formatSpreadNumber(SPREADS.indexOf(chapter))}</>,
-}))
+    meta: {
+      id: chapter.id,
+      index: index + 1,
+      title: chapter.label,
+      teaser: chapter.teaser,
+      treatment: 'ink' as const,
+      edge: 'notched' as const,
+    },
+    body: (
+      <ChapterBriefing chapter={chapter}>{BRIEFINGS[chapter.id]?.()}</ChapterBriefing>
+    ),
+    aside: <>Spread {formatSpreadNumber(SPREADS.indexOf(chapter))}</>,
+  }))
 
 export const MapPage = () => (
   <Spread
@@ -40,7 +41,7 @@ export const MapPage = () => (
       layers: (
         <Plate
           src={PLATES.map}
-          focus={PLATE_FOCUS}
+          focus={MAP_PLATE_FOCUS}
           depth={DEPTH.backdrop}
           glitch
           className="map__plate">
@@ -77,7 +78,7 @@ export const MapPage = () => (
       layers: (
         <Plate
           src={PLATES.map}
-          focus={PLATE_FOCUS}
+          focus={MAP_PLATE_FOCUS}
           depth={DEPTH.backdrop}
           tone="dim"
         />

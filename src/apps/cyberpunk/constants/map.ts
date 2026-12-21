@@ -186,3 +186,6 @@ export const BACKDROP = {
   /** Seconds between the glitch blocks' animation starts. */
   blockDelaySeconds: 1.37,
 } as const
+
+/** The Map plate's crop, so the netrunner stays in view beside the board. */
+export const MAP_PLATE_FOCUS = 'right center'

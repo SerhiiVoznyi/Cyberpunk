@@ -1,9 +1,10 @@
 import { type RefObject, useEffect, useState } from 'react'
 
-import { COUNT_UP_MS, ENTRANCE_ROOT_MARGIN } from '@landing/constants/motion'
-
-/** A prefix, the first number (with its decimals) and the rest: "~30%", "−40%", "99.9%+". */
-const METRIC = /^(\D*?)(\d+(?:\.\d+)?)(.*)$/
+import {
+  COUNT_UP_MS,
+  ENTRANCE_ROOT_MARGIN,
+  METRIC_PATTERN,
+} from '@landing/constants/motion'
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3
 
@@ -12,7 +13,7 @@ const easeOut = (t: number) => 1 - (1 - t) ** 3
  * places. At 1, or when the value holds no number, it is the value itself.
  */
 export const countAt = (value: string, progress: number) => {
-  const match = progress < 1 ? METRIC.exec(value) : null
+  const match = progress < 1 ? METRIC_PATTERN.exec(value) : null
   if (!match) return value
   const [, prefix, number, suffix] = match
   const decimals = number.split('.')[1]?.length ?? 0

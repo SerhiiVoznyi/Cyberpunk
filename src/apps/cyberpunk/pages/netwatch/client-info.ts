@@ -1,4 +1,5 @@
 import { REDUCED_MOTION_QUERY } from '@/shared/constants/media'
+import { PLACEHOLDER_BRAND } from '@cyberpunk/constants/netwatch'
 import { CLIENT_ADDRESS_API } from '@cyberpunk/constants/routes'
 import { pad2 } from '@cyberpunk/services'
 
@@ -18,9 +19,6 @@ type NavigatorHints = Navigator & {
 }
 
 const hints = (): NavigatorHints => navigator
-
-/** Placeholder brands Chromium adds to defeat sniffing. */
-const PLACEHOLDER_BRAND = /not.?a.?brand/i
 
 /** What the browser hands over without a prompt. */
 type ClientSnapshot = {
@@ -125,7 +123,9 @@ let address: Promise<string> | null = null
 
 /** The address the server saw this request come from; one lookup per page load. */
 export const fetchClientAddress = (): Promise<string> => {
-  address ??= fetch(`${import.meta.env.BASE_URL}${CLIENT_ADDRESS_API}`, { cache: 'no-store' })
+  address ??= fetch(`${import.meta.env.BASE_URL}${CLIENT_ADDRESS_API}`, {
+    cache: 'no-store',
+  })
     .then((response) => (response.ok ? response.json() : null))
     .then((body: { ip?: unknown } | null) =>
       typeof body?.ip === 'string' && body.ip ? body.ip : UNRESOLVED,

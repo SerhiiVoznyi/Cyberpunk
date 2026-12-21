@@ -26,3 +26,6 @@ export const COPY_DONE_RESET_MS = 3000
 export const THEME_HINT_DELAY_MS = 4000
 
 export const DRAWER_TRANSITION_MS = 220
+
+/** A metric's prefix, its first number (with decimals) and the rest: "~30%", "?40%", "99.9%+". */
+export const METRIC_PATTERN = /^(\D*?)(\d+(?:\.\d+)?)(.*)$/

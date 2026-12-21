@@ -1,0 +1,113 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`derivePalette > derives the same tokens for #0b1020 1`] = `
+{
+  "adjustments": [],
+  "scheme": "dark",
+  "tokens": {
+    "--landing-color-accent": "#22d3ee",
+    "--landing-color-accent-hover": "#58ddf2",
+    "--landing-color-band": "#362302",
+    "--landing-color-band-accent": "#f59e0b",
+    "--landing-color-band-border": "#55452a",
+    "--landing-color-band-muted": "#c8c4be",
+    "--landing-color-bg": "#0b1020",
+    "--landing-color-border": "#363a48",
+    "--landing-color-focus": "#22d3ee",
+    "--landing-color-on-accent": "#0f172a",
+    "--landing-color-on-band": "#f8fafc",
+    "--landing-color-success": "#22c55e",
+    "--landing-color-surface": "#1e2332",
+    "--landing-color-surface-muted": "#141929",
+    "--landing-color-text": "#f8fafc",
+    "--landing-color-text-muted": "#b1b4ba",
+    "--landing-shadow": "0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25)",
+  },
+}
+`;
+
+exports[`derivePalette > derives the same tokens for #777777 1`] = `
+{
+  "adjustments": [
+    "primary",
+    "accent",
+  ],
+  "scheme": "light",
+  "tokens": {
+    "--landing-color-accent": "#000000",
+    "--landing-color-accent-hover": "#000000",
+    "--landing-color-band": "#000000",
+    "--landing-color-band-accent": "#7c7d7e",
+    "--landing-color-band-border": "#282828",
+    "--landing-color-band-muted": "#babcbd",
+    "--landing-color-bg": "#777777",
+    "--landing-color-border": "#666666",
+    "--landing-color-focus": "#000000",
+    "--landing-color-on-accent": "#ffffff",
+    "--landing-color-on-band": "#f8fafc",
+    "--landing-color-success": "#16a34a",
+    "--landing-color-surface": "#d6d6d6",
+    "--landing-color-surface-muted": "#878787",
+    "--landing-color-text": "#000000",
+    "--landing-color-text-muted": "#050505",
+    "--landing-shadow": "0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px rgb(15 23 42 / 0.06)",
+  },
+}
+`;
+
+exports[`derivePalette > derives the same tokens for #f5f5dc 1`] = `
+{
+  "adjustments": [
+    "primary",
+  ],
+  "scheme": "light",
+  "tokens": {
+    "--landing-color-accent": "#63681b",
+    "--landing-color-accent-hover": "#4e541f",
+    "--landing-color-band": "#474747",
+    "--landing-color-band-accent": "#ffffff",
+    "--landing-color-band-border": "#636464",
+    "--landing-color-band-muted": "#cccdcf",
+    "--landing-color-bg": "#f5f5dc",
+    "--landing-color-border": "#d5d6c3",
+    "--landing-color-focus": "#63681b",
+    "--landing-color-on-accent": "#ffffff",
+    "--landing-color-on-band": "#f8fafc",
+    "--landing-color-success": "#16a34a",
+    "--landing-color-surface": "#fcfcf5",
+    "--landing-color-surface-muted": "#e7e8d1",
+    "--landing-color-text": "#0f172a",
+    "--landing-color-text-muted": "#545a5f",
+    "--landing-shadow": "0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px rgb(15 23 42 / 0.06)",
+  },
+}
+`;
+
+exports[`derivePalette > derives the same tokens for #ffffff 1`] = `
+{
+  "adjustments": [
+    "primary",
+    "accent",
+  ],
+  "scheme": "light",
+  "tokens": {
+    "--landing-color-accent": "#0e73a6",
+    "--landing-color-accent-hover": "#0e5c87",
+    "--landing-color-band": "#231042",
+    "--landing-color-band-accent": "#9b6af1",
+    "--landing-color-band-border": "#453560",
+    "--landing-color-band-muted": "#c3c0ce",
+    "--landing-color-bg": "#ffffff",
+    "--landing-color-border": "#dddfe1",
+    "--landing-color-focus": "#0e73a6",
+    "--landing-color-on-accent": "#ffffff",
+    "--landing-color-on-band": "#f8fafc",
+    "--landing-color-success": "#16a34a",
+    "--landing-color-surface": "#ffffff",
+    "--landing-color-surface-muted": "#f1f1f2",
+    "--landing-color-text": "#0f172a",
+    "--landing-color-text-muted": "#575d6a",
+    "--landing-shadow": "0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px rgb(15 23 42 / 0.06)",
+  },
+}
+`;

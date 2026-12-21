@@ -1,0 +1,294 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`map board layout > places every perk, socket, trace and stub exactly as before 1`] = `
+{
+  "jack": {
+    "code": "JCK_OUT",
+    "size": 44,
+    "x": 96,
+    "y": 412,
+  },
+  "route": [
+    {
+      "code": "PRK_0001",
+      "id": "map",
+      "lane": undefined,
+      "side": "right",
+      "x": 96,
+      "y": 252,
+    },
+    {
+      "code": "PRK_0002",
+      "id": "profile",
+      "lane": undefined,
+      "side": "right",
+      "x": 276,
+      "y": 96,
+    },
+    {
+      "code": "PRK_0003",
+      "id": "contact",
+      "lane": undefined,
+      "side": "right",
+      "x": 472,
+      "y": 96,
+    },
+    {
+      "code": "PRK_0004",
+      "id": "experience",
+      "lane": undefined,
+      "side": "right",
+      "x": 276,
+      "y": 252,
+    },
+    {
+      "code": "PRK_0005",
+      "id": "applications",
+      "lane": undefined,
+      "side": "right",
+      "x": 472,
+      "y": 200,
+    },
+    {
+      "code": "PRK_0006",
+      "id": "games",
+      "lane": undefined,
+      "side": "right",
+      "x": 472,
+      "y": 304,
+    },
+    {
+      "code": "PRK_0007",
+      "id": "journal",
+      "lane": undefined,
+      "side": "right",
+      "x": 276,
+      "y": 408,
+    },
+    {
+      "code": "PRK_0008",
+      "id": "post:ai-adoption-for-software-engineers",
+      "lane": undefined,
+      "side": "right",
+      "x": 472,
+      "y": 408,
+    },
+  ],
+  "sockets": [
+    {
+      "code": "PRK_A10",
+      "id": "socket:0",
+      "parent": "contact",
+      "trap": {
+        "gate": "/contact",
+        "path": "/netwatch",
+      },
+      "x": 616,
+      "y": 96,
+    },
+    {
+      "code": "PRK_A47",
+      "id": "socket:1",
+      "parent": "applications",
+      "x": 616,
+      "y": 200,
+    },
+  ],
+  "stubs": [
+    {
+      "d": "M61 234H51L39 222V180H0",
+      "label": "",
+      "pad": [
+        0,
+        180,
+      ],
+    },
+    {
+      "d": "M61 246H43L31 234V216H0",
+      "label": "",
+      "pad": [
+        0,
+        216,
+      ],
+    },
+    {
+      "d": "M61 258H35L23 270V288H0",
+      "label": "",
+      "pad": [
+        0,
+        288,
+      ],
+    },
+    {
+      "d": "M61 270H27L15 282V324H0",
+      "label": "",
+      "pad": [
+        0,
+        324,
+      ],
+    },
+    {
+      "d": "M70 412H0",
+      "label": "",
+      "pad": [
+        0,
+        412,
+      ],
+    },
+    {
+      "d": "M106 305V311L100 317H79",
+      "label": "CN_9192",
+      "pad": [
+        79,
+        317,
+      ],
+    },
+    {
+      "d": "M280 43V35L286 29H328",
+      "label": "CN_C382",
+      "pad": [
+        328,
+        29,
+      ],
+    },
+    {
+      "d": "M455 43V32L449 26H404",
+      "label": "CN_C5B6",
+      "pad": [
+        404,
+        26,
+      ],
+    },
+    {
+      "d": "M274 305V310L268 316H224",
+      "label": "CN_502B",
+      "pad": [
+        224,
+        316,
+      ],
+    },
+    {
+      "d": "M266 461V467L272 473H306",
+      "label": "CN_FC13",
+      "pad": [
+        306,
+        473,
+      ],
+    },
+    {
+      "d": "M486 461V469L480 475H453",
+      "label": "CN_D18B",
+      "pad": [
+        453,
+        475,
+      ],
+    },
+    {
+      "d": "M629 43V31L635 25H674",
+      "label": "CN_A84E",
+      "pad": [
+        674,
+        25,
+      ],
+    },
+    {
+      "d": "M624 253V265L630 271H654",
+      "label": "CN_651B",
+      "pad": [
+        654,
+        271,
+      ],
+    },
+  ],
+  "traces": [
+    {
+      "from": "map",
+      "live": true,
+      "strands": [
+        "M133 236.5H158.5L168.5 226.5V102.5L178.5 92.5H239",
+        "M133 240H162L172 230V106L182 96H239",
+        "M133 243.5H165.5L175.5 233.5V109.5L185.5 99.5H239",
+      ],
+      "to": "profile",
+    },
+    {
+      "from": "profile",
+      "live": true,
+      "strands": [
+        "M313 99.5H435",
+        "M313 96H435",
+        "M313 92.5H435",
+      ],
+      "to": "contact",
+    },
+    {
+      "from": "map",
+      "live": true,
+      "strands": [
+        "M133 255.5H239",
+        "M133 252H239",
+        "M133 248.5H239",
+      ],
+      "to": "experience",
+    },
+    {
+      "from": "experience",
+      "live": true,
+      "strands": [
+        "M313 242.5H353.5L363.5 232.5V206.5L373.5 196.5H435",
+        "M313 246H357L367 236V210L377 200H435",
+        "M313 249.5H360.5L370.5 239.5V213.5L380.5 203.5H435",
+      ],
+      "to": "applications",
+    },
+    {
+      "from": "experience",
+      "live": true,
+      "strands": [
+        "M313 261.5H353.5L363.5 271.5V297.5L373.5 307.5H435",
+        "M313 258H357L367 268V294L377 304H435",
+        "M313 254.5H360.5L370.5 264.5V290.5L380.5 300.5H435",
+      ],
+      "to": "games",
+    },
+    {
+      "from": "map",
+      "live": true,
+      "strands": [
+        "M133 267.5H158.5L168.5 277.5V401.5L178.5 411.5H239",
+        "M133 264H162L172 274V398L182 408H239",
+        "M133 260.5H165.5L175.5 270.5V394.5L185.5 404.5H239",
+      ],
+      "to": "journal",
+    },
+    {
+      "from": "journal",
+      "live": true,
+      "strands": [
+        "M313 411.5H435",
+        "M313 408H435",
+        "M313 404.5H435",
+      ],
+      "to": "post:ai-adoption-for-software-engineers",
+    },
+    {
+      "from": "contact",
+      "live": false,
+      "strands": [
+        "M509 97.8H579",
+        "M509 94.3H579",
+      ],
+      "to": "socket:0",
+    },
+    {
+      "from": "applications",
+      "live": false,
+      "strands": [
+        "M509 201.8H579",
+        "M509 198.3H579",
+      ],
+      "to": "socket:1",
+    },
+  ],
+}
+`;

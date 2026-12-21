@@ -11,6 +11,9 @@
   "include": [
     "vite.config.ts",
     "plugins",
+    "src/shared/constants/routes.ts",
+    "src/shared/constants/site.ts",
+    "src/shared/posts/journal-layout.ts",
     "src/shared/profile.ts",
     "src/shared/posts/frontmatter.ts",
     "src/shared/posts/markdown.ts",

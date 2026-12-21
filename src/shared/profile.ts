@@ -9,6 +9,14 @@ export const SINCE = { career: 2014, aws: 2020, azure: 2023 } as const
 
 const experience = yearsLabel(SINCE.career)
 
+/** Account names, shown as link text; `links` are built from them. */
+const handles = {
+  email: 'serhiivoznyi@gmail.com',
+  linkedIn: 'serhii-voznyi',
+  gitHub: 'SerhiiVoznyi',
+  telegram: 'serhii_voznyi',
+} as const
+
 /** Profile facts every app shares. App-specific flavour stays in the app's own content. */
 export const PROFILE_FACTS = {
   name: 'Serhii Voznyi',
@@ -26,10 +34,11 @@ export const PROFILE_FACTS = {
     invitation:
       'If your business is planning an AI adoption initiative, modernizing a platform for AI, or scaling AI-assisted engineering across teams, send a short outline of the context and we can discuss it.',
   },
+  handles,
   links: {
-    linkedIn: 'https://www.linkedin.com/in/serhii-voznyi/',
-    gitHub: 'https://github.com/SerhiiVoznyi',
-    email: 'mailto:serhiivoznyi@gmail.com',
-    telegram: 'https://t.me/serhii_voznyi',
+    linkedIn: `https://www.linkedin.com/in/${handles.linkedIn}/`,
+    gitHub: `https://github.com/${handles.gitHub}`,
+    email: `mailto:${handles.email}`,
+    telegram: `https://t.me/${handles.telegram}`,
   },
 } as const

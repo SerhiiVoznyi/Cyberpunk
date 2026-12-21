@@ -2,10 +2,10 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Plugin } from 'vite'
 
+import { BLOG_PATH, CYBERPUNK_BASE } from '../src/shared/constants/routes'
+import { SITE_URL } from '../src/shared/constants/site'
 import { PROFILE_FACTS } from '../src/shared/profile'
-import { POSTS_DIR, readSources, type Source } from './journal'
-
-export const SITE_URL = 'https://serhiivoznyi.com'
+import { publishedSources, type Source } from './journal/index'
 
 const SERVICES = [
   {
@@ -35,22 +35,17 @@ const escapeXml = (value: string) =>
 /** Root-relative links and images in a post body, made absolute so the markdown stands alone. */
 const absoluteLinks = (markdown: string) => markdown.replace(/\]\(\//g, `](${SITE_URL}/`)
 
-const publishedPosts = (root: string) =>
-  readSources(path.join(root, POSTS_DIR))
-    .filter((post) => !post.draft)
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.slug.localeCompare(b.slug))
-
 const sitemap = (posts: readonly Source[]) => {
   const newest = posts[0]?.date
   const urls: { loc: string; lastmod?: string; priority: string }[] = [
     { loc: absolute('/'), lastmod: newest, priority: '1.0' },
-    { loc: absolute('/blog'), lastmod: newest, priority: '0.8' },
+    { loc: absolute(BLOG_PATH), lastmod: newest, priority: '0.8' },
     ...posts.map((post) => ({
-      loc: absolute(`/blog/${post.slug}`),
+      loc: absolute(`${BLOG_PATH}/${post.slug}`),
       lastmod: post.date,
       priority: '0.7',
     })),
-    { loc: absolute('/cyberpunk'), priority: '0.3' },
+    { loc: absolute(CYBERPUNK_BASE), priority: '0.3' },
   ]
   const entries = urls.map(({ loc, lastmod, priority }) =>
     [
@@ -71,13 +66,14 @@ const sitemap = (posts: readonly Source[]) => {
 }
 
 const header = () => {
-  const { name, role, location, experience, summary, availability, links } = PROFILE_FACTS
+  const { name, role, location, experience, summary, availability, handles, links } =
+    PROFILE_FACTS
   return [
     `# ${name} — ${role}`,
     '',
     `> ${summary}`,
     '',
-    `${name} (${role}) is based in ${location}, with ${experience} of experience in fintech and banking. This is his personal site: a landing page for prospective clients at ${absolute('/')} and a blog at ${absolute('/blog')}.`,
+    `${name} (${role}) is based in ${location}, with ${experience} of experience in fintech and banking. This is his personal site: a landing page for prospective clients at ${absolute('/')} and a blog at ${absolute(BLOG_PATH)}.`,
     '',
     'The site is a single-page app that renders with JavaScript. Without it, use the markdown copies linked below: every post is available at `/blog/<slug>.md`, and all of them together at /llms-full.txt.',
     '',
@@ -91,7 +87,7 @@ const header = () => {
     '',
     '## Contact',
     '',
-    `- Email: ${links.email.replace(/^mailto:/, '')}`,
+    `- Email: ${handles.email}`,
     `- [LinkedIn](${links.linkedIn})`,
     `- [GitHub](${links.gitHub})`,
     `- [Telegram](${links.telegram})`,
@@ -106,12 +102,12 @@ const llms = (posts: readonly Source[]) =>
     '',
     ...posts.map(
       (post) =>
-        `- [${post.title}](${absolute(`/blog/${post.slug}.md`)})${post.summary ? `: ${post.summary}` : ''}`,
+        `- [${post.title}](${absolute(`${BLOG_PATH}/${post.slug}.md`)})${post.summary ? `: ${post.summary}` : ''}`,
     ),
     '',
     '## Optional',
     '',
-    `- [Cyberpunk edition](${absolute('/cyberpunk')}): an interactive, Cyberpunk 2077 comic-style artbook version of the same profile and posts. It is a visual experience; the landing page and blog above carry the same facts in plain form.`,
+    `- [Cyberpunk edition](${absolute(CYBERPUNK_BASE)}): an interactive, Cyberpunk 2077 comic-style artbook version of the same profile and posts. It is a visual experience; the landing page and blog above carry the same facts in plain form.`,
     '',
   ].join('\n')
 
@@ -122,7 +118,7 @@ const postMarkdown = (post: Source) =>
     `- Author: ${PROFILE_FACTS.name}`,
     `- Published: ${post.date}`,
     ...(post.tags.length ? [`- Tags: ${post.tags.join(', ')}`] : []),
-    `- Canonical: ${absolute(`/blog/${post.slug}`)}`,
+    `- Canonical: ${absolute(`${BLOG_PATH}/${post.slug}`)}`,
     '',
     ...(post.summary ? [`> ${post.summary}`, ''] : []),
     absoluteLinks(post.body.trim()),
@@ -138,12 +134,15 @@ const llmsFull = (posts: readonly Source[]) =>
   ].join('\n')
 
 const files = (root: string) => {
-  const posts = publishedPosts(root)
+  const posts = publishedSources(root)
   return new Map<string, string>([
     ['sitemap.xml', sitemap(posts)],
     ['llms.txt', llms(posts)],
     ['llms-full.txt', llmsFull(posts)],
-    ...posts.map((post): [string, string] => [`blog/${post.slug}.md`, postMarkdown(post)]),
+    ...posts.map((post): [string, string] => [
+      `blog/${post.slug}.md`,
+      postMarkdown(post),
+    ]),
   ])
 }
 

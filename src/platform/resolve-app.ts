@@ -1,7 +1,8 @@
+import { CYBERPUNK_BASE } from '@/shared/constants/routes'
+
 export type AppId = 'landing' | 'cyberpunk'
 
-/** Where the Cyberpunk artbook is mounted; its router strips this prefix from every location. */
-export const CYBERPUNK_BASE = '/cyberpunk'
+const CYBERPUNK_SEGMENT = CYBERPUNK_BASE.slice(1)
 
 /**
  * Root paths the artbook owned before it moved under `/cyberpunk`, kept so shared links still land.
@@ -20,7 +21,7 @@ const LEGACY_ARTBOOK_ROOTS: ReadonlySet<string> = new Set([
   'games',
 ])
 
-export type ResolvedApp = {
+type ResolvedApp = {
   app: AppId
   /** The pathname to replace the current one with before the app renders. */
   rewrite?: string
@@ -30,8 +31,8 @@ export const resolveApp = (pathname: string): ResolvedApp => {
   const first = pathname.split('/')[1] ?? ''
   const segment = first.toLowerCase()
 
-  if (segment === 'cyberpunk') {
-    return first === 'cyberpunk'
+  if (segment === CYBERPUNK_SEGMENT) {
+    return first === CYBERPUNK_SEGMENT
       ? { app: 'cyberpunk' }
       : { app: 'cyberpunk', rewrite: CYBERPUNK_BASE + pathname.slice(first.length + 1) }
   }

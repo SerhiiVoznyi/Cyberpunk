@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react-swc'
 import { defineConfig } from 'vite'
 
 import { clientAddress } from './plugins/client-address'
-import { journal } from './plugins/journal'
+import { journal } from './plugins/journal/index'
 import { siteIndex } from './plugins/site-index'
 
 const config = defineConfig({

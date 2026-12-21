@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const SITE_URL = 'https://serhiivoznyi.com'
+import { SITE_URL } from '@/shared/constants/site'
 
 /**
  * Points the document's single `<link rel="canonical">` (from index.html) at this page's path,

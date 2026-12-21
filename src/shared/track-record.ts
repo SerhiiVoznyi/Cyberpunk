@@ -70,13 +70,6 @@ export const IMPACT: readonly ImpactMetric[] = [
   },
 ]
 
-export const FOCUS: readonly string[] = [
-  'Claude-native engineering: agent roles, project rules, skills and review loops built into the SDLC',
-  'AI-assisted delivery at team scale with Claude, Cursor and GitHub Copilot',
-  'Solution architecture for distributed, event-driven and serverless systems on AWS and Azure',
-  'Legacy modernization — monolith to microservices to serverless — and leading the teams that do it',
-]
-
 export const CREDENTIALS: readonly string[] = [
   'Claude Certified Solution Architect',
   'Certified Technical Interviewer',

@@ -3,7 +3,7 @@ export type PostSummary = {
   slug: string
   title: string
   date: string
-  tags: string[]
+  tags: readonly string[]
   summary: string
   cover?: string
   /** Optional card art; when set, journal cards prefer this over `cover`. */
@@ -20,7 +20,7 @@ export type PostDetail = PostSummary & {
   /** Neighbours in reading order: the Journal reads newest first. */
   newer: string | null
   older: string | null
-  related: PostSummary[]
+  related: readonly PostSummary[]
 }
 
 export type TagEntry = {
@@ -42,10 +42,10 @@ export type JournalManifest = {
   total: number
   /** Entries per paged index, tag and month file. */
   filePageSize: number
-  latest: PostSummary[]
+  latest: readonly PostSummary[]
   oldest: string | null
   /** The most used tags; the full list lives in `tags.json`. */
-  tags: TagEntry[]
+  tags: readonly TagEntry[]
   tagTotal: number
-  months: MonthEntry[]
+  months: readonly MonthEntry[]
 }

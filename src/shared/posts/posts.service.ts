@@ -1,13 +1,25 @@
 import manifest from 'virtual:journal-manifest'
 
+import {
+  indexFile,
+  JOURNAL_DIR,
+  monthFile,
+  postFile,
+  searchFile,
+  TAG_INDEX_FILE,
+  tagFile,
+} from './journal-layout'
 import type { MonthEntry, PostDetail, PostSummary, TagEntry } from './posts.types'
+import { PromiseCache } from './promise-cache'
 import { shardOf, tagToken, tokenize } from './search-tokens'
 
-const BASE = `${import.meta.env.BASE_URL}journal/`
+const BASE = `${import.meta.env.BASE_URL}${JOURNAL_DIR}/`
+/** Files and query results kept in memory at once. */
 const CACHE_LIMIT = 240
+/** Matches a search resolves to at most. */
 const SEARCH_LIMIT = 240
 
-export class JournalError extends Error {
+class JournalError extends Error {
   constructor(
     readonly status: number,
     file: string,
@@ -16,37 +28,14 @@ export class JournalError extends Error {
   }
 }
 
+// Static hosts may answer a missing file with the HTML shell, which fails to parse.
 const isMissing = (error: unknown) =>
   (error instanceof JournalError && error.status === 404) || error instanceof SyntaxError
 
-// Promises are cached by key so React's `use()` sees the same promise on every render;
-// resolved values are kept alongside for synchronous peeks.
-const pending = new Map<string, Promise<unknown>>()
-const settled = new Map<string, unknown>()
-
-const remember = <T>(key: string, factory: () => Promise<T>): Promise<T> => {
-  const hit = pending.get(key)
-  if (hit) {
-    pending.delete(key)
-    pending.set(key, hit)
-    return hit as Promise<T>
-  }
-  const request = factory().then((value) => {
-    settled.set(key, value)
-    return value
-  })
-  request.catch(() => pending.delete(key))
-  pending.set(key, request)
-  while (pending.size > CACHE_LIMIT) {
-    const oldest = pending.keys().next().value as string
-    pending.delete(oldest)
-    settled.delete(oldest)
-  }
-  return request
-}
+const cache = new PromiseCache(CACHE_LIMIT)
 
 const load = <T>(file: string) =>
-  remember<T>(file, async () => {
+  cache.get<T>(file, async () => {
     const response = await fetch(`${BASE}${file}?v=${manifest.version}`)
     if (!response.ok) throw new JournalError(response.status, file)
     return (await response.json()) as T
@@ -61,21 +50,27 @@ export type JournalSource =
   | { kind: 'month'; month: MonthEntry['month'] }
 
 const pageFile = (source: JournalSource, page: number) => {
-  if (source.kind === 'tag') return `tags/${source.key}/p-${page}.json`
-  if (source.kind === 'month') return `months/${source.month}/p-${page}.json`
-  return `index/p-${page}.json`
+  if (source.kind === 'tag') return tagFile(source.key, page)
+  if (source.kind === 'month') return monthFile(source.month, page)
+  return indexFile(page)
 }
 
-/** Entries `start` to `start + count` of a source, stitched from the 100-entry files. */
+const sourceKey = (source: JournalSource) => {
+  if (source.kind === 'tag') return `tag:${source.key}`
+  if (source.kind === 'month') return `month:${source.month}`
+  return 'all'
+}
+
+/** Entries `start` to `start + count` of a source, stitched from the paged files. */
 export const fetchRange = (source: JournalSource, start: number, count: number) =>
-  remember(`range:${pageFile(source, 0)}:${start}:${count}`, async () => {
-    if (count <= 0) return [] as PostSummary[]
+  cache.get(`range:${sourceKey(source)}:${start}:${count}`, async () => {
+    if (count <= 0) return [] as readonly PostSummary[]
     const size = manifest.filePageSize
     const first = Math.floor(start / size) + 1
     const last = Math.floor((start + count - 1) / size) + 1
     const pages = await Promise.all(
       Array.from({ length: last - first + 1 }, (_, index) =>
-        load<PostSummary[]>(pageFile(source, first + index)).catch((error) =>
+        load<readonly PostSummary[]>(pageFile(source, first + index)).catch((error) =>
           isMissing(error) ? [] : Promise.reject(error),
         ),
       ),
@@ -86,11 +81,11 @@ export const fetchRange = (source: JournalSource, start: number, count: number) 
 
 /** Summaries for exact positions, in the order given. */
 export const fetchPositions = (positions: readonly number[]) =>
-  remember(`at:${positions.join(',')}`, async () => {
+  cache.get(`at:${positions.join(',')}`, async () => {
     const size = manifest.filePageSize
     const pages = [...new Set(positions.map((position) => Math.ceil(position / size)))]
     const loaded = await Promise.all(
-      pages.map((page) => load<PostSummary[]>(pageFile({ kind: 'all' }, page))),
+      pages.map((page) => load<readonly PostSummary[]>(indexFile(page))),
     )
     const byPosition = new Map(
       loaded.flat().map((summary) => [summary.position, summary]),
@@ -111,11 +106,11 @@ export const searchEntries = (query: string, tagKey?: string | null) => {
     ...(tagKey ? [{ token: tagToken(tagKey), exact: true }] : []),
   ]
 
-  return remember(`search:${words.join(' ')}:${tagKey ?? ''}`, async () => {
+  return cache.get(`search:${words.join(' ')}:${tagKey ?? ''}`, async () => {
     const hits = await Promise.all(
       terms.map(async ({ token, exact }) => {
         const shard = await load<Record<string, number[]>>(
-          `search/${shardOf(token)}.json`,
+          searchFile(shardOf(token)),
         ).catch((error) => (isMissing(error) ? {} : Promise.reject(error)))
         const positions = new Set<number>()
         for (const [word, list] of Object.entries(shard)) {
@@ -134,19 +129,32 @@ export const searchEntries = (query: string, tagKey?: string | null) => {
   })
 }
 
-export const fetchTagIndex = () => load<TagEntry[]>('tags.json')
+export const fetchTagIndex = () => load<readonly TagEntry[]>(TAG_INDEX_FILE)
+
+/** A tag by its name or by its file-safe key. */
+export type TagQuery = { tag: string } | { key: string }
+
+/**
+ * The entry for a tag in `entries`. Look in the manifest's top tags first and fall back to the
+ * full index (`fetchTagIndex`) only when that misses, so most lookups never fetch.
+ */
+export const findTag = (entries: readonly TagEntry[], query: TagQuery) =>
+  entries.find((entry) =>
+    'tag' in query ? entry.tag === query.tag : entry.key === query.key,
+  )
+
+const postKey = (slug: string) => `post:${slug}`
 
 /** One entry with its body and neighbours; resolves to `null` when the slug does not exist. */
 export const fetchPost = (slug: string) =>
-  remember(`post:${slug}`, () =>
-    load<PostDetail>(`posts/${encodeURIComponent(slug)}.json`).catch((error) =>
+  cache.get(postKey(slug), () =>
+    load<PostDetail>(postFile(encodeURIComponent(slug))).catch((error) =>
       isMissing(error) ? null : Promise.reject(error),
     ),
   )
 
 /** An entry already loaded, without waiting; `undefined` when it has not been fetched yet. */
-export const peekPost = (slug: string) =>
-  settled.get(`post:${slug}`) as PostDetail | null | undefined
+export const peekPost = (slug: string) => cache.peek<PostDetail | null>(postKey(slug))
 
 export const prefetchPost = (slug: string) => {
   fetchPost(slug).catch(() => undefined)

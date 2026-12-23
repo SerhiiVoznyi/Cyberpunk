@@ -1,23 +1,42 @@
-import manifest from 'virtual:journal-manifest'
+import loaders from 'virtual:journal-manifests'
 
+import { getLocale } from '../i18n/active-locale'
+import type { Locale } from '../i18n/locale'
 import {
   indexFile,
-  JOURNAL_DIR,
+  journalDir,
   monthFile,
   postFile,
   searchFile,
   TAG_INDEX_FILE,
   tagFile,
 } from './journal-layout'
-import type { MonthEntry, PostDetail, PostSummary, TagEntry } from './posts.types'
+import type {
+  JournalManifest,
+  MonthEntry,
+  PostDetail,
+  PostSummary,
+  TagEntry,
+} from './posts.types'
 import { PromiseCache } from './promise-cache'
 import { shardOf, tagToken, tokenize } from './search-tokens'
 
-const BASE = `${import.meta.env.BASE_URL}${JOURNAL_DIR}/`
 /** Files and query results kept in memory at once. */
 const CACHE_LIMIT = 240
 /** Matches a search resolves to at most. */
 const SEARCH_LIMIT = 240
+
+let loaded: JournalManifest | null = null
+
+/** Loads a language's manifest; the platform awaits it before importing an app. */
+export const loadJournal = async (locale: Locale) => {
+  loaded = (await loaders[locale]()).default
+}
+
+export const getJournalManifest = () => {
+  if (!loaded) throw new Error('[journal] loadJournal must finish before posts are read')
+  return loaded
+}
 
 class JournalError extends Error {
   constructor(
@@ -36,12 +55,11 @@ const cache = new PromiseCache(CACHE_LIMIT)
 
 const load = <T>(file: string) =>
   cache.get<T>(file, async () => {
-    const response = await fetch(`${BASE}${file}?v=${manifest.version}`)
+    const base = `${import.meta.env.BASE_URL}${journalDir(getLocale())}/`
+    const response = await fetch(`${base}${file}?v=${getJournalManifest().version}`)
     if (!response.ok) throw new JournalError(response.status, file)
     return (await response.json()) as T
   })
-
-export const getJournalManifest = () => manifest
 
 /** Where a list of entries comes from: the whole journal, one tag, or one month. */
 export type JournalSource =
@@ -65,7 +83,7 @@ const sourceKey = (source: JournalSource) => {
 export const fetchRange = (source: JournalSource, start: number, count: number) =>
   cache.get(`range:${sourceKey(source)}:${start}:${count}`, async () => {
     if (count <= 0) return [] as readonly PostSummary[]
-    const size = manifest.filePageSize
+    const size = getJournalManifest().filePageSize
     const first = Math.floor(start / size) + 1
     const last = Math.floor((start + count - 1) / size) + 1
     const pages = await Promise.all(
@@ -82,7 +100,7 @@ export const fetchRange = (source: JournalSource, start: number, count: number) 
 /** Summaries for exact positions, in the order given. */
 export const fetchPositions = (positions: readonly number[]) =>
   cache.get(`at:${positions.join(',')}`, async () => {
-    const size = manifest.filePageSize
+    const size = getJournalManifest().filePageSize
     const pages = [...new Set(positions.map((position) => Math.ceil(position / size)))]
     const loaded = await Promise.all(
       pages.map((page) => load<readonly PostSummary[]>(indexFile(page))),

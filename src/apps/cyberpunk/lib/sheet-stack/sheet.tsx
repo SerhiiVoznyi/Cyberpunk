@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 
 import { cssVars } from '@/shared/dom/style'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { pad2 } from '@cyberpunk/services/format'
 
 import { useSheetState } from './sheet-stack-context'
@@ -94,7 +95,7 @@ export const Sheet = ({
               type="button"
               className="sheet__spine"
               onClick={() => promote({ focus: true })}
-              aria-label={`Bring sheet ${number}, ${title}, to the front`}>
+              aria-label={artbookMessages.get().chrome.bringSheet(number, title)}>
               <span className="sheet__spine-strip">
                 <span className="sheet__spine-index">{number}</span>
                 <span className="sheet__spine-title">{title}</span>

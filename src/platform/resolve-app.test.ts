@@ -20,7 +20,33 @@ describe('resolveApp', () => {
     ],
     ['/Netwatch', { app: 'cyberpunk', rewrite: '/cyberpunk/Netwatch' }],
     ['/unknown', { app: 'landing' }],
-  ])('resolves %s', (pathname, expected) => {
+    ['/en', { app: 'landing', rewrite: '/' }],
+    ['/en/cyberpunk/profile', { app: 'cyberpunk', rewrite: '/cyberpunk/profile' }],
+  ])('resolves %s in English', (pathname, expected) => {
+    expect(resolveApp(pathname)).toEqual({ locale: 'en', ...expected })
+  })
+
+  it.each([
+    ['/uk', { app: 'landing', locale: 'uk' }],
+    ['/uk/', { app: 'landing', locale: 'uk', rewrite: '/uk' }],
+    ['/ua/blog', { app: 'landing', locale: 'uk', rewrite: '/uk/blog' }],
+    ['/pl/cyberpunk/profile', { app: 'cyberpunk', locale: 'pl' }],
+    ['/uk/profile', { app: 'cyberpunk', locale: 'uk', rewrite: '/uk/cyberpunk/profile' }],
+  ])('resolves %s by its prefix', (pathname, expected) => {
     expect(resolveApp(pathname)).toEqual(expected)
+  })
+
+  it('applies the stored language only when the URL names none', () => {
+    expect(resolveApp('/blog', 'pl')).toEqual({
+      app: 'landing',
+      locale: 'pl',
+      rewrite: '/pl/blog',
+    })
+    expect(resolveApp('/uk/blog', 'pl')).toEqual({ app: 'landing', locale: 'uk' })
+    expect(resolveApp('/en/blog', 'pl')).toEqual({
+      app: 'landing',
+      locale: 'en',
+      rewrite: '/blog',
+    })
   })
 })

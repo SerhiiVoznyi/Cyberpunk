@@ -3,8 +3,10 @@ import './read-mode.sass'
 import { Suspense, use } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
+import { langOf } from '@/shared/i18n/active-locale'
 import { pageTitle } from '@/shared/site'
 import { CyanPill, DisplayTitle, HazardRule, TagChips } from '@cyberpunk/components'
+import { CHROME } from '@cyberpunk/content/chrome'
 import { PROFILE } from '@cyberpunk/content/profile'
 import {
   entryPath,
@@ -12,7 +14,10 @@ import {
   readModePath,
   SPREADS,
 } from '@cyberpunk/content/spreads'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { fetchPost, formatPostDate, formatReadingTime } from '@cyberpunk/services'
+
+const { article: TEXT, labels: LABELS } = artbookMessages.get()
 
 const JOURNAL_PATH = SPREADS[JOURNAL_INDEX].path
 
@@ -20,7 +25,9 @@ const ReadModeLoading = () => (
   <div
     className="read-mode__sheet read-mode__sheet--loading"
     role="status">
-    <p className="read-mode__kicker">Journal entry // decrypting shard</p>
+    <p className="read-mode__kicker">
+      {TEXT.kicker} // {TEXT.decrypting}
+    </p>
     <span className="read-mode__bar" />
     <span className="read-mode__bar read-mode__bar--short" />
   </div>
@@ -28,24 +35,24 @@ const ReadModeLoading = () => (
 
 const ReadModeMissing = () => (
   <div className="read-mode__sheet">
-    <title>{pageTitle('Entry not found')}</title>
+    <title>{pageTitle(TEXT.missingTitle)}</title>
     <p className="read-mode__kicker read-mode__kicker--red">
-      Error 404 // entry not found
+      {TEXT.missingKicker}
     </p>
     <DisplayTitle
-      lines={['Signal lost']}
+      lines={[CHROME.signalLost]}
       size="md"
       tone="ink"
       className="read-mode__title"
     />
     <p className="read-mode__lead">
-      Nothing is filed under this entry. It may have moved, or the link was mistyped.
+      {TEXT.missingText}
     </p>
     <CyanPill
       to={JOURNAL_PATH}
       icon="la-book"
       tone="yellow">
-      Open the journal
+      {TEXT.openJournal}
     </CyanPill>
   </div>
 )
@@ -53,13 +60,15 @@ const ReadModeMissing = () => (
 const ReadModeContent = ({ slug }: { slug: string }) => {
   const post = use(fetchPost(slug))
   if (!post) return <ReadModeMissing />
+  const lang = langOf(post.locale)
 
   return (
     <article className="read-mode__sheet">
       <title>{pageTitle(post.title)}</title>
       <header className="read-mode__header">
         <p className="read-mode__kicker">
-          Journal entry // <time dateTime={post.date}>{formatPostDate(post.date)}</time>{' '}
+          {TEXT.kicker} //{' '}
+          <time dateTime={post.date}>{formatPostDate(post.date)}</time>{' '}
           // {formatReadingTime(post.readingMinutes)}
         </p>
         <DisplayTitle
@@ -71,10 +80,15 @@ const ReadModeContent = ({ slug }: { slug: string }) => {
         {post.tags.length > 0 && (
           <TagChips
             items={post.tags}
-            label="Tags"
+            label={LABELS.tags}
           />
         )}
-        <p className="read-mode__lead">{post.summary}</p>
+        {lang && <p className="read-mode__kicker">{TEXT.untranslated}</p>}
+        <p
+          className="read-mode__lead"
+          lang={lang}>
+          {post.summary}
+        </p>
       </header>
       <HazardRule
         tone="ink"
@@ -82,12 +96,13 @@ const ReadModeContent = ({ slug }: { slug: string }) => {
       />
       <div
         className="prose read-mode__prose"
+        lang={lang}
         dangerouslySetInnerHTML={{ __html: post.html }}
       />
       {(post.newer || post.older) && (
         <nav
           className="read-mode__pager"
-          aria-label="More entries">
+          aria-label={TEXT.more}>
           {post.newer && (
             <Link
               to={readModePath(post.newer)}
@@ -97,7 +112,7 @@ const ReadModeContent = ({ slug }: { slug: string }) => {
                 className="las la-arrow-left"
                 aria-hidden="true"
               />
-              Newer entry
+              {TEXT.newer}
             </Link>
           )}
           {post.older && (
@@ -105,7 +120,7 @@ const ReadModeContent = ({ slug }: { slug: string }) => {
               to={readModePath(post.older)}
               className="read-mode__turn read-mode__turn--older"
               rel="next">
-              Older entry
+              {TEXT.older}
               <i
                 className="las la-arrow-right"
                 aria-hidden="true"
@@ -124,12 +139,12 @@ const ReadMode = ({ slug }: { slug: string }) => (
       <Link
         to={JOURNAL_PATH}
         className="read-mode__brand">
-        {PROFILE.name} <span aria-hidden="true">//</span> <span>Read mode</span>
+        {PROFILE.name} <span aria-hidden="true">//</span> <span>{TEXT.readMode}</span>
       </Link>
       <CyanPill
         to={entryPath(slug)}
         icon="la-layer-group">
-        Artbook view
+        {TEXT.artbookView}
       </CyanPill>
     </header>
     <main className="read-mode__main">

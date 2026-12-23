@@ -3,6 +3,7 @@ import './breach-overlay.sass'
 import { useEffect, useMemo, useState } from 'react'
 
 import { BREACH_REPLAY } from '@cyberpunk/constants/timing'
+import { BREACH_COPY } from '@cyberpunk/content/breach'
 import { spreadAt } from '@cyberpunk/content/spreads'
 
 import { BreachBoard, BreachRun, buildBreachPuzzle, useBreachSettings } from '../breach'
@@ -25,7 +26,7 @@ export const BreachOverlay = ({ target, breachMs, onSkip }: BreachOverlayProps) 
     [target, settings],
   )
   const [step, setStep] = useState(0)
-  const label = spreadAt(target)?.label ?? 'Unknown'
+  const label = spreadAt(target)?.label ?? BREACH_COPY.unknown
 
   useEffect(() => {
     const { firstPick, lastPick } = BREACH_REPLAY
@@ -47,9 +48,9 @@ export const BreachOverlay = ({ target, breachMs, onSkip }: BreachOverlayProps) 
       onPointerDown={onSkip}>
       <div className="breach-overlay__console">
         <div className="breach-overlay__header">
-          <span className="breach-overlay__title">Breach protocol</span>
+          <span className="breach-overlay__title">{BREACH_COPY.protocol}</span>
           <span className="breach-overlay__target">
-            ICE // <strong>{label}</strong>
+            {BREACH_COPY.ice} // <strong>{label}</strong>
           </span>
         </div>
         <div

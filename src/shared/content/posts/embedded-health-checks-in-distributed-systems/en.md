@@ -1,6 +1,5 @@
 ---
 title: Embedded Health Checks in Distributed Systems
-slug: embedded-health-checks-in-distributed-systems
 date: 2025-04-17
 summary: Most health checks verify duplicated clients instead of the code production actually runs. Make every service interface extend IHealthCheck so the check exercises the same dependencies as the business logic.
 tags: [observability, distributed-systems, dotnet]

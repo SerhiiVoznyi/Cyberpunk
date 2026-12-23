@@ -1,5 +1,6 @@
 import { EntryLink } from '@cyberpunk/components'
 import { entryPath } from '@cyberpunk/content/spreads'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { formatCount, getJournalManifest } from '@cyberpunk/services'
 
 import { BriefingList } from '../briefing-list'
@@ -9,7 +10,7 @@ export const JournalBriefing = () => {
 
   return (
     <BriefingList
-      lead={`${formatCount(journal.total)} entries filed. Latest:`}
+      lead={artbookMessages.get().journal.latest(formatCount(journal.total), journal.total)}
       items={journal.latest.map((post) => ({
         key: post.slug,
         date: post.date,

@@ -1,3 +1,5 @@
+import { artbookMessages } from '@cyberpunk/i18n/messages'
+
 import { PROFILE } from './profile'
 
 const { handles, links } = PROFILE
@@ -20,7 +22,7 @@ export const CHANNELS = [
   },
   {
     id: 'email',
-    label: 'Email',
+    label: artbookMessages.get().contactPage.email,
     detail: handles.email,
     href: links.email,
     icon: 'las la-envelope',

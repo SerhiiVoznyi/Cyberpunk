@@ -1,4 +1,7 @@
 import { PROFILE_FACTS, SINCE, yearsLabel } from '@/shared/profile'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
+
+const TEXT = artbookMessages.get().profile
 
 export type StackGroup = {
   area: string
@@ -8,22 +11,14 @@ export type StackGroup = {
 export const PROFILE = {
   ...PROFILE_FACTS,
   handle: 'SERHII-VOZNYI#1991',
-  about:
-    'I treat AI as part of the architecture, not a plug-in. On a global investment platform I introduced AI-assisted delivery across the team — Claude, Cursor and GitHub Copilot — with shared conventions and human code review, improving delivery speed, code quality and engineering productivity. That work rests on a long cloud record: taking a legacy .NET monolith to microservices and then to serverless AWS, with 99.9%+ availability, up to 40% faster responses and about 30% lower infrastructure cost.',
-  careerSummary:
-    'Engineer, team leader and solution architect across fintech, banking and enterprise — designing and delivering scalable cloud-native systems on .NET, Node.js, AWS and Azure.',
-  values:
-    'I am motivated by professional growth, meaningful work and a healthy work environment. I value honesty, respect and recognition, and bring long-term commitment when these are present.',
-  focus: [
-    'Claude-native engineering: agent roles, project rules, skills and review loops built into the SDLC',
-    'AI-assisted delivery at team scale with Claude, Cursor and GitHub Copilot',
-    'Solution architecture for distributed, event-driven and serverless systems on AWS and Azure',
-    'Legacy modernization — monolith to microservices to serverless — and leading the teams that do it',
-  ],
+  about: TEXT.about,
+  careerSummary: TEXT.careerSummary,
+  values: TEXT.values,
+  focus: TEXT.focus,
   stack: ['Claude', 'C#', '.NET', 'TypeScript', 'AWS', 'Azure'],
   stackGroups: [
     {
-      area: 'AI engineering',
+      area: TEXT.stackAreas.ai,
       items: [
         'Claude',
         'Claude Code',
@@ -33,7 +28,7 @@ export const PROFILE = {
         'Context engineering',
       ],
     },
-    { area: 'Languages', items: ['C#', 'TypeScript', 'JavaScript', 'VB.NET'] },
+    { area: TEXT.stackAreas.languages, items: ['C#', 'TypeScript', 'JavaScript', 'VB.NET'] },
     { area: '.NET', items: ['.NET 5–10', 'ASP.NET Core', 'Web API', 'Entity Framework'] },
     {
       area: `AWS · ${yearsLabel(SINCE.aws)}`,
@@ -52,41 +47,28 @@ export const PROFILE = {
       area: `Azure · ${yearsLabel(SINCE.azure)}`,
       items: ['AKS', 'Container Apps', 'Service Bus', 'Cosmos DB', 'Azure SQL'],
     },
-    { area: 'Front end', items: ['React', 'Angular', 'Node.js', 'Sass', 'Mantine'] },
-    { area: 'Data', items: ['SQL Server', 'PostgreSQL', 'MySQL', 'MongoDB', 'Redis'] },
-    { area: 'Practices', items: ['CQRS', 'Saga', 'DDD', 'TDD / BDD', 'Scrum / Kanban'] },
+    {
+      area: TEXT.stackAreas.frontEnd,
+      items: ['React', 'Angular', 'Node.js', 'Sass', 'Mantine'],
+    },
+    {
+      area: TEXT.stackAreas.data,
+      items: ['SQL Server', 'PostgreSQL', 'MySQL', 'MongoDB', 'Redis'],
+    },
+    {
+      area: TEXT.stackAreas.practices,
+      items: ['CQRS', 'Saga', 'DDD', 'TDD / BDD', 'Scrum / Kanban'],
+    },
   ] satisfies readonly StackGroup[],
   glance: [
-    { label: 'Focus', value: 'AI-native delivery' },
-    { label: 'Toolchain', value: 'Claude · Cursor' },
-    { label: 'Cloud', value: 'AWS · Azure' },
-    { label: 'In the field', value: PROFILE_FACTS.experience },
+    { label: TEXT.glance.focus, value: TEXT.glance.focusValue },
+    { label: TEXT.glance.toolchain, value: 'Claude · Cursor' },
+    { label: TEXT.glance.cloud, value: 'AWS · Azure' },
+    { label: TEXT.glance.field, value: PROFILE_FACTS.experience },
   ],
-  education: {
-    degree: "Master's degree",
-    field: 'Software for Automated Systems · Information Technology and Programming',
-    school: 'Vinnytsia National Technical University',
-    note: 'Average 97.5 — honours degree',
-  },
-  languages: [
-    { name: 'Ukrainian', level: 'Native' },
-    { name: 'Russian', level: 'C2' },
-    { name: 'English', level: 'B2+' },
-    { name: 'Polish', level: 'B1' },
-  ],
-  credentials: [
-    'Certified Technical Interviewer',
-    'Lead .NET (L4) assessment passed',
-    'Senior .NET (L3) assessment passed',
-    'AI Advocate · AI-assisted SDLC',
-  ],
-  talkAbout: [
-    'Solution architecture',
-    'AI-native engineering',
-    'Claude & agents',
-    'AWS · Azure',
-    'Engineering leadership',
-  ],
-  topics:
-    'Glad to exchange views on solution architecture, Claude-native engineering, cloud platforms on AWS and Azure, and engineering leadership.',
+  education: TEXT.education,
+  languages: TEXT.languages,
+  credentials: TEXT.credentials,
+  talkAbout: TEXT.talkAbout,
+  topics: TEXT.topics,
 } as const

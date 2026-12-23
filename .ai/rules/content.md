@@ -11,15 +11,44 @@
 
 ## Blog posts
 
-- One file per post in `src/shared/content/posts/`, kebab-case name. Every post appears in both apps: the landing blog (`/blog/<slug>`) and the artbook Journal (`/cyberpunk/blog/<slug>`). Each post has frontmatter with `title`, `date` (ISO), `summary`, `tags` (lowercase), optional `slug`, `cover`, `altCover`, `listCover`, `draft`.
+- One folder per post in `src/shared/content/posts/`; the kebab-case folder name is the slug. `en.md` is required and holds everything below; `uk.md` and `pl.md` are optional translations that hold only `title`, `summary`, `draft` and the body (see [Languages](#languages)). Every post appears in both apps: the landing blog (`/blog/<slug>`) and the artbook Journal (`/cyberpunk/blog/<slug>`). `en.md` has frontmatter with `title`, `date` (ISO), `summary`, `tags` (lowercase), optional `cover`, `altCover`, `listCover`, `draft`.
 - `cover` is the article plate (WebP). Optional `altCover` is card-only art on journal / related plates; when set, cards prefer it over `cover` (GIF allowed for motion).
 - Optional `listCover` is the row art on the landing `/blog` list and the card header in the home "Latest writing" section (`/assets/art/journal/<slug>/list.webp`); the artbook never reads it. It is a generated night scene in the landing palette, rendered by `node scripts/post-art.mjs <slug>` from `scripts/source/post-<slug>.jpg` (see [`landing-design.md`](landing-design.md#blog-pages)).
-- Posts are compiled at build time by `plugins/journal/`, never bundled: the bundle carries only a small manifest (`virtual:journal-manifest`), and everything else is static JSON under `/journal/` (24-entry index, tag and month pages, one file per entry with its html and neighbours, search shards). Client code reads it through the async, cached API in `src/shared/posts/posts.service.ts` (imported from the `@/shared/posts` barrel); do not import markdown, `frontmatter.ts` or `markdown.ts` into the client.
+- Posts are compiled at build time by `plugins/journal/`, never bundled: the bundle carries only a small manifest (`virtual:journal-manifest`), and everything else is static JSON under `/journal/<locale>/`, a full set per language (24-entry index, tag and month pages, one file per entry with its html and neighbours, search shards). Client code reads it through the async, cached API in `src/shared/posts/posts.service.ts` (imported from the `@/shared/posts` barrel); do not import markdown, `frontmatter.ts` or `markdown.ts` into the client.
 - `plugins/site-index.ts` turns the same posts into the crawler and AI files: `sitemap.xml`, `llms.txt`, `llms-full.txt` and a markdown copy of each post at `/blog/<slug>.md` (drafts left out). Publishing a post updates them on the next build; never hand-edit them. The site URL lives in `SITE_URL` (`src/shared/constants/site.ts`, read by the plugin and the landing's `usePageMeta`) and in `index.html` (canonical, `og:image`, JSON-LD); change both together. The crawler policy is `public/robots.txt`: search engines and AI answer bots allowed, AI training crawlers blocked.
 - `JOURNAL_FIXTURES=<n> npm run build -- --outDir dist-fixtures` adds `n` synthetic entries for load testing. Never deploy that output or commit generated fixtures; delete `dist-fixtures` afterwards.
 - Start sections at `##`; the renderer compiles them as `h3`, below the artbook sheet's `h2`. The landing post page shifts them back to `h2` under its `h1` with `shiftHeadings`.
 - Post HTML is rendered without sanitizing because posts are first-party repository content. Never route user-supplied or remote markdown through `renderMarkdown`.
 - Use `draft: true` for unfinished posts; drafts are hidden in production builds.
+
+## Languages
+
+The site is in English (default), Ukrainian and Polish. Codes are `en`, `uk` and `pl` everywhere (URLs, file names, `<html lang>`); selectors show EN, UA and PL.
+
+- **Where text lives:** `src/shared/i18n/messages/<locale>.ts` (profile, track record, tag labels), `src/apps/landing/i18n/<locale>.ts` and `src/apps/cyberpunk/i18n/<locale>.ts`. `content/` files combine that text with ids, icons, art and stacks. Never write visible text or an `aria-label` straight into a component.
+- `en.ts` defines the type, so a missing key fails the build; `messages.test.ts` also checks list lengths and blank text. Change all three languages together.
+- Counted nouns go through `pluralizer(locale)`: Ukrainian and Polish need `one`, `few` and `many`. Dates and numbers go through `Intl` with `intlLocale()`.
+- `index.html` is translated at build time from `plugins/localized-html-text.ts`; when its English text changes, change the matching `en` phrase there or the build fails.
+- **Articles:** a missing translation, or one with `draft: true`, shows the English text with a notice in production; the dev server shows drafts. Agents add translations as drafts, and Serhii removes `draft` to publish. `translations.test.ts` requires the same headings, links, images, lists and code blocks as `en.md`.
+- `llms.txt`, `llms-full.txt`, the `/blog/<slug>.md` copies and the share image stay English.
+
+**Voice:** translate the meaning, keep the humour and rhythm, and add no claims. The landing page is polite (`ви`, `Państwo`), articles speak to the reader (`ви`, `ty`), the artbook is street-level (`ти`, `ty`). Avoid gendered forms when addressing the reader.
+
+| English | Ukrainian | Polish |
+| ------------------------------------------------------------------------------ | ------------------- | ------------------------------ |
+| AI | ШІ | AI |
+| AI transformation | ШІ-трансформація | transformacja AI |
+| Netrunner | мережник | netrunner |
+| Blackwall | Чорномур | Czarny Mur |
+| Breach Protocol | Протокол зламу | Naruszenie protokołu |
+| ICE | ЛІД | LOD |
+| Braindance | мозкограй | braindans |
+| Shard | скіпка | drzazga |
+| Night City | Найт-Сіті | Night City |
+| Daemon | демон | demon |
+| AI Champion, job titles, product names, Netwatch, corp aliases, code, fake logs | unchanged | unchanged |
+
+Ukrainian game terms follow the official localization, except "Протокол зламу", whose official wording is not confirmed; the same goes for Polish "drzazga".
 
 ## Art
 

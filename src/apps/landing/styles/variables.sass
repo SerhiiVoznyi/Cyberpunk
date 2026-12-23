@@ -155,3 +155,9 @@
 :root[data-landing-corners='sharp']
     --landing-radius: 0px
     --landing-radius-lg: 0px
+
+// Share Tech Mono has neither Polish nor Ukrainian letters; these languages use JetBrains Mono instead.
+html:lang(uk),
+html:lang(pl)
+    --landing-font-share-tech: 'JetBrains Mono', var(--landing-font-system-mono)
+    --landing-edition-font-mono: 'JetBrains Mono', var(--landing-font-mono)

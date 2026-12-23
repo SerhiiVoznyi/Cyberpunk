@@ -4,6 +4,7 @@ import { cssVars } from '@/shared/dom/style'
 import { randomHex } from '@/shared/random/random'
 import { GlitchText } from '@cyberpunk/components'
 import { LOCKDOWN } from '@cyberpunk/constants/netwatch'
+import { NETWATCH_COPY } from '@cyberpunk/content/netwatch'
 
 import type { useClientTrace } from './use-client-trace'
 import { useProgress } from './use-netwatch-fx'
@@ -46,7 +47,7 @@ export const Intrusion = ({ trace }: { trace: Trace }) => {
       <pre className="blackwall-lockdown__hex">{hex.join('\n')}</pre>
       <div className="blackwall-lockdown__terminal">
         <p className="blackwall-lockdown__alert">
-          <GlitchText text="!! Blackwall breach !!" />
+          <GlitchText text={NETWATCH_COPY.lockdown.breachAlert} />
         </p>
         <ol>
           {lines.map((line, index) => (
@@ -58,7 +59,7 @@ export const Intrusion = ({ trace }: { trace: Trace }) => {
           ))}
         </ol>
         <div className="blackwall-lockdown__progress">
-          <span>Client display takeover</span>
+          <span>{NETWATCH_COPY.lockdown.takeover}</span>
           <span className="blackwall-lockdown__bar">
             <span style={cssVars({ '--p': `${progress}%` })} />
           </span>

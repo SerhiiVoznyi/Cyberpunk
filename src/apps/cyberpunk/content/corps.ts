@@ -1,8 +1,8 @@
-export const NDA_NOTICE =
-  'Due to security reasons and non-disclosure agreements, all real company names were replaced with Cyberpunk 2077 corporations. The rest of the information is real.'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 
-export const NDA_FOOTNOTE = 'Real company names replaced under NDA'
+export const NDA = artbookMessages.get().nda
 
+/** The aliases are the same in every language. */
 export const CORPS = {
   arasaka: 'Arasaka',
   militech: 'Militech',

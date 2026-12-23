@@ -47,9 +47,14 @@ const chunk = <T>(list: readonly T[], size: number) =>
   )
 
 /** Compiles ordered sources (see `orderSources`) into the manifest and the paged JSON files. */
-export const compile = (entries: readonly Source[]): Compiled => {
+export const compile = (
+  entries: readonly Source[],
+  /** A tag's name in the entries' language, so a search finds it by that name too. */
+  tagLabel: (tag: string) => string = (tag) => tag,
+): Compiled => {
   const summaries: PostSummary[] = entries.map((source, index) => ({
     slug: source.slug,
+    locale: source.locale,
     title: source.title,
     date: source.date,
     tags: source.tags,
@@ -111,7 +116,9 @@ export const compile = (entries: readonly Source[]): Compiled => {
   const keyOfTag = new Map(tags.map((entry) => [entry.tag, entry.key]))
   const shards = new Map<string, Map<string, number[]>>()
   for (const summary of summaries) {
-    const words = tokenize(`${summary.title} ${summary.tags.join(' ')}`)
+    const words = tokenize(
+      [summary.title, ...summary.tags, ...summary.tags.map(tagLabel)].join(' '),
+    )
     const tagTokens = summary.tags.map((tag) =>
       tagToken(keyOfTag.get(tag) ?? tagKey(tag)),
     )
@@ -161,7 +168,12 @@ export const compile = (entries: readonly Source[]): Compiled => {
       related: relatedOf(index),
     }
     write(postFile(source.slug), detail)
-    hash.update(source.slug).update(source.date).update(source.title).update(source.body)
+    hash
+      .update(source.slug)
+      .update(source.locale)
+      .update(source.date)
+      .update(source.title)
+      .update(source.body)
   })
 
   const manifest: JournalManifest = {

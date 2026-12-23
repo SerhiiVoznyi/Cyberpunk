@@ -3,6 +3,7 @@ import { Suspense, use, useDeferredValue, useState } from 'react'
 import { EntryLink } from '@cyberpunk/components'
 import { JOURNAL } from '@cyberpunk/constants/ui'
 import { entryPath } from '@cyberpunk/content/spreads'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import {
   fetchRange,
   formatCount,
@@ -13,6 +14,8 @@ import {
 } from '@cyberpunk/services'
 
 import { JournalErrorBoundary } from './journal-error-boundary'
+
+const TEXT = artbookMessages.get().journal
 
 const MonthLog = ({ month, count }: MonthEntry) => {
   const [requested, setRequested] = useState<number>(JOURNAL.monthStep)
@@ -38,7 +41,7 @@ const MonthLog = ({ month, count }: MonthEntry) => {
           type="button"
           className="journal__clear"
           onClick={() => setRequested((value) => value + JOURNAL.monthStep)}>
-          Show {formatCount(Math.min(JOURNAL.monthStep, count - shown))} more
+          {TEXT.more(formatCount(Math.min(JOURNAL.monthStep, count - shown)))}
         </button>
       )}
     </>
@@ -51,7 +54,7 @@ export const ArchiveTree = () => {
   const [open, setOpen] = useState<string | null>(null)
   const years = [...new Set(months.map(({ month }) => month.slice(0, 4)))]
 
-  if (months.length === 0) return <p className="sheet-text">Nothing filed yet.</p>
+  if (months.length === 0) return <p className="sheet-text">{TEXT.nothingFiled}</p>
 
   return (
     <div className="journal__archive">
@@ -79,7 +82,7 @@ export const ArchiveTree = () => {
                   </button>
                   {open === month && (
                     <JournalErrorBoundary resetKey={month}>
-                      <Suspense fallback={<p className="sheet-text">Loading {month}…</p>}>
+                      <Suspense fallback={<p className="sheet-text">{TEXT.loadingMonth(month)}</p>}>
                         <MonthLog
                           month={month}
                           count={monthCount}

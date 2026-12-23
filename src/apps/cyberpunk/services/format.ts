@@ -1,17 +1,22 @@
-import { LOCALE } from '@/shared/constants/locale'
 import { dateFormatter } from '@/shared/format/date'
+import { intlLocale } from '@/shared/i18n/active-locale'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 
 const postDate = dateFormatter({ day: '2-digit', month: 'short', year: 'numeric' })
 
-export const formatPostDate = (date: string) => postDate(date).toUpperCase()
+/** Ukrainian dates end in "р." (year), which only costs room on a HUD readout. */
+const YEAR_SUFFIX = /\s*р\.$/
+
+export const formatPostDate = (date: string) =>
+  postDate(date).replace(YEAR_SUFFIX, '').toUpperCase()
 
 const monthName = dateFormatter({ month: 'long' })
 
 /** `March`, for a `YYYY-MM` month of the archive log. */
 export const formatMonthName = (month: string) => monthName(`${month}-01T00:00:00Z`)
 
-const COUNT_FORMAT = new Intl.NumberFormat(LOCALE)
-const COMPACT_FORMAT = new Intl.NumberFormat(LOCALE, {
+const COUNT_FORMAT = new Intl.NumberFormat(intlLocale())
+const COMPACT_FORMAT = new Intl.NumberFormat(intlLocale(), {
   notation: 'compact',
   maximumFractionDigits: 1,
 })
@@ -26,4 +31,5 @@ export const formatCompactCount = (value: number) =>
 export const pad2 = (value: number) => String(value).padStart(2, '0')
 
 /** `N min read`. */
-export const formatReadingTime = (minutes: number) => `${minutes} min read`
+export const formatReadingTime = (minutes: number) =>
+  artbookMessages.get().article.readingTime(minutes)

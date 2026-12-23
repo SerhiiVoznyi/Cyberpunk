@@ -4,6 +4,7 @@ import { DisplayTitle, MobileHeader, Spread } from '@cyberpunk/components'
 import { DEPTH } from '@cyberpunk/constants/depth'
 import { countOf, type Shelf } from '@cyberpunk/content/collections'
 import { spreadById } from '@cyberpunk/content/spreads'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 
 import { COLLECTION_THEMES } from '../collection-themes/collection-themes'
@@ -36,7 +37,7 @@ export const CollectionPage = ({ shelf }: { shelf: Shelf }) => {
       block="collection"
       className={theme.className}
       sheets={{
-        label: `${spread.label} sheets`,
+        label: artbookMessages.get().collections.sheetsLabel(spread.label),
         items: [
           {
             meta: sheets.index,

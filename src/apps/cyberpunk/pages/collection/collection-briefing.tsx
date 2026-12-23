@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 
 import { countOf, type Shelf } from '@cyberpunk/content/collections'
 import { childPath, spreadById } from '@cyberpunk/content/spreads'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 
 import { BriefingList } from '../briefing-list'
 
@@ -12,7 +13,7 @@ export const CollectionBriefing = ({ shelf }: { shelf: Shelf }) => {
 
   return (
     <BriefingList
-      lead={`${countOf(shelf)} filed. Latest:`}
+      lead={artbookMessages.get().collections.latest(countOf(shelf))}
       items={shelf.items.map((item) => ({
         key: item.slug,
         date: item.date,

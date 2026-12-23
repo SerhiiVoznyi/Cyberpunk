@@ -55,12 +55,13 @@ const BreachCell = ({ run, cell, target, controls }: CellProps) => {
       type="button"
       {...state}
       disabled={!controls.canPick(cell)}
-      aria-label={BREACH_COPY.cell(
-        row + 1,
-        col + 1,
-        code,
-        isPicked ? 'picked' : isMarked ? 'highlighted' : '',
-      )}
+      aria-label={`${BREACH_COPY.cell(row + 1, col + 1, code)}${
+        isPicked
+          ? BREACH_COPY.cellState.picked
+          : isMarked
+            ? BREACH_COPY.cellState.highlighted
+            : ''
+      }`}
       onClick={() => controls.onPick(cell)}>
       {code}
     </button>
@@ -140,7 +141,8 @@ const BufferReadout = ({ run }: { run: BreachRun }) => (
 const BreachTimer = ({ timeMs, attempt }: { timeMs: number; attempt: number }) => (
   <div className="breach-game__timer">
     <span className="breach-game__label">
-      {BREACH_COPY.timer} <span aria-hidden="true">//</span> {seconds(timeMs)} s
+      {BREACH_COPY.timer} <span aria-hidden="true">//</span> {seconds(timeMs)}{' '}
+      {BREACH_COPY.seconds}
     </span>
     <span
       className="breach-game__track"

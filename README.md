@@ -5,6 +5,8 @@ A personal brand site with two faces:
 - **Landing page** (`/`) — a professional, responsive site in light and dark themes that presents Serhii Voznyi as a principal AI-driven engineer helping businesses with AI transformation: services, track record, selected work and how an engagement runs, with a plain blog at `/blog`.
 - **Cyberpunk edition** (`/cyberpunk`) — the same blog and the full profile as an interactive artbook reader in a Cyberpunk 2077 comic style. Every artbook route is a _spread_: a stack of drawn paper sheets at different depths that drift with the pointer, reorder when you click them, and turn like a comic page when you navigate.
 
+The site is in English, Ukrainian (`/uk`) and Polish (`/pl`), in both apps. The language is in the URL and is remembered for the browser tab; switch it in the landing page's Language and appearance popup or in the artbook's bottom toolbar.
+
 ## Scripts
 
 | Command           | What it does                                              |
@@ -35,12 +37,11 @@ Keyboard: arrow keys page between spreads, `M` mutes, `+` / `-` zoom, `Escape` r
 
 ## Writing a post
 
-Add a markdown file to `src/shared/content/posts/`. It appears on the landing blog (`/blog/<slug>`) and in the artbook Journal (`/cyberpunk/blog/<slug>`):
+Add a folder to `src/shared/content/posts/` with an `en.md`; the folder name is the slug. Translations go beside it as `uk.md` and `pl.md` with only `title`, `summary` and the text, and English stands in for a missing one. The post appears on the landing blog (`/blog/<slug>`) and in the artbook Journal (`/cyberpunk/blog/<slug>`):
 
 ```markdown
 ---
 title: A title
-slug: a-title
 date: 2026-11-14
 summary: One or two sentences for cards and the map.
 tags: [architecture, aws]
@@ -53,13 +54,13 @@ draft: false
 Body in GitHub-flavoured markdown. Start sections at `##`.
 ```
 
-`title` and a valid `date` are required; `slug` defaults to the file name. Drafts are hidden in production builds. Post HTML is rendered without sanitizing because posts are first-party content from this repository — do not feed it untrusted markdown.
+`title` and a valid `date` are required. Drafts are hidden in production builds; a translation has its own `draft`. Post HTML is rendered without sanitizing because posts are first-party content from this repository — do not feed it untrusted markdown.
 
 ## Artwork and audio
 
 - Art plates, textures and the decal live in `public/assets/art/`. The hero figure is a placeholder illustration; swap `profile-figure.webp` for a real portrait whenever you like.
 - The soundtrack playlist is defined in `src/apps/cyberpunk/content/soundtrack.ts` and plays files from `public/assets/audio/`. It starts muted and paused; tracks whose files are missing are detected and skipped.
-- Self-hosted fonts: Chakra Petch (display), Share Tech Mono (HUD), Source Sans 3 (body) and Line Awesome icons, under `public/assets/fonts/`.
+- Self-hosted fonts: Chakra Petch (display), Share Tech Mono (HUD), Source Sans 3 (body) and Line Awesome icons, with Manrope, Tektur and JetBrains Mono for Ukrainian and Polish letters, under `public/assets/fonts/`.
 
 ## Hosting
 

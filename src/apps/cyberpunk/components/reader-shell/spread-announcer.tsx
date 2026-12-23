@@ -12,9 +12,9 @@ export const SpreadAnnouncer = () => {
     ? pathname === NETWATCH.path
       ? NETWATCH.announcement
       : CHROME.signalLostAnnouncement
-    : entry
-      ? `Spread ${index + 1} of ${total}: ${spread.label} entry ${entry.position} of ${entry.total}: ${entry.title}`
-      : `Spread ${index + 1} of ${total}: ${spread.label}`
+    : `${CHROME.announceSpread(index + 1, total, spread.label)}${
+        entry ? CHROME.announceEntry(entry.position, entry.total, entry.title) : ''
+      }`
 
   return (
     <VisuallyHidden

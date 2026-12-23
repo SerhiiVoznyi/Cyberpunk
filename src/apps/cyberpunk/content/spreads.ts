@@ -1,5 +1,6 @@
 import { BOARD, boardRow } from '@cyberpunk/constants/map'
 import { ENTRY_ID_PREFIX, MAP_PATH, READ_MODE_SUFFIX } from '@cyberpunk/constants/routes'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { getJournalManifest, pad2, peekPost } from '@cyberpunk/services'
 
 import { APPLICATIONS } from './applications'
@@ -60,50 +61,47 @@ const collectionChildren = (
   slugs: () => items.map((item) => item.slug),
 })
 
+const { spreads: TEXT, chrome } = artbookMessages.get()
+
+const textOf = (id: keyof typeof TEXT) => {
+  const { label, teaser } = TEXT[id]
+  return { label, chapter: label, teaser }
+}
+
 /** The chapters, in reading order. Child pages are read between their chapter and the next. */
 export const SPREADS: readonly SpreadMeta[] = [
   {
     id: 'map',
     path: MAP_PATH,
-    label: 'Map',
-    chapter: 'Map',
-    teaser: 'Every chapter of the file, one jump away.',
+    ...textOf('map'),
   },
   {
     id: 'profile',
     path: '/profile',
-    label: 'Profile',
-    chapter: 'Profile',
-    teaser: 'Who is behind the visor.',
-    perk: { icon: 'profile', place: 'Identity core', sticker: STICKERS.terminal },
+    ...textOf('profile'),
+    perk: { icon: 'profile', place: TEXT.profile.place, sticker: STICKERS.terminal },
     board: { row: boardRow(0) },
   },
   {
     id: 'contact',
     path: '/contact',
-    label: 'Contact',
-    chapter: 'Contact',
-    teaser: 'Open a channel.',
-    perk: { icon: 'contact', place: 'Open channel', sticker: STICKERS.antenna },
+    ...textOf('contact'),
+    perk: { icon: 'contact', place: TEXT.contact.place, sticker: STICKERS.antenna },
     parent: 'profile',
     board: { cell: [BOARD.entryX, boardRow(0)] },
   },
   {
     id: 'experience',
     path: '/experience',
-    label: 'Experience',
-    chapter: 'Experience',
-    teaser: 'What I build, and the stack I build it with.',
-    perk: { icon: 'experience', place: 'Combat record', sticker: STICKERS.server },
+    ...textOf('experience'),
+    perk: { icon: 'experience', place: TEXT.experience.place, sticker: STICKERS.server },
     board: { row: BOARD.root[1] },
   },
   {
     id: 'applications',
     path: '/experience/applications',
-    label: 'Applications',
-    chapter: 'Applications',
-    teaser: 'Software I designed, built and shipped.',
-    perk: { icon: 'applications', place: 'Software foundry', sticker: STICKERS.cloud },
+    ...textOf('applications'),
+    perk: { icon: 'applications', place: TEXT.applications.place, sticker: STICKERS.cloud },
     parent: 'experience',
     board: { cell: [BOARD.entryX, boardRow(1)] },
     children: collectionChildren('applications', APPLICATIONS),
@@ -111,10 +109,8 @@ export const SPREADS: readonly SpreadMeta[] = [
   {
     id: 'games',
     path: '/experience/games',
-    label: 'Games',
-    chapter: 'Games',
-    teaser: 'Small games you can play right here.',
-    perk: { icon: 'games', place: 'Braindance arcade', sticker: STICKERS.chip },
+    ...textOf('games'),
+    perk: { icon: 'games', place: TEXT.games.place, sticker: STICKERS.chip },
     parent: 'experience',
     board: { cell: [BOARD.entryX, boardRow(2)] },
     children: collectionChildren('games', GAMES),
@@ -122,10 +118,8 @@ export const SPREADS: readonly SpreadMeta[] = [
   {
     id: 'journal',
     path: '/blog',
-    label: 'Archive',
-    chapter: 'Archive',
-    teaser: 'Field notes on architecture, cloud and leadership.',
-    perk: { icon: 'archive', place: 'Memory shards', sticker: STICKERS.nodes },
+    ...textOf('journal'),
+    perk: { icon: 'archive', place: TEXT.journal.place, sticker: STICKERS.nodes },
     board: { row: boardRow(3) },
     children: {
       idPrefix: ENTRY_ID_PREFIX,
@@ -212,7 +206,7 @@ export const formatSpreadNumber = (index: number) => (index < 0 ? '--' : pad2(in
 
 /** "03 of 07": a chapter's place among all chapters. */
 export const formatSpreadPosition = (index: number) =>
-  `${formatSpreadNumber(index)} of ${pad2(SPREADS.length)}`
+  `${formatSpreadNumber(index)} ${chrome.of} ${pad2(SPREADS.length)}`
 
 /** The chapter a path belongs to; child pages count as their chapter. */
 export const spreadAt = (pathname: string): SpreadMeta | undefined =>

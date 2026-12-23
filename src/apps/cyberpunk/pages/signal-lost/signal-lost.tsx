@@ -8,7 +8,11 @@ import { BackToMap, CyanPill, GlitchText, HazardRule, Spread } from '@cyberpunk/
 import { PLATES } from '@cyberpunk/constants/assets'
 import { DEPTH } from '@cyberpunk/constants/depth'
 import { MAP_PATH } from '@cyberpunk/constants/routes'
+import { CHROME } from '@cyberpunk/content/chrome'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
+
+const TEXT = artbookMessages.get().signalLost
 
 /** The not-found panel; `back` is the way out, which differs per layout. */
 const Panel = ({ back }: { back: ReactNode }) => {
@@ -17,17 +21,18 @@ const Panel = ({ back }: { back: ReactNode }) => {
     <Layer
       depth={DEPTH.panel}
       className="signal-lost__panel">
-      <p className="spread-kicker spread-kicker--red">Error 404 // spread not found</p>
+      <p className="spread-kicker spread-kicker--red">{TEXT.kicker}</p>
       <h1
         className="signal-lost__title"
         tabIndex={-1}
         data-spread-heading="">
-        <GlitchText text="Signal" /> <GlitchText text="lost" />
+        <GlitchText text={TEXT.title[0]} /> <GlitchText text={TEXT.title[1]} />
       </h1>
       <HazardRule tone="red" />
       <p className="signal-lost__detail">
-        Nothing is filed at <code>{pathname}</code>. The page may have moved, or the link
-        was mistyped.
+        {TEXT.before}
+        <code>{pathname}</code>
+        {TEXT.after}
       </p>
       {back}
     </Layer>
@@ -62,7 +67,7 @@ export const SignalLostPage = () => (
               to={MAP_PATH}
               icon="la-map-marked-alt"
               tone="yellow">
-              Back to map
+              {CHROME.backToMap}
             </CyanPill>
           }
         />

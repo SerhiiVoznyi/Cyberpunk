@@ -1,7 +1,11 @@
 import { type FormEvent, useState } from 'react'
 
 import { HudButton } from '@cyberpunk/components'
+import { CHROME } from '@cyberpunk/content/chrome'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { formatCount } from '@cyberpunk/services'
+
+const TEXT = artbookMessages.get().journal
 
 type PagerProps = { page: number; pages: number; onPage: (page: number) => void }
 
@@ -21,31 +25,32 @@ export const JournalPager = ({ page, pages, onPage }: PagerProps) => {
   return (
     <nav
       className="journal__pager"
-      aria-label="Index pages">
+      aria-label={TEXT.pages}>
       <HudButton
         icon="la-angle-double-left"
-        label="First page"
+        label={TEXT.firstPage}
         disabled={page <= 1}
         onClick={() => onPage(1)}
       />
       <HudButton
         icon="la-angle-left"
-        label="Previous page"
+        label={TEXT.previousPage}
         disabled={page <= 1}
         onClick={() => onPage(page - 1)}
       />
       <p className="journal__pager-readout">
-        Page <strong>{formatCount(page)}</strong> of <strong>{formatCount(pages)}</strong>
+        {TEXT.page} <strong>{formatCount(page)}</strong> {CHROME.of}{' '}
+        <strong>{formatCount(pages)}</strong>
       </p>
       <HudButton
         icon="la-angle-right"
-        label="Next page"
+        label={TEXT.nextPage}
         disabled={page >= pages}
         onClick={() => onPage(page + 1)}
       />
       <HudButton
         icon="la-angle-double-right"
-        label="Last page"
+        label={TEXT.lastPage}
         disabled={page >= pages}
         onClick={() => onPage(pages)}
       />
@@ -53,7 +58,7 @@ export const JournalPager = ({ page, pages, onPage }: PagerProps) => {
         className="journal__jump"
         onSubmit={jump}>
         <label>
-          <span>Go to</span>
+          <span>{TEXT.goTo}</span>
           <input
             type="number"
             inputMode="numeric"

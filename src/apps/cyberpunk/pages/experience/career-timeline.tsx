@@ -1,5 +1,6 @@
 import { CorpName } from '@cyberpunk/components'
 import type { Employer } from '@cyberpunk/content/career'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 
 type CareerTimelineProps = {
   entries: readonly Employer[]
@@ -25,7 +26,9 @@ export const CareerTimeline = ({ entries, origin }: CareerTimelineProps) => (
             <span>{entry.location}</span>
           </p>
           {previous.length > 0 && (
-            <p className="career-timeline__previous">Previously {previous.join(', ')}</p>
+            <p className="career-timeline__previous">
+              {artbookMessages.get().experiencePage.previously(previous.join(', '))}
+            </p>
           )}
           {entry.highlights.length > 0 && (
             <ul className="career-timeline__highlights">

@@ -1,0 +1,50 @@
+/*
+ * Chakra Petch has no Cyrillic; Tektur (OFL-1.1) lends its letters under the same family name, and the
+ * unicode-range keeps it from downloading for text that has none. One face per Chakra Petch weight and
+ * style, never a weight range: browsers combine faces only when those descriptors match exactly, and a
+ * range here would replace the Latin letters with the fallback font.
+ */
+@font-face {
+    font-family: 'Chakra Petch';
+    src: url('tektur-cyrillic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: 'Chakra Petch';
+    src: url('tektur-cyrillic.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: 'Chakra Petch';
+    src: url('tektur-cyrillic.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: 'Chakra Petch';
+    src: url('tektur-cyrillic.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: 'Chakra Petch';
+    src: url('tektur-cyrillic.woff2') format('woff2');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}

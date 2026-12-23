@@ -5,7 +5,7 @@ import { Tooltip } from '@mantine/core'
 import { cx } from '@/shared/dom/style'
 import { TOOLTIP_DELAY_MS } from '@cyberpunk/constants/timing'
 import { NDA_TOOLTIP_WIDTH } from '@cyberpunk/constants/ui'
-import { type CorpId, CORPS, NDA_FOOTNOTE, NDA_NOTICE } from '@cyberpunk/content/corps'
+import { type CorpId, CORPS, NDA } from '@cyberpunk/content/corps'
 
 type CorpNameProps = {
   corp: CorpId
@@ -14,7 +14,7 @@ type CorpNameProps = {
 
 export const CorpName = ({ corp, className }: CorpNameProps) => (
   <Tooltip
-    label={NDA_NOTICE}
+    label={NDA.notice}
     multiline
     w={NDA_TOOLTIP_WIDTH}
     events={{ hover: true, focus: true, touch: true }}
@@ -29,7 +29,7 @@ export const CorpName = ({ corp, className }: CorpNameProps) => (
         aria-hidden="true">
         *
       </span>
-      <span className="corp-name__notice"> (real name replaced under NDA)</span>
+      <span className="corp-name__notice"> {NDA.hidden}</span>
     </button>
   </Tooltip>
 )
@@ -37,6 +37,6 @@ export const CorpName = ({ corp, className }: CorpNameProps) => (
 export const NdaNote = ({ className }: { className?: string }) => (
   <p className={cx('nda-note', className)}>
     <span aria-hidden="true">* </span>
-    {NDA_FOOTNOTE}
+    {NDA.footnote}
   </p>
 )

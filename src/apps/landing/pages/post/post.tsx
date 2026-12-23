@@ -4,6 +4,7 @@ import { Suspense, use } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { BLOG_PATH, blogPostPath, CYBERPUNK_BASE } from '@/shared/constants/routes'
+import { langOf, localHref } from '@/shared/i18n/active-locale'
 import { fetchPost, type PostDetail } from '@/shared/posts'
 import { pageTitle } from '@/shared/site'
 import { ErrorBoundary } from '@landing/components/error-boundary/error-boundary'
@@ -22,7 +23,13 @@ import { PostPager } from './post-pager'
 import { PostTags } from './post-tags'
 
 const PostArticle = ({ post }: { post: PostDetail }) => {
-  usePageMeta({ description: post.summary, path: blogPostPath(post.slug) })
+  // A post without a translation shows the original, so its canonical page is the original's.
+  usePageMeta({
+    description: post.summary,
+    path: blogPostPath(post.slug),
+    locale: post.locale,
+  })
+  const lang = langOf(post.locale)
 
   return (
     <article className="post landing-column">
@@ -32,13 +39,24 @@ const PostArticle = ({ post }: { post: PostDetail }) => {
         className="post__back">
         {POST.back}
       </Link>
+      {lang && <p className="post__notice">{POST.untranslated}</p>}
       <header className="post__header">
         <PostMetaLine
           post={post}
           className="post__meta"
         />
-        <h1 className="post__title">{post.title}</h1>
-        {post.summary && <p className="post__lead">{post.summary}</p>}
+        <h1
+          className="post__title"
+          lang={lang}>
+          {post.title}
+        </h1>
+        {post.summary && (
+          <p
+            className="post__lead"
+            lang={lang}>
+            {post.summary}
+          </p>
+        )}
         {post.tags.length > 0 && <PostTags tags={post.tags} />}
       </header>
       {post.cover && (
@@ -49,10 +67,13 @@ const PostArticle = ({ post }: { post: PostDetail }) => {
           decoding="async"
         />
       )}
-      <Prose html={post.html} />
+      <Prose
+        html={post.html}
+        lang={lang}
+      />
       <p className="post__edition">
         <a
-          href={`${CYBERPUNK_BASE}${blogPostPath(post.slug)}`}
+          href={localHref(`${CYBERPUNK_BASE}${blogPostPath(post.slug)}`)}
           className="post__edition-link">
           {BLOG.edition}
           <ArrowRightIcon />

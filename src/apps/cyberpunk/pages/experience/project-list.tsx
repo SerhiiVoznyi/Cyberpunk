@@ -1,6 +1,9 @@
 import { CorpName, TagChips } from '@cyberpunk/components'
 import { PROJECT_EMBLEM_SIZE, projectEmblem } from '@cyberpunk/constants/assets'
 import type { Project } from '@cyberpunk/content/career'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
+
+const LABELS = artbookMessages.get().labels
 
 export const ProjectList = ({ projects }: { projects: readonly Project[] }) => (
   <ol className="project-list">
@@ -31,20 +34,20 @@ export const ProjectList = ({ projects }: { projects: readonly Project[] }) => (
           </header>
           <dl className="project-card__meta">
             <div>
-              <dt>Client</dt>
+              <dt>{LABELS.client}</dt>
               <dd>
                 <CorpName corp={project.customer} />
               </dd>
             </div>
             {project.role && (
               <div>
-                <dt>Role</dt>
+                <dt>{LABELS.role}</dt>
                 <dd>{project.role}</dd>
               </div>
             )}
             {project.team && (
               <div>
-                <dt>Team</dt>
+                <dt>{LABELS.team}</dt>
                 <dd>{project.team}</dd>
               </div>
             )}
@@ -57,7 +60,7 @@ export const ProjectList = ({ projects }: { projects: readonly Project[] }) => (
           </ul>
           <TagChips
             items={project.stack}
-            label="Stack"
+            label={LABELS.stack}
           />
         </article>
       </li>

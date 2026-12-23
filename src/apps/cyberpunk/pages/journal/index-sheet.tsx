@@ -1,8 +1,11 @@
 import { Suspense, use, useDeferredValue, useEffect, useState } from 'react'
 
+import { tagLabel } from '@/shared/i18n/shared-messages'
 import { PlateCard, PlateCardSkeleton } from '@cyberpunk/components'
 import { SEARCH_DEBOUNCE_MS } from '@cyberpunk/constants/timing'
 import { JOURNAL } from '@cyberpunk/constants/ui'
+import { CHROME } from '@cyberpunk/content/chrome'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import {
   fetchPositions,
   fetchRange,
@@ -16,6 +19,8 @@ import { JournalErrorBoundary } from './journal-error-boundary'
 import { JournalPager } from './journal-pager'
 import { paginate, useTagEntry } from './journal-paging'
 import type { JournalQuery, UpdateQuery } from './journal-query'
+
+const TEXT = artbookMessages.get().journal
 
 const SkeletonGrid = () => (
   <div className="journal__grid">
@@ -49,7 +54,7 @@ const Results = ({
       <p
         className="journal__count"
         role="status">
-        {formatCount(start + 1)}–{formatCount(start + items.length)} of{' '}
+        {formatCount(start + 1)}–{formatCount(start + items.length)} {CHROME.of}{' '}
         {formatCount(total)}
       </p>
       <div className="journal__grid">
@@ -80,7 +85,7 @@ const SearchResults = ({ q, tag, page, onPage }: ResultsProps) => {
       items={items}
       total={matches.length}
       page={current}
-      empty="No entries match that search."
+      empty={TEXT.noMatch}
       onPage={onPage}
     />
   )
@@ -103,7 +108,7 @@ const IndexResults = ({ tag, page, onPage }: ResultsProps) => {
       items={items}
       total={total}
       page={current}
-      empty="No entries on this frequency yet."
+      empty={TEXT.noneOnFrequency}
       onPage={onPage}
     />
   )
@@ -154,11 +159,11 @@ export const IndexSheet = ({
           update({ q: draft, page: 1 })
         }}>
         <label>
-          <span className="journal__search-label">Search the journal</span>
+          <span className="journal__search-label">{TEXT.search}</span>
           <input
             type="search"
             value={draft}
-            placeholder="Title or tag, e.g. serverless"
+            placeholder={TEXT.searchHint}
             onChange={(event) => setDraft(event.target.value)}
           />
         </label>
@@ -167,7 +172,7 @@ export const IndexSheet = ({
             type="button"
             className="journal__clear"
             onClick={() => update({ tag: null, page: 1 })}>
-            Clear #{query.tag}
+            {TEXT.clear} #{tagLabel(query.tag)}
           </button>
         )}
       </form>

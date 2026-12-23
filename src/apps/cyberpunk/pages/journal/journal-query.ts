@@ -1,6 +1,11 @@
 import { useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
+import { tagLabel } from '@/shared/i18n/shared-messages'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
+
+const INDEX = artbookMessages.get().journal.sheets.index
+
 export type JournalQuery = { q: string; tag: string | null; page: number }
 
 // Search, tag and page live in the URL, so a filtered index deep-links and Back undoes a step.
@@ -39,7 +44,7 @@ export const useJournalQuery = () => {
 
 export const journalIndexTitle = (query: JournalQuery) =>
   query.q.trim()
-    ? `Index · “${query.q.trim()}”`
+    ? `${INDEX} · “${query.q.trim()}”`
     : query.tag
-      ? `Index · #${query.tag}`
-      : 'Index'
+      ? `${INDEX} · #${tagLabel(query.tag)}`
+      : INDEX

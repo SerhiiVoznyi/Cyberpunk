@@ -1,11 +1,20 @@
 import { REDUCED_MOTION_QUERY } from '@/shared/constants/media'
+import { intlLocale } from '@/shared/i18n/active-locale'
 import { PLACEHOLDER_BRAND } from '@cyberpunk/constants/netwatch'
 import { CLIENT_ADDRESS_API } from '@cyberpunk/constants/routes'
+import { NETWATCH_COPY } from '@cyberpunk/content/netwatch'
 import { pad2 } from '@cyberpunk/services'
 
-export type ClientRow = { label: string; value: string }
+const TEXT = NETWATCH_COPY.client
 
-export const UNRESOLVED = 'UNRESOLVED'
+export type ClientRow = {
+  label: string
+  value: string
+  /** The value arrives after the first render, so it is announced. */
+  live?: boolean
+}
+
+export const UNRESOLVED = TEXT.unresolved
 
 /** Browser hints outside the standard Navigator type; each may be missing. */
 type NavigatorHints = Navigator & {
@@ -79,43 +88,43 @@ export const readClientSnapshot = (): ClientSnapshot => {
       : [navigator.language],
     zone: Intl.DateTimeFormat().resolvedOptions().timeZone || UNRESOLVED,
     offset: offsetOf(),
-    localTime: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    localTime: new Date().toLocaleTimeString(intlLocale(), { hour: '2-digit', minute: '2-digit' }),
     screen: `${screen.width}×${screen.height}`,
     dpr: Number(window.devicePixelRatio.toFixed(2)),
     viewport: `${window.innerWidth}×${window.innerHeight}`,
     online: navigator.onLine,
     connection: connectionOf(),
     reducedMotion: window.matchMedia(REDUCED_MOTION_QUERY).matches,
-    referrer: document.referrer || 'Direct',
+    referrer: document.referrer || TEXT.direct,
   }
 }
 
 /** The snapshot as label and value rows for a readout. */
 export const clientRows = (client: ClientSnapshot): ClientRow[] => {
   const hardware = [
-    client.cores && `${client.cores} cores`,
-    client.memory && `${client.memory} GB RAM`,
+    client.cores && TEXT.cores(client.cores),
+    client.memory && TEXT.memory(client.memory),
   ].filter(Boolean)
   return [
-    ...(client.browser ? [{ label: 'Browser', value: client.browser }] : []),
-    { label: 'User agent', value: client.userAgent },
+    ...(client.browser ? [{ label: TEXT.browser, value: client.browser }] : []),
+    { label: TEXT.userAgent, value: client.userAgent },
     {
-      label: 'Platform',
-      value: client.mobile ? `${client.platform} · mobile` : client.platform,
+      label: TEXT.platform,
+      value: client.mobile ? `${client.platform} · ${TEXT.mobile}` : client.platform,
     },
-    { label: 'Hardware', value: hardware.length ? hardware.join(' · ') : UNRESOLVED },
-    { label: 'Languages', value: client.languages.join(' · ') },
-    { label: 'Time zone', value: `${client.zone} · ${client.offset}` },
-    { label: 'Screen', value: `${client.screen} · DPR ${client.dpr}` },
-    { label: 'Viewport', value: client.viewport },
+    { label: TEXT.hardware, value: hardware.length ? hardware.join(' · ') : UNRESOLVED },
+    { label: TEXT.languages, value: client.languages.join(' · ') },
+    { label: TEXT.timeZone, value: `${client.zone} · ${client.offset}` },
+    { label: TEXT.screen, value: `${client.screen} · DPR ${client.dpr}` },
+    { label: TEXT.viewport, value: client.viewport },
     {
-      label: 'Uplink',
-      value: [client.online ? 'Online' : 'Offline', client.connection]
+      label: TEXT.uplink,
+      value: [client.online ? TEXT.online : TEXT.offline, client.connection]
         .filter(Boolean)
         .join(' · '),
     },
-    { label: 'Motion', value: client.reducedMotion ? 'Reduced' : 'Full' },
-    { label: 'Referrer', value: client.referrer },
+    { label: TEXT.motion, value: client.reducedMotion ? TEXT.motionReduced : TEXT.motionFull },
+    { label: TEXT.referrer, value: client.referrer },
   ]
 }
 

@@ -38,7 +38,7 @@ export const DisclaimerPanel = () => {
             <p className="disclaimer-panel__kicker">{DISCLAIMER.kicker}</p>
             <HudButton
               icon="la-times"
-              label="Close disclaimer"
+              label={DISCLAIMER.close}
               className="disclaimer-panel__close"
               onClick={close}
             />

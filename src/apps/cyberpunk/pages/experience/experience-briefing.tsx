@@ -1,6 +1,7 @@
 import { CorpName, NdaNote, TagChips } from '@cyberpunk/components'
 import { EMPLOYERS, IMPACT_HEADLINE } from '@cyberpunk/content/career'
 import { PROFILE } from '@cyberpunk/content/profile'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 
 export const ExperienceBriefing = () => {
   const current = EMPLOYERS.at(0)
@@ -12,7 +13,7 @@ export const ExperienceBriefing = () => {
         {current && (
           <>
             {' '}
-            at <CorpName corp={current.corp} />
+            {artbookMessages.get().map.at} <CorpName corp={current.corp} />
           </>
         )}
       </p>

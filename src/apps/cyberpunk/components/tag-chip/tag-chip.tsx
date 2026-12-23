@@ -1,6 +1,7 @@
 import './tag-chip.sass'
 
 import { cx } from '@/shared/dom/style'
+import { tagLabel } from '@/shared/i18n/shared-messages'
 
 type TagChipProps = {
   tag: string
@@ -20,7 +21,7 @@ export const TagChip = ({
   const content = (
     <>
       <span aria-hidden="true">#</span>
-      {tag}
+      {tagLabel(tag)}
       {count !== undefined && <span className="tag-chip__count">{count}</span>}
     </>
   )

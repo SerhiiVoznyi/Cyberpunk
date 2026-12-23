@@ -12,6 +12,7 @@ import { HudButton } from '../hud-button/hud-button'
 import { MainSiteLink } from '../main-site-link/main-site-link'
 import { useModalDialog } from '../modal-dialog/use-modal-dialog'
 import { Wordmark } from '../wordmark/wordmark'
+import { LanguageSwitch } from './language-switch'
 import { SiteMapList } from './site-map-list'
 import { SoundtrackControls } from './soundtrack-controls'
 import { SpreadCounter } from './spread-counter'
@@ -36,7 +37,7 @@ export const NavDrawer = () => {
       <div className="nav-drawer-trigger">
         <HudButton
           icon="la-bars"
-          label="Open navigation"
+          label={CHROME.openNavigation}
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           onClick={open}
@@ -57,20 +58,21 @@ export const NavDrawer = () => {
             <MainSiteLink />
             <HudButton
               icon="la-times"
-              label="Close navigation"
+              label={CHROME.closeNavigation}
               onClick={close}
             />
           </header>
           <h2
             id={titleId}
             className="nav-drawer__kicker">
-            Navigation <span aria-hidden="true">//</span>{' '}
+            {CHROME.navigation} <span aria-hidden="true">//</span>{' '}
             <span className="nav-drawer__chapter">{spread?.chapter ?? CHROME.unmapped}</span>
           </h2>
           <SpreadCounter />
           <SiteMapList />
           <div className="nav-drawer__player">
             <SoundtrackControls />
+            <LanguageSwitch />
           </div>
         </div>
       </dialog>

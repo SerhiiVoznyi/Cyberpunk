@@ -1,6 +1,5 @@
 ---
 title: Architecture of self-healed systems
-slug: architecture-of-self-healed-systems
 date: 2024-11-20
 summary: A practical blueprint for systems that detect, diagnose and fix themselves: health checks, traceable logs, log on demand, retries with backoff and dead-letter reprocessing, so you can sleep through a storm.
 tags: [architecture, resilience, observability, typescript]

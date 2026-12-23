@@ -1,14 +1,25 @@
+import { langOf } from '@/shared/i18n/active-locale'
 import { PlateCard, TagChips } from '@cyberpunk/components'
+import { CHROME } from '@cyberpunk/content/chrome'
 import { formatSpreadPosition, JOURNAL_INDEX } from '@cyberpunk/content/spreads'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { formatCount, formatPostDate, type PostDetail } from '@cyberpunk/services'
+
+const { article: TEXT, labels: LABELS } = artbookMessages.get()
 
 type PostProps = { post: PostDetail }
 
 export const ArticleEntry = ({ post }: PostProps) => (
   <>
-    <p className="sheet-text sheet-text--lead">{post.summary}</p>
+    {langOf(post.locale) && <p className="status-tag">{TEXT.untranslated}</p>}
+    <p
+      className="sheet-text sheet-text--lead"
+      lang={langOf(post.locale)}>
+      {post.summary}
+    </p>
     <div
       className="prose"
+      lang={langOf(post.locale)}
       dangerouslySetInnerHTML={{ __html: post.html }}
     />
   </>
@@ -16,21 +27,21 @@ export const ArticleEntry = ({ post }: PostProps) => (
 
 export const ArticleMetadata = ({ post, total }: PostProps & { total: number }) => (
   <dl className="data-rows">
-    <dt>Filed</dt>
+    <dt>{TEXT.filed}</dt>
     <dd>
       <time dateTime={post.date}>{formatPostDate(post.date)}</time>
     </dd>
-    <dt>Read time</dt>
-    <dd>{post.readingMinutes} min</dd>
-    <dt>Spread</dt>
+    <dt>{TEXT.readTime}</dt>
+    <dd>{TEXT.minutes(post.readingMinutes)}</dd>
+    <dt>{CHROME.spread}</dt>
     <dd>{formatSpreadPosition(JOURNAL_INDEX)}</dd>
-    <dt>Plate</dt>
+    <dt>{TEXT.plate}</dt>
     <dd>
-      {formatCount(post.position)} of {formatCount(total)}
+      {formatCount(post.position)} {CHROME.of} {formatCount(total)}
     </dd>
     {post.tags.length > 0 && (
       <>
-        <dt>Tags</dt>
+        <dt>{LABELS.tags}</dt>
         <dd>
           <TagChips items={post.tags} />
         </dd>
@@ -41,7 +52,7 @@ export const ArticleMetadata = ({ post, total }: PostProps & { total: number }) 
 
 export const ArticleRelated = ({ post }: PostProps) =>
   post.related.length === 0 ? (
-    <p className="sheet-text">No related entries yet.</p>
+    <p className="sheet-text">{TEXT.noRelated}</p>
   ) : (
     <div className="article__related">
       {post.related.map((item) => (

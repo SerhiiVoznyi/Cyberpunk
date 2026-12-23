@@ -19,7 +19,8 @@ Run after any change to spreads, sheets, chrome, styles or effects (steps 1–8)
    - The live region announces "Spread N of M: Label".
    - Every control has an accessible name.
    - Decorative layers are `aria-hidden`.
-5. **Single view.** Check a near-square window (for example 820×760): titles stay clear of the pill, the stack fits, and the toolbar does not overflow.
+5. **Languages.** Repeat the checks under `/uk` and `/pl`: longer words must not overflow the header, sheet titles, map tiles or the toolbar (601 to 1100px is tightest). Both switches keep the page, query and hash.
+6. **Single view.** Check a near-square window (for example 820×760): titles stay clear of the pill, the stack fits, and the toolbar does not overflow.
 6. **Phone view.** Emulate an iPhone 12 Pro Max (428×926, DPR 3, `mobile: true`, touch on) and walk every route, then repeat at 360×740.
    - The front sheet body is full width, and nothing overflows sideways (`scrollWidth` equals the viewport width).
    - The title row clears both fixed buttons.

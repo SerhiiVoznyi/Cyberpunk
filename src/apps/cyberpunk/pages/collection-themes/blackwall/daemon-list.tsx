@@ -5,16 +5,19 @@ import { CODENAME_EXTENSION, RAM_SLOTS } from '@cyberpunk/constants/collections'
 import { LIST_STAGGER_MS } from '@cyberpunk/constants/timing'
 import type { CollectionItem } from '@cyberpunk/content/collections'
 import { childPath, type SpreadMeta } from '@cyberpunk/content/spreads'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { formatPostDate, pad2 } from '@cyberpunk/services'
 
 import type { ThemeListProps } from '../collection-theme'
 import { codenameOf } from '../theme-helpers'
 import { daemonState, ramCost } from './daemon'
 
+const TEXT = artbookMessages.get().collections.blackwall
+
 export const RamBar = ({ cost }: { cost: number }) => (
   <span
     className="daemon__ram"
-    aria-label={`RAM cost ${cost} of ${RAM_SLOTS}`}>
+    aria-label={TEXT.ram(cost, RAM_SLOTS)}>
     {Array.from({ length: RAM_SLOTS }, (_, slot) => (
       <span
         key={slot}
@@ -58,7 +61,8 @@ const DaemonRow = ({
       <RamBar cost={ramCost(item)} />
       <span className="daemon__summary">{item.summary}</span>
       <span className="daemon__meta">
-        <time dateTime={item.date}>Compiled {formatPostDate(item.date)}</time>
+        <time dateTime={item.date}>
+          {TEXT.compiled} {formatPostDate(item.date)}</time>
         {item.tags.map((tag) => (
           <span key={tag}>#{tag}</span>
         ))}
@@ -81,8 +85,8 @@ export const DaemonList = ({ shelf, spread }: ThemeListProps) =>
         className="daemon-list__head"
         aria-hidden="true">
         <span>ID</span>
-        <span>Daemon</span>
-        <span>State</span>
+        <span>{TEXT.daemon}</span>
+        <span>{TEXT.state}</span>
         <span>RAM</span>
       </p>
       <ol className="daemon-list">

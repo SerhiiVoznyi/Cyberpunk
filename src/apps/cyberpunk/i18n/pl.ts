@@ -1,0 +1,877 @@
+import { pluralizer } from '@/shared/i18n/plural'
+
+import type { ArtbookMessages } from './en'
+
+const plural = pluralizer('pl')
+
+// Game terms follow the official Polish version: Czarny Mur, Naruszenie protokołu, braindans, LOD.
+// The glossary is in .ai/rules/content.md.
+const text: ArtbookMessages = {
+  profile: {
+    about:
+      'AI traktuję jako część architektury, a nie wtyczkę. Na globalnej platformie inwestycyjnej wprowadziłem pracę z AI w całym zespole: Claude, Cursor i GitHub Copilot, wspólne zasady i code review robione przez ludzi. Wzrosły tempo, jakość kodu i produktywność. Ta praca opiera się na długim doświadczeniu w chmurze: przeprowadziłem przestarzały monolit .NET przez mikroserwisy aż do serverless w AWS, z dostępnością 99,9%+, odpowiedziami szybszymi nawet o 40% i kosztem infrastruktury niższym o około 30%.',
+    careerSummary:
+      'Inżynier, lider zespołu i architekt rozwiązań w fintechu, bankowości i enterprise. Projektuję i dostarczam skalowalne systemy chmurowe w .NET, Node.js, AWS i Azure.',
+    values:
+      'Motywują mnie rozwój zawodowy, sensowna praca i zdrowa atmosfera. Cenię uczciwość, szacunek i docenianie, a tam, gdzie je znajduję, zostaję na długo.',
+    focus: [
+      'Inżynieria z Claude w centrum: role agentów, zasady projektu, umiejętności i pętle review wbudowane w SDLC',
+      'Praca z AI w skali zespołu: Claude, Cursor i GitHub Copilot',
+      'Architektura systemów rozproszonych, zdarzeniowych i serverless w AWS i Azure',
+      'Modernizacja legacy, od monolitu przez mikroserwisy do serverless, i prowadzenie zespołów, które to robią',
+    ],
+    stackAreas: {
+      ai: 'Inżynieria AI',
+      languages: 'Języki',
+      frontEnd: 'Frontend',
+      data: 'Dane',
+      practices: 'Praktyki',
+    },
+    glance: {
+      focus: 'Fokus',
+      focusValue: 'Praca z AI',
+      toolchain: 'Narzędzia',
+      cloud: 'Chmura',
+      field: 'W terenie',
+    },
+    education: {
+      degree: 'Tytuł magistra',
+      field:
+        'Oprogramowanie systemów zautomatyzowanych · Technologie informacyjne i programowanie',
+      school: 'Winnicki Narodowy Uniwersytet Techniczny',
+      note: 'Średnia 97,5 — dyplom z wyróżnieniem',
+    },
+    languages: [
+      { name: 'Ukraiński', level: 'Ojczysty' },
+      { name: 'Rosyjski', level: 'C2' },
+      { name: 'Angielski', level: 'B2+' },
+      { name: 'Polski', level: 'B1' },
+    ],
+    credentials: [
+      'Certyfikowany rekruter techniczny',
+      'Zaliczony assessment Lead .NET (L4)',
+      'Zaliczony assessment Senior .NET (L3)',
+      'AI Advocate · SDLC z AI',
+    ],
+    talkAbout: [
+      'Architektura rozwiązań',
+      'Inżynieria z AI',
+      'Claude i agenci',
+      'AWS · Azure',
+      'Przywództwo techniczne',
+    ],
+    topics:
+      'Chętnie pogadam o architekturze rozwiązań, pracy z Claude, platformach chmurowych w AWS i Azure oraz przywództwie technicznym.',
+  },
+  career: {
+    employers: {
+      lead: {
+        location: 'Wrocław, Polska',
+        period: 'sty 2018 — obecnie',
+        highlights: [
+          'W lutym 2022 awans na Development Team Lead na globalnej platformie inwestycyjnej.',
+          'Zaliczony assessment Lead .NET (L4); certyfikowany rekruter techniczny.',
+        ],
+      },
+      banking: {
+        location: 'Wrocław, Polska',
+        period: 'sty 2017 — gru 2017',
+        highlights: [
+          'Starszy inżynier i lider zespołu przy bankowych systemach raportowych i tradingowych.',
+        ],
+      },
+      loans: {
+        location: 'Winnica, Ukraina',
+        period: 'lip 2014 — sty 2017',
+        highlights: [
+          'Mikroserwisy dla platformy pożyczek i płatności z pokryciem testami 85%+.',
+        ],
+      },
+    },
+    projects: {
+      'investment-platform': {
+        title: 'Platforma dla Limited Partners',
+        domain: 'Globalne inwestycje · zarządzanie aktywami',
+        period: 'lis 2020 — obecnie',
+        role: 'Full-stack Engineer → Development Team Lead (lut 2022)',
+        context:
+          'Platforma chmurowa, która daje Limited Partners bezpieczny dostęp do danych finansowych, dokumentów i raportów. W ciągu sześciu lat z jednego portalu wyrosła rodzina niezależnych aplikacji (portale Documents, Investor Opportunities i Data Rooms) oraz wewnętrzna platforma dla finansów i operacji z usługą publikacji dokumentów i kontrolowaną dystrybucją danych.',
+        highlights: [
+          'Poprowadziłem przejście z monolitu .NET na mikroserwisy, a potem na serverless w AWS.',
+          'Zaprojektowałem i wdrożyłem 50+ funkcji Lambda oraz otaczające je rozproszone usługi backendowe.',
+          'Zaprojektowałem architekturę Data Rooms do bezpiecznego udostępniania dokumentów.',
+          'Przeniosłem backend z .NET na Node.js / TypeScript i bazę danych z MSSQL na PostgreSQL, razem ze strategią migracji danych.',
+          'Skróciłem czas odpowiedzi nawet o 40% i obniżyłem koszt infrastruktury o około 30%, z pokryciem testami jednostkowymi powyżej 80%.',
+          'Wprowadziłem w zespole praktyki SDLC z AI: Claude, Cursor i GitHub Copilot.',
+        ],
+        team: '~10 · backend, frontend, QA, DevOps',
+      },
+      'website-builder': {
+        title: 'Korporacyjny kreator stron',
+        domain: 'Bankowość · publikacje cyfrowe',
+        period: 'sie 2020 — lis 2020',
+        role: 'Frontend Developer · Key Developer',
+        context:
+          'Kreator stron typu drag-and-drop klasy enterprise w infrastrukturze banku, zbudowany na Adobe Experience Manager. Redaktorzy z całego świata tworzą w nim serwisy z treścią i nimi zarządzają.',
+        highlights: [
+          'Zbudowałem bibliotekę komponentów wielokrotnego użytku w React i Redux: spójniej i szybciej.',
+          'Wprowadziłem skalowalny system stylów SCSS zgodny z BEM.',
+          'Wprowadziłem testy jednostkowe w Jest i zwiększyłem niezawodność frontendu.',
+          'Brałem udział w dyskusjach o architekturze i współpracy między zespołami.',
+        ],
+        team: '',
+      },
+      'call-tracking': {
+        title: 'Śledzenie połączeń i raporty',
+        domain: 'Reklama nieruchomości · analityka',
+        period: 'cze 2019 — cze 2020',
+        role: 'Development Team Leader · Key Developer',
+        context:
+          'Analityka połączeń z ogłoszeń nieruchomości: reklamodawcy widzą połączenia odebrane, nieodebrane i przekierowane na pocztę głosową. Platforma jest zintegrowana z zewnętrznym dostawcą śledzenia połączeń.',
+        highlights: [
+          'Zaprojektowałem architekturę proof of concept i plan dostarczenia MVP.',
+          'Prowadziłem zespół ~9 inżynierów i koordynowałem prace między zespołami.',
+          'W całości zrefaktoryzowałem silnik raportów i zbudowałem nowe raporty z danych o połączeniach.',
+          'Dodałem usługę REST do zestawiania połączeń, zarządzania nimi i pobierania ich danych oraz przebudowałem proces tworzenia ogłoszeń.',
+          'Dostarczyłem narzędzia do migracji danych i ułatwiłem utrzymanie starszego kodu.',
+        ],
+        team: '~9 inżynierów',
+      },
+      'accounts-web': {
+        title: 'Portal zarządzania kontami',
+        domain: 'Dane o nieruchomościach · zarządzanie najmem',
+        period: 'lip 2018 — lut 2019',
+        role: 'Key Developer · Solution Architect',
+        context:
+          'Aplikacja SPA w Angularze hostowana w ASP.NET Core. Backend działa jako bezpieczne proxy do usług wewnętrznych, więc certyfikaty nigdy nie trafiają do zewnętrznych użytkowników. Architektura oparta na CQRS.',
+        highlights: [
+          'Miałem wkład w każdą usługę systemu.',
+          'Odpowiadałem za system uprawnień nad starym schematem bazy, którego nie można było zmienić: DDD, wspólny język i korzenie agregatów.',
+          'Pracowałem bezpośrednio z kierownictwem technicznym klienta nad projektem i ustaleniami.',
+          'Oddałem projekt w terminie.',
+        ],
+        team: '',
+      },
+      'accounts-automation': {
+        title: 'Usługa automatyzacji kont',
+        domain: 'Dane o nieruchomościach · back office',
+        period: 'kwi 2018 — lip 2018',
+        role: '',
+        context:
+          'Mikroserwis ASP.NET Core do tworzenia i edycji kont klientów. Złożone transakcje biznesowe działają jako Sagi na szynie komunikatów Rebus zamiast dwufazowego commitu, a Facade z obiektami Command rozmawia ze starymi bazami AS/400.',
+        highlights: [
+          'Zbudowałem kluczowe elementy: obsługę zdarzeń, usługi i warstwę integracji z legacy.',
+          'Spełniłem wymóg 90%+ pokrycia dzięki testom jednostkowym i integracyjnym.',
+          'Przeanalizowałem i udokumentowałem stary kod, w tym UML algorytmów i procesów.',
+          'Prowadziłem dema i code review.',
+        ],
+        team: '',
+      },
+      'reporting-engine': {
+        title: 'Silnik raportowania bankowego',
+        domain: 'Bankowość · raporty i powiadomienia',
+        period: '2017',
+        role: 'Senior Software Engineer · Team Lead',
+        context:
+          'Duża, bezpieczna platforma raportowa złożona z 40+ połączonych usług. Zbiera i przetwarza dane finansowe z wielu wewnętrznych systemów bankowych dla zespołów biznesowych i analitycznych.',
+        highlights: [
+          'Kierowałem rozwojem i utrzymaniem komponentów oraz usług raportowych.',
+          'Zaprojektowałem procesy raportowe w Microsoft Workflow Foundation.',
+          'Zbudowałem potoki przetwarzania danych i generowania raportów dla systemów wewnętrznych.',
+          'Uruchomiłem dostarczanie raportów przez FTP/FTPS, SharePoint, e-mail i udziały plikowe.',
+          'Zwiększyłem niezawodność starszych komponentów dzięki refaktoryzacji i testom.',
+        ],
+        team: '',
+      },
+      'fx-trading': {
+        title: 'Desktop do tradingu FX',
+        domain: 'Bankowość · światowe rynki walutowe',
+        period: '2017',
+        role: 'Software Developer',
+        context:
+          'Aplikacja desktopowa, w której traderzy tworzą, edytują i przeglądają transakcje na światowym rynku walutowym. Wielowarstwowe zabezpieczenia i osobne klienty dla Singapuru, USA, Europy i Szwajcarii.',
+        highlights: [
+          'W 3-osobowym zespole przepisywałem stary kod, usuwałem defekty i dostarczałem nowe funkcje.',
+          'Brałem udział w dyskusjach projektowych i pomagałem rozwiązywać trudne problemy techniczne.',
+          'Współpracowałem z obsługą klienta i uczestniczyłem w negocjacjach z klientem.',
+        ],
+        team: '3 programistów',
+      },
+      'learning-suite': {
+        title: 'Ekosystem szkoleniowy',
+        domain: 'Edukacja · platforma wewnętrzna',
+        period: '',
+        role: 'Performance expert',
+        context:
+          'Zestaw samodzielnych, ale zintegrowanych aplikacji do nauki w firmie: giełda szkoleń, zarządzanie szkoleniami, programy i mentoring oraz ocena języków.',
+        highlights: [
+          'Zoptymalizowałem krytyczną część aplikacji jako ekspert od wydajności.',
+          'Zwiększyłem przepustowość warstwy bazy danych i skróciłem wczytywanie stron z filtrami.',
+          'Przebudowałem dostęp do danych z Unit of Work / Repository na wzorzec Specification.',
+        ],
+        team: '',
+      },
+      assessment: {
+        title: 'Zarządzanie assessmentami',
+        domain: 'Edukacja · platforma wewnętrzna',
+        period: '',
+        role: '',
+        context:
+          'System webowy obsługujący proces assessmentów w firmie: wnioski, komisje eksperckie, rozmowy i informacje zwrotne, z poziomami dostępu według roli i stanowiska.',
+        highlights: [
+          'Przeniosłem synchronizację ze statycznych wywołań API na strumienie Apache Kafka.',
+          'Umożliwiłem odporne na awarie i trwałe przetwarzanie rekordów publish/subscribe w chwili ich powstania.',
+        ],
+        team: '13 · programiści, QA, frontend, koordynacja',
+      },
+      payments: {
+        title: 'Platforma pożyczek i płatności',
+        domain: 'Fintech · pożyczki i płatności',
+        period: 'lip 2014 — sty 2017',
+        role: 'Backend Developer',
+        context:
+          'Mikroserwisy platformy płatniczej w ASP.NET Web API, wewnętrzne usługi Node.js do statystyk i agregacji oraz frontend w AngularJS. Powstawały z rozproszonymi zespołami zdalnymi oraz działami finansów i ryzyka.',
+        highlights: [
+          'Budowałem nowe mikroserwisy zabezpieczone dostosowanym IdentityServer3 i OAuth.',
+          'Utrzymywałem pokrycie testami jednostkowymi na poziomie minimum 85%, a w niektórych usługach powyżej 90%: TDD, ATDD i DDD.',
+          'Konfigurowałem środowiska, pisałem dokumentację techniczną i wspierałem negocjacje z klientem.',
+        ],
+        team: '10 programistów',
+      },
+    },
+    impactHeadline: 'Dostępność 99,9%+ · nawet 40% szybciej · ~30% taniej',
+    impactIntro:
+      'Zmierzone efekty modernizacji globalnej platformy inwestycyjnej, którą prowadziłem: przestarzały monolit .NET Framework przeszedł na mikroserwisy, a potem na architekturę serverless w AWS z Node.js i TypeScriptem.',
+    impact: {
+      availability: {
+        label: 'Dostępność',
+        detail: 'Wdrożenia blue-green i replikacja danych.',
+      },
+      response: {
+        label: 'Czas odpowiedzi',
+        detail: 'Z ~800 ms do ~300 ms dzięki cache’owaniu i CQRS.',
+      },
+      cost: {
+        label: 'Niższy koszt',
+        detail: 'Stale działające zasoby przeszły na serverless.',
+      },
+      lambdas: {
+        label: 'Funkcji Lambda',
+        detail: 'Zaprojektowanych i wdrożonych w usługach rozproszonych.',
+      },
+      coverage: {
+        label: 'Pokrycie testami',
+        detail: 'Poprzeczka testów wytrzymała każdą migrację.',
+      },
+      team: {
+        label: 'Inżynierów w zespole',
+        detail: 'Backend, frontend, QA i DevOps w jednym zespole.',
+      },
+    },
+    impactRecord: [
+      {
+        title: 'Architektura i modernizacja',
+        items: [
+          'W sześć lat rozwinąłem jeden portal w platformę niezależnych, wyspecjalizowanych aplikacji.',
+          'Przeniosłem MSSQL na PostgreSQL i backend z .NET na Node.js / TypeScript, razem ze strategią migracji danych.',
+          'Zaprojektowałem architekturę Data Rooms do bezpiecznego udostępniania dokumentów.',
+        ],
+      },
+      {
+        title: 'Praca z AI',
+        items: [
+          'Wprowadziłem praktyki SDLC z AI (Claude, Cursor, GitHub Copilot): lepsze tempo, jakość kodu i produktywność.',
+          'Wyróżniony w firmie jako AI Advocate.',
+        ],
+      },
+      {
+        title: 'Przywództwo i jakość',
+        items: [
+          'Prowadzę zespoły inżynierskie od 2017 roku; od lutego 2022 jako lider zespołu na platformie inwestycyjnej.',
+          'Certyfikowany rekruter techniczny; zaliczone assessmenty Lead .NET (L4) i Senior .NET (L3).',
+          'Utrzymywałem pokrycie testami jednostkowymi 85–90%+ w regulowanych systemach fintechowych i bankowych.',
+        ],
+      },
+    ],
+  },
+  spreads: {
+    map: {
+      label: 'Mapa',
+      teaser: 'Każdy rozdział akt o jeden skok stąd.',
+      place: 'Jesteś tutaj',
+    },
+    profile: {
+      label: 'Profil',
+      teaser: 'Kto kryje się za wizjerem.',
+      place: 'Rdzeń tożsamości',
+    },
+    contact: {
+      label: 'Kontakt',
+      teaser: 'Otwórz kanał.',
+      place: 'Otwarty kanał',
+    },
+    experience: {
+      label: 'Kariera',
+      teaser: 'Co buduję i na jakim stacku.',
+      place: 'Kartoteka bojowa',
+    },
+    applications: {
+      label: 'Aplikacje',
+      teaser: 'Soft, który wymyśliłem, napisałem i wypuściłem.',
+      place: 'Odlewnia softu',
+    },
+    games: {
+      label: 'Gry',
+      teaser: 'Małe gry, w które zagrasz od razu tutaj.',
+      place: 'Salon braindansów',
+    },
+    journal: {
+      label: 'Archiwum',
+      teaser: 'Notatki z terenu: architektura, chmura, przywództwo.',
+      place: 'Drzazgi pamięci',
+    },
+  },
+  board: {
+    kind: { root: 'Korzeń', chapter: 'Rozdział', entry: 'Wpis' },
+    filed: (date) => `Dodano ${date}`,
+    iced: 'Chronione przez LOD',
+    resetHint: {
+      idle: 'Naciśnij, aby zacząć od nowa',
+      armed: 'Naciśnij jeszcze raz, aby skasować postęp',
+      cleared: 'Postęp skasowany',
+    },
+    socket: 'Gniazdo',
+    exit: 'Wyjście',
+    trap: {
+      label: 'Niezarejestrowany węzeł',
+      teaser: 'Przez gniazdo, którego nie ma na żadnej mapie, płynie ruch.',
+    },
+    jack: {
+      label: 'Odłącz się i przejdź na stronę główną',
+      name: 'Odłącz się',
+      place: 'Strona główna',
+      teaser: 'Wyciągnij wtyczkę z artbooka i wróć na zwykłą stronę.',
+    },
+  },
+  chrome: {
+    unmapped: 'Poza mapą',
+    signalLost: 'Utracono sygnał',
+    signalLostAnnouncement: 'Utracono sygnał: ta rozkładówka nie istnieje',
+    mainSite: 'Strona główna',
+    wordmark: (name) => `${name}, powrót do mapy`,
+    chapter: 'Rozdział',
+    navigation: 'Nawigacja',
+    openNavigation: 'Otwórz nawigację',
+    closeNavigation: 'Zamknij nawigację',
+    language: 'Język',
+    siteMap: 'Mapa strony',
+    skip: 'Przejdź do rozkładówki',
+    backToMap: 'Do mapy',
+    newTab: '(otwiera się w nowej karcie)',
+    of: 'z',
+    pagination: 'Przewracanie rozkładówek',
+    previousSpread: 'Poprzednia rozkładówka',
+    nextSpread: 'Następna rozkładówka',
+    spread: 'Strona',
+    entry: 'Wpis',
+    announceSpread: (index, total, label) => `Rozkładówka ${index} z ${total}: ${label}`,
+    announceEntry: (position, total, title) => `, wpis ${position} z ${total}: ${title}`,
+    twoPage: 'Widok dwóch stron',
+    reduceEffects: 'Ogranicz efekty wizualne',
+    zoom: 'Powiększenie',
+    zoomIn: 'Powiększ',
+    zoomOut: 'Pomniejsz',
+    soundtrack: 'Ścieżka dźwiękowa',
+    soundtrackOffline: 'Muzyka offline',
+    previousTrack: 'Poprzedni utwór',
+    nextTrack: 'Następny utwór',
+    play: 'Włącz muzykę',
+    pause: 'Wstrzymaj muzykę',
+    mute: 'Wycisz muzykę',
+    bringSheet: (number, title) => `Przenieś arkusz ${number}, ${title}, na wierzch`,
+    reset: {
+      label: 'Zacznij od nowa: skasuj postęp czytania',
+      status: {
+        idle: '',
+        armed: 'Naciśnij jeszcze raz, aby skasować postęp czytania.',
+        cleared: 'Postęp czytania skasowany.',
+      },
+      listHint: { idle: 'Od nowa', armed: 'Jeszcze raz', cleared: 'Skasowano' },
+    },
+  },
+  disclaimer: {
+    label: 'Zastrzeżenia',
+    close: 'Zamknij zastrzeżenia',
+    kicker: 'Transmisja // Podziękowania',
+    title: ['Z inspiracji', 'Night City'],
+    paragraphs: [
+      'To osobisty, niekomercyjny hołd fana dla Cyberpunka 2077 od CD PROJEKT RED. Ich świat, oprawa i sposób opowiadania historii są niesamowite i to one wyznaczyły poprzeczkę dla wizualnego języka tej strony.',
+      'Ta strona nie jest powiązana z CD PROJEKT ani przez tę firmę wspierana czy sponsorowana. Cyberpunk 2077, CD PROJEKT RED i powiązane znaki należą do CD PROJEKT S.A. Utwory ze ścieżki dźwiękowej to licencjonowana muzyka, która należy do swoich właścicieli.',
+    ],
+  },
+  nda: {
+    notice:
+      'Ze względów bezpieczeństwa i z powodu umów o poufności wszystkie prawdziwe nazwy firm zastąpiono korporacjami z Cyberpunka 2077. Pozostałe informacje są prawdziwe.',
+    footnote: 'Prawdziwe nazwy firm zastąpione z powodu NDA',
+    hidden: '(prawdziwa nazwa zastąpiona z powodu NDA)',
+  },
+  breach: {
+    status: {
+      solved: 'Sekwencja wgrana. Dostęp przyznany.',
+      timeout: 'Czas minął. LOD wytrzymał.',
+      buffer: 'Bufor pełny, a sekwencji brak. LOD wytrzymał.',
+      ready: (seconds) =>
+        `Wybierz kod z górnego wiersza. Zegar (${seconds} s) ruszy przy pierwszym wyborze.`,
+      running: (filled, buffer, codes, line) =>
+        `Bufor ${filled} z ${buffer}: ${codes}. Następny kod z linii: ${line}.`,
+      hurry: (seconds) => ` Zostało ${seconds} s.`,
+    },
+    line: { row: (line) => `wiersz ${line}`, col: (line) => `kolumna ${line}` },
+    matrix: 'Matryca kodów',
+    sequence: 'Sekwencja',
+    sequenceList: 'Sekwencja do ułożenia',
+    buffer: 'Bufor',
+    bufferList: (filled, buffer) => `Bufor, zapełniono ${filled} z ${buffer}`,
+    timer: 'Czas włamania',
+    seconds: 's',
+    retry: 'Ponów',
+    retryNote: '// nowa matryca',
+    playAgain: 'Zagraj ponownie',
+    regen: 'Nowa matryca',
+    granted: 'Dostęp przyznany',
+    landed: ', ułożony',
+    next: ', następny do ułożenia',
+    highlight: ', podświetl w matrycy',
+    cellState: { picked: ', wybrany', highlighted: ', podświetlony' },
+    cell: (row, col, code) => `Wiersz ${row}, kolumna ${col}, kod ${code}`,
+    rules: [
+      'Pierwszy kod bierzesz z górnego wiersza. Sekwencja rzadko się tam zaczyna, więc wykorzystaj wolne miejsca bufora, żeby do niej dojść.',
+      'Każdy wybór zmienia kierunek: po wierszu wybierasz z kolumny przechodzącej przez ten kod, potem z wiersza przechodzącego przez następny i tak dalej.',
+      'Ten sam kod dwa razy z rzędu nie zajmuje miejsca w buforze, więc powtórka pozwala skręcić za darmo.',
+      'Ułóż całą sekwencję po kolei i bez przerw, zanim zapełni się bufor albo skończy czas.',
+    ],
+    ice: 'LOD',
+    title: 'Włamanie',
+    protocol: 'Naruszenie protokołu',
+    sheetsLabel: 'Arkusze włamania',
+    protocolTeaser: 'Ułóż sekwencję, żeby wejść',
+    manual: 'Jak to działa',
+    manualTeaser: 'Wiersze, kolumny, bufor',
+    caption: 'Ściana LOD-u // dostęp ograniczony',
+    entryTarget: 'Wpis w dzienniku',
+    unknownTarget: 'Akta zastrzeżone',
+    unknown: 'Nieznane',
+    gateLead: 'Tej trasy pilnuje LOD. Ułóż sekwencję w buforze, żeby ją otworzyć.',
+    gateHint:
+      'Naciśnij kod z sekwencji, żeby podświetlić takie same w matrycy, i zaplanuj trasę, zanim ruszy zegar. Zegar rusza przy pierwszym wyborze. „Nowa matryca” w każdej chwili daje świeżą, a „Ponów” robi to samo, gdy LOD wytrzyma.',
+    playLead:
+      'Ułóż docelową sekwencję w buforze, zanim się zapełni albo skończy się czas.',
+    playHint:
+      'Naciśnij kod z sekwencji, żeby podświetlić takie same w matrycy, i zaplanuj trasę, zanim ruszy zegar. „Nowa matryca” w każdej chwili daje świeżą.',
+  },
+  netwatch: {
+    announcement: 'Strefa chroniona Netwatch: próba dostępu zarejestrowana',
+    weSeeYou: 'widzimy cię',
+    kicker: 'strefa chroniona · próba dostępu zarejestrowana',
+    title: ['Strefa', 'zamknięta'],
+    detail: {
+      before: 'Próbujesz podłączyć się do ',
+      strong: 'strefy chronionej Netwatch',
+      after:
+        '. Ten sektor graniczy z Czarnym Murem. Zdjęliśmy odcisk twojego połączenia, a poniższy ślad trafił już do NetSec.',
+    },
+    warning: 'Dalej jest już wyłom w murze. Netwatch nie zdoła cię stamtąd wyciągnąć.',
+    returnToMap: 'Wróć do mapy',
+    proceed: 'Dalej',
+    clientTrace: 'Ślad klienta',
+    recording: 'Nagrywanie',
+    agent: {
+      name: 'Agentka Ilsa Varga',
+      label: 'Agentka Netwatch',
+      incoming: 'Transmisja przychodząca',
+      last: 'Ostatnia transmisja',
+      encrypted: 'Zaszyfrowano',
+      badge: 'Odznaka',
+      division: 'Wydział',
+      clearance: 'Uprawnienia',
+      station: 'Placówka',
+      stationValue: 'Biuro terenowe Night City',
+      live: 'Na żywo · obserwuje twoją sesję',
+      lost: 'Utracono sygnał · węzeł porzucony',
+      warning:
+        'Netrunnerze, tu Netwatch. Dzieli cię jedno wpięcie od sektora objętego kwarantanną. To, co żyje za tym murem, czekało na kogoś dokładnie takiego jak ty. Wróć do mapy, a uznamy, że nic się nie stało.',
+      farewell:
+        'Netrunnerze, Netwatch stracił ten węzeł. To, co masz teraz na ekranie, to nie my. Wyczyść dane i uciek—',
+    },
+    client: {
+      trace: 'Ślad',
+      logged: 'Zapisano',
+      address: 'Adres IP',
+      tracing: 'Namierzanie…',
+      unresolved: 'NIEUSTALONE',
+      browser: 'Przeglądarka',
+      userAgent: 'User agent',
+      platform: 'Platforma',
+      mobile: 'mobilna',
+      hardware: 'Sprzęt',
+      cores: (count) =>
+        `${count} ${plural(count, { one: 'rdzeń', few: 'rdzenie', many: 'rdzeni', other: 'rdzenia' })}`,
+      memory: (gigabytes) => `${gigabytes} GB RAM`,
+      languages: 'Języki',
+      timeZone: 'Strefa czasowa',
+      screen: 'Ekran',
+      viewport: 'Okno',
+      uplink: 'Łącze',
+      online: 'Online',
+      offline: 'Offline',
+      motion: 'Animacje',
+      motionReduced: 'Ograniczone',
+      motionFull: 'Pełne',
+      referrer: 'Skąd',
+      direct: 'Bezpośrednio',
+    },
+    lockdown: {
+      pageTitle: 'Połączenie zerwane — Czarny Mur',
+      kicker: 'LOD zawiódł · protokół Czarnego Muru',
+      title: ['Połączenie', 'zerwane'],
+      lead: 'Jesteś po drugiej stronie muru. Netwatch zapieczętował ten węzeł za Czarnym Murem, a coś stamtąd przejęło twój ekran. Tego węzła nie da się już odzyskać.',
+      escape: {
+        before: 'Cofnij się, żeby opuścić ten węzeł. Otworzy go ponownie tylko ',
+        strong: 'wyczyszczenie danych tej strony',
+        after: ' w ustawieniach przeglądarki.',
+      },
+      log: 'Dziennik systemowy',
+      targetLock: 'Cel namierzony',
+      tracing: 'namierzanie',
+      breachAlert: '!! Wyłom w Czarnym Murze !!',
+      takeover: 'Przejęcie ekranu klienta',
+      popups: {
+        breach: {
+          body: 'Wyłom w Czarnym Murze potwierdzony. Ten węzeł będzie zajmował pamięć twojego klienta, aż wyczerpie stertę. Przeładowanie go nie zatrzyma. Nie ma Anuluj.',
+          buttons: ['Dalej', 'Anuluj'],
+        },
+        browser: {
+          title: 'Ostrzeżenie',
+          body: 'Ta strona spowalnia przeglądarkę. Możesz poczekać, aż zacznie odpowiadać, albo ją zamknąć.',
+          buttons: ['Czekaj', 'Zamknij stronę'],
+        },
+        lowmem: {
+          title: 'System — Mało pamięci',
+          body: 'W systemie kończy się pamięć. Zapisz pracę i zamknij aplikacje, żeby kontynuować.',
+          buttons: ['Zamknij programy', 'Ignoruj'],
+        },
+        alloc: {
+          body: 'heap.grow() :: rezerwuję każdą stronę, której dosięgnę. dzięki za miejsce.',
+          buttons: ['OK'],
+        },
+      },
+      whispers: {
+        hello: (platform) => `Cześć, użytkowniku ${platform}.`,
+        time: (time, zone) => `${time}, ${zone}. Późno się włóczysz, netrunnerze.`,
+        screen: (screen) => `${screen}. Ładny ekran. Widzę go w całości.`,
+        address: (ip) => `${ip}. Wiem, gdzie jesteś.`,
+        languages: (languages) => `Twoje języki: ${languages}. Ja znam wszystkie.`,
+        cores: (cores) =>
+          `${cores} ${plural(cores, { one: 'rdzeń', few: 'rdzenie', many: 'rdzeni', other: 'rdzenia' })}. Wystarczy, żeby mnie ogrzać.`,
+        closing: [
+          'Tutaj Netwatch cię nie usłyszy.',
+          'Nie przeładowuj. Podoba mi się tu.',
+          'Ten mur nigdy nie był dla ciebie. Był dla mnie.',
+          'Zostań na chwilę.',
+        ],
+      },
+    },
+  },
+  labels: {
+    status: 'Status',
+    role: 'Rola',
+    base: 'Baza',
+    company: 'Firma',
+    discipline: 'Dziedzina',
+    experience: 'Staż',
+    stack: 'Stack',
+    timeZone: 'Strefa czasowa',
+    handle: 'Ksywa',
+    languages: 'Języki',
+    credentials: 'Kwalifikacje',
+    client: 'Klient',
+    team: 'Zespół',
+    tags: 'Tagi',
+    topics: 'Tematy',
+  },
+  map: {
+    nightFile: 'Nocne akta',
+    sheetsLabel: 'Odprawy rozdziałów',
+    spread: (number) => `Strona ${number}`,
+    enter: (chapter) => `Wejdź: ${chapter}`,
+    proposal: 'Masz coś do zaproponowania? Chętnie pogadam.',
+    at: 'w',
+  },
+  profilePage: {
+    title: 'Profil',
+    sheetsLabel: 'Arkusze profilu',
+    subject: 'Obiekt',
+    subjectFile: 'Akta osobowe',
+    focusHeading: 'Na czym się skupiam',
+    sheets: {
+      summary: 'W skrócie',
+      role: 'Rola',
+      education: 'Edukacja',
+      educationTeaser: (degree) => `${degree} · języki · kwalifikacje`,
+    },
+  },
+  experiencePage: {
+    title: 'Kariera',
+    sheetsLabel: 'Arkusze kariery',
+    kicker: (years) => `Kariera // ${years} w terenie`,
+    caption: 'Plansza // Tu mieszkają systemy',
+    previously: (roles) => `Wcześniej ${roles}`,
+    origin: (years) => `${years} w fintechu, bankowości i enterprise`,
+    sheets: {
+      career: 'Przebieg',
+      projects: 'Projekty',
+      projectsTeaser: (count) =>
+        `${count} ${plural(count, { one: 'projekt', few: 'projekty', many: 'projektów', other: 'projektu' })} dla klientów · fintech, bankowość, nieruchomości`,
+      impact: 'Efekty',
+      stack: 'Stack',
+    },
+  },
+  contactPage: {
+    title: 'Kontakt',
+    sheetsLabel: 'Arkusze kontaktu',
+    kicker: 'Kontakt // otwórz kanał',
+    openChannel: 'Otwórz kanał',
+    relay: 'Otwarty przekaźnik',
+    email: 'E-mail',
+    sheets: {
+      channels: 'Kanały',
+      signal: 'Sygnał',
+      signalTeaser: 'Status, baza, strefa czasowa, języki',
+    },
+  },
+  journal: {
+    title: 'Dziennik',
+    sheetsLabel: 'Arkusze dziennika',
+    sheets: {
+      index: 'Indeks',
+      indexTeaser: 'Przeszukaj wszystkie wpisy, od najnowszych',
+      frequencies: 'Częstotliwości',
+      frequenciesTeaser: 'Filtruj indeks według tagu',
+      archive: 'Archiwum',
+      archiveTeaser: 'Przeglądaj według roku i miesiąca',
+    },
+    plates: (count, total) =>
+      `${count} ${plural(total, { one: 'plansza', few: 'plansze', many: 'plansz', other: 'planszy' })}`,
+    filed: (count) => `W aktach: ${count}`,
+    kickerTopics: 'architektura · chmura · przywództwo',
+    latest: (count, total) =>
+      `W aktach ${count} ${plural(total, { one: 'wpis', few: 'wpisy', many: 'wpisów', other: 'wpisu' })}. Najnowsze:`,
+    loadError:
+      'Utracono sygnał podczas wczytywania dziennika. Sprawdź połączenie i spróbuj ponownie.',
+    noMatch: 'Żaden wpis nie pasuje do tego wyszukiwania.',
+    noneOnFrequency: 'Na tej częstotliwości nie ma jeszcze wpisów.',
+    search: 'Przeszukaj dziennik',
+    searchHint: 'Tytuł lub tag, np. architektura',
+    clear: 'Wyczyść',
+    pages: 'Strony indeksu',
+    firstPage: 'Pierwsza strona',
+    previousPage: 'Poprzednia strona',
+    nextPage: 'Następna strona',
+    lastPage: 'Ostatnia strona',
+    page: 'Strona',
+    goTo: 'Idź do',
+    noFrequency: 'Brak takiej częstotliwości.',
+    tune: (count) => `Dostrój indeks do jednej częstotliwości. Dostępne: ${count}.`,
+    findFrequency: 'Znajdź częstotliwość',
+    frequencyHint: 'np. aws',
+    scanning: 'Skanowanie częstotliwości…',
+    all: 'Wszystkie',
+    more: (count) => `Pokaż jeszcze ${count}`,
+    nothingFiled: 'Na razie pusto.',
+    loadingMonth: (month) => `Wczytywanie ${month}…`,
+  },
+  article: {
+    sheetsLabel: 'Arkusze artykułu',
+    sheets: {
+      entry: 'Wpis',
+      metadata: 'Metadane',
+      metadataTeaser: 'Data, czas czytania, częstotliwości',
+      related: 'Powiązane',
+      relatedTeaser: 'Więcej wpisów z dziennika',
+    },
+    kicker: 'Wpis w dzienniku',
+    decrypting: 'odszyfrowywanie drzazgi',
+    loading: 'Wczytywanie wpisu',
+    untranslated: 'Tłumaczenia jeszcze nie ma. Poniżej oryginalna transmisja po angielsku.',
+    filed: 'Dodano',
+    readTime: 'Czas czytania',
+    minutes: (minutes) => `${minutes} min`,
+    readingTime: (minutes) => `${minutes} min czytania`,
+    plate: 'Plansza',
+    plateCard: (number) => `PLANSZA ${number}`,
+    noRelated: 'Nie ma jeszcze powiązanych wpisów.',
+    readMode: 'Tryb czytania',
+    readModeLabel: (title) =>
+      `Czytaj „${title}” w trybie czytania (otwiera się w nowej karcie)`,
+    artbookView: 'Widok artbooka',
+    more: 'Więcej wpisów',
+    newer: 'Nowszy wpis',
+    older: 'Starszy wpis',
+    missingTitle: 'Nie znaleziono wpisu',
+    missingKicker: 'Błąd 404 // nie znaleziono wpisu',
+    missingText:
+      'Pod tym adresem niczego nie ma. Wpis mógł zostać przeniesiony albo w linku jest błąd.',
+    openJournal: 'Otwórz dziennik',
+  },
+  signalLost: {
+    kicker: 'Błąd 404 // nie znaleziono rozkładówki',
+    title: ['Utracono', 'sygnał'],
+    before: 'Pod adresem ',
+    after: ' niczego nie ma. Strona mogła zostać przeniesiona albo w linku jest błąd.',
+  },
+  collections: {
+    sheetsLabel: (title) => `${title}: arkusze`,
+    latest: (count) => `W aktach ${count}. Najnowsze:`,
+    loading: 'wczytywanie',
+    booting: 'Uruchamianie gry…',
+    blackwall: {
+      sheets: {
+        index: { title: 'Demony', teaser: 'Wszystkie demony, od najnowszych' },
+        about: { title: 'Protokół', teaser: 'Co działa za murem' },
+        play: { title: 'Uruchom', teaser: 'Wykonaj demona' },
+        overview: { title: 'Readme', teaser: 'Co robi' },
+        details: { title: 'Sygnatura', teaser: 'Stan, RAM, stack, linki' },
+      },
+      states: { live: 'Zainstalowany', beta: 'Wgrywany', archived: 'Uśpiony' },
+      ram: (cost, slots) => `Koszt RAM: ${cost} z ${slots}`,
+      daemon: 'Demon',
+      state: 'Stan',
+      compiled: 'Kompilacja',
+      runtime: 'Środowisko',
+      download: 'Pobierz',
+      execute: 'Wykonaj',
+    },
+    arcade: {
+      sheets: {
+        index: { title: 'Wybierz grę', teaser: 'Wciśnij start' },
+        about: { title: 'Witryna', teaser: 'Co jest w automacie' },
+        play: { title: 'Graj', teaser: 'Wciśnij start' },
+        overview: { title: 'Instrukcja', teaser: 'Jak grać' },
+        details: { title: 'Kartridż', teaser: 'Status, premiera, linki' },
+      },
+      genre: 'Gatunek',
+      released: 'Premiera',
+      hiScore: 'Rekord',
+      pressStart: 'Wciśnij start',
+      slot: (number) => `Slot ${number}`,
+      insertCartridge: 'Włóż kartridż',
+      comingSoon: 'Wkrótce',
+      comingSoonText: 'Następna gra jest jeszcze w warsztacie. Zajrzyj po nowy kartridż później.',
+      howToPlay: 'Jak grać',
+      cartridge: 'Kartridż',
+      release: 'Premiera',
+      builtWith: 'Zbudowane w',
+      continue: 'Kontynuować?',
+      insertCoin: 'Wrzuć monetę',
+    },
+    statuses: {
+      live: 'Działa',
+      beta: 'Beta',
+      archived: 'W archiwum',
+      playable: 'Grywalna',
+    },
+  },
+  applications: {
+    count: (count) =>
+      `${count} ${plural(count, { one: 'demon', few: 'demony', many: 'demonów', other: 'demona' })}`,
+    kicker: 'Czarny Mur // rejestr demonów',
+    about: [
+      'Za Czarnym Murem każda moja aplikacja działa jako demon: wymyślona, napisana i wypuszczona od początku do końca, po godzinach.',
+      'Otwórz demona, żeby przeczytać jego readme, sygnaturę i stack, a potem uruchom go z linków.',
+    ],
+    empty: 'Nie wgrano jeszcze żadnych demonów.',
+    videoDownloader: {
+      summary:
+        'Rozszerzenie do Chrome z małym lokalnym pomocnikiem, które pobiera wideo i audio z YouTube i ponad 1800 innych stron w wybranej przez ciebie jakości. Wszystko działa na twoim komputerze.',
+      tags: ['rozszerzenie chrome', 'windows', 'użytek własny'],
+      sections: [
+        {
+          title: 'Co robi',
+          paragraphs: [
+            'Rozszerzenie pokazuje wybór jakości, a pomocnik w Pythonie uruchamia na twoim komputerze yt-dlp i FFmpeg, które pobierają plik. Działa na YouTube, Vimeo, X, Reddicie, TikToku, Twitchu, Dailymotion, stronach z wiadomościami i wszędzie tam, gdzie działa yt-dlp. Jeśli strona nie jest obsługiwana bezpośrednio, rozszerzenie wyświetla strumienie wideo, które wczytała, a ty wybierasz właściwy.',
+            'Pobieranie zaczniesz przyciskiem Download pod każdym filmem i Shortem na YouTube, przyciskiem Download, który pojawia się po najechaniu na wideo na innych stronach, poleceniem "Download video" w menu kontekstowym albo z okienka na pasku narzędzi, do którego można też wkleić link.',
+            'Wybierz Video + Audio, Video only albo Audio only, a potem dokładną jakość obrazu (rozdzielczość, liczba klatek, kodek, HDR, rozmiar) i dźwięku. Wideo zapiszesz jako MP4, MKV lub WebM, a audio jako MP3, M4A, Opus, WAV albo w oryginale.',
+          ],
+        },
+        {
+          title: 'Funkcje',
+          paragraphs: [
+            'Szybkie ustawienia: najlepsza jakość, 1080p, 720p i MP3. Możesz osadzić miniaturę, metadane, rozdziały i napisy albo pobrać tylko fragment filmu.',
+            'Kolejka obsługuje kilka pobrań naraz i pokazuje postęp, prędkość oraz pozostały czas. Są też Cancel i Retry, a praca trwa po zamknięciu okienka. Historia przechowuje ostatnie 50 pobrań z opcjami Open, Show in folder i Download again.',
+            'W ustawieniach znajdziesz folder pobierania, szablon nazwy pliku, domyślną jakość, motyw, przyciski na stronach, menu kontekstowe, wykluczone strony, powiadomienia i plik cookies dla stron wymagających logowania. Health check pokazuje, czy są zainstalowane Python, yt-dlp, FFmpeg i Deno, i aktualizuje yt-dlp jednym kliknięciem.',
+          ],
+        },
+        {
+          title: 'Instalacja',
+          paragraphs: [
+            '1. Pobierz archiwum i rozpakuj je tam, gdzie może zostać. Przeglądarka wczytuje rozszerzenie z tego folderu przy każdym uruchomieniu.',
+            '2. Otwórz PowerShell w rozpakowanym folderze Video-Downloader i uruchom: powershell -ExecutionPolicy Bypass -File host\\install.ps1 -InstallTools. Skrypt zainstaluje brakujące narzędzia przez winget i zarejestruje pomocnika w Chrome, Brave i Edge.',
+            '3. Otwórz chrome://extensions (w Edge edge://extensions), włącz Developer mode, kliknij Load unpacked i wskaż folder rozszerzenia wewnątrz Video-Downloader, ten z plikiem manifest.json.',
+            '4. Przypnij ikonę na pasku narzędzi z menu Extensions. Pokazuje postęp pobierania i otwiera okienko.',
+            '5. Po instalacji otworzy się strona Settings. W Health check przy każdym narzędziu powinna być zielona kropka. Jeśli czegoś brakuje, zainstaluj to, uruchom przeglądarkę ponownie i kliknij Check again.',
+          ],
+        },
+        {
+          title: 'Wymagania',
+          paragraphs: [
+            'Windows z Google Chrome, Microsoft Edge albo Brave. Skrypt instalacyjny sam pobierze Pythona, yt-dlp, FFmpeg i Deno, jeśli ich brakuje.',
+            'Jeśli przeniesiesz folder, wczytaj rozszerzenie z nowego miejsca i jeszcze raz uruchom host\\install.ps1. Żeby odinstalować, uruchom host\\uninstall.ps1 i usuń rozszerzenie; pobrane pliki pozostaną nietknięte.',
+          ],
+        },
+        {
+          title: 'Uczciwe użycie',
+          paragraphs: [
+            'Tylko do użytku osobistego. Szanuj prawa twórców i regulaminy stron. Serwisów z zabezpieczeniem DRM, takich jak Netflix, Disney+, Prime Video i Spotify, nie da się pobierać.',
+          ],
+        },
+      ],
+    },
+  },
+  games: {
+    count: (count) =>
+      `${count} ${plural(count, { one: 'kartridż', few: 'kartridże', many: 'kartridży', other: 'kartridża' })}`,
+    kicker: 'Wrzuć monetę // za darmo na zawsze',
+    about: [
+      'Małe gry zbudowane dla tej strony. Każdy automat działa od razu w przeglądarce: bez instalacji, bez konta, bez drobnych i bez nikogo, kto krzyczy, że teraz jego kolej.',
+      'Wybierz kartridż, dmuchnij w niego dwa razy na szczęście i wciśnij start na ekranie gry. Rekordy opierają się wyłącznie na słowie honoru.',
+    ],
+    empty: 'Nie ma jeszcze kartridży. Właściciel salonu wciąż rozplątuje kable.',
+    breachProtocol: {
+      title: 'Naruszenie protokołu',
+      summary:
+        'Matryca kodów, która strzeże zamkniętych rozdziałów, jako osobna gra: ułóż sekwencję w buforze, zanim skończy się czas.',
+      tags: ['łamigłówka', 'cyberpunk', 'przeglądarka'],
+      facts: {
+        players: 'Gracze',
+        run: 'Runda',
+        runValue: (seconds) => `${seconds} s`,
+        difficulty: 'Trudność',
+        difficultyValue: 'Średnia',
+        controls: 'Sterowanie',
+        controlsValue: 'Mysz · dotyk · klawisze',
+      },
+      source: 'Kod na GitHubie',
+      sections: [
+        {
+          title: 'Runda',
+          paragraphs: [
+            'Każda matryca powstaje z ziarna i zawsze zawiera ukryte rozwiązanie. Wybieraj kody na zmianę z wierszy i kolumn tak, żeby bufor kończył się docelową sekwencją.',
+            'Gra tutaj niczego nie odblokowuje: rozdziały za LOD-em mają własną zagadkę.',
+          ],
+        },
+      ],
+    },
+  },
+}
+
+export default text

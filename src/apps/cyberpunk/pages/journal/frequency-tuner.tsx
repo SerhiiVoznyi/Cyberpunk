@@ -1,9 +1,13 @@
 import { Suspense, use, useDeferredValue, useState } from 'react'
 
+import { tagLabel } from '@/shared/i18n/shared-messages'
 import { TagChip } from '@cyberpunk/components'
 import { JOURNAL } from '@cyberpunk/constants/ui'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { useSheetStack } from '@cyberpunk/lib/sheet-stack'
 import { fetchTagIndex, formatCount, getJournalManifest } from '@cyberpunk/services'
+
+const TEXT = artbookMessages.get().journal
 
 const TagMatches = ({
   needle,
@@ -15,10 +19,12 @@ const TagMatches = ({
   onSelect: (tag: string) => void
 }) => {
   const matches = use(fetchTagIndex())
-    .filter((entry) => entry.tag.includes(needle))
+    .filter(({ tag }) =>
+      [tag, tagLabel(tag).toLowerCase()].some((name) => name.includes(needle)),
+    )
     .slice(0, JOURNAL.tagsShown)
 
-  if (matches.length === 0) return <p className="sheet-text">No frequency matches.</p>
+  if (matches.length === 0) return <p className="sheet-text">{TEXT.noFrequency}</p>
 
   return (
     <ul className="chip-row">
@@ -57,19 +63,19 @@ export const FrequencyTuner = ({
   return (
     <>
       <p className="sheet-text">
-        Tune the index to a single frequency. {formatCount(manifest.tagTotal)} on file.
+        {TEXT.tune(formatCount(manifest.tagTotal))}
       </p>
       <label className="journal__tag-search">
-        <span>Find a frequency</span>
+        <span>{TEXT.findFrequency}</span>
         <input
           type="search"
           value={needle}
-          placeholder="e.g. aws"
+          placeholder={TEXT.frequencyHint}
           onChange={(event) => setNeedle(event.target.value)}
         />
       </label>
       {search ? (
-        <Suspense fallback={<p className="sheet-text">Scanning frequencies…</p>}>
+        <Suspense fallback={<p className="sheet-text">{TEXT.scanning}</p>}>
           <TagMatches
             needle={search}
             active={active}
@@ -84,7 +90,7 @@ export const FrequencyTuner = ({
               className="journal__all"
               aria-pressed={active === null}
               onClick={() => select(null)}>
-              All {formatCount(manifest.total)}
+              {TEXT.all} {formatCount(manifest.total)}
             </button>
           </li>
           {manifest.tags.slice(0, JOURNAL.tagsShown).map((entry) => (

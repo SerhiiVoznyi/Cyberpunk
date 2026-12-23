@@ -1,12 +1,14 @@
 import { Suspense } from 'react'
 
+import { artbookMessages } from '@cyberpunk/i18n/messages'
+
 import type { ItemPlayer } from './collection-item-sheets'
 
 const Booting = () => (
   <p
     className="sheet-text collection-item__booting"
     role="status">
-    Booting the run…
+    {artbookMessages.get().collections.booting}
   </p>
 )
 

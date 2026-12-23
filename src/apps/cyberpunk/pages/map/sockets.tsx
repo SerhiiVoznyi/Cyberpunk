@@ -47,7 +47,7 @@ export const TrapSocket = ({ socket }: { socket: MapSocket & { trap: SocketTrap 
         <span
           className="skill-tree__tip-head"
           aria-hidden="true">
-          {`Socket // ${socket.code}`}
+          {`${BOARD_COPY.socket} // ${socket.code}`}
         </span>
         <span className="skill-tree__tip-place">{BOARD_COPY.trap.label}</span>
         <span

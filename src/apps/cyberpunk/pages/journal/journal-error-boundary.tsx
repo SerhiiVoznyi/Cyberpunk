@@ -1,5 +1,7 @@
 import { Component, type ReactNode } from 'react'
 
+import { artbookMessages } from '@cyberpunk/i18n/messages'
+
 type Props = { children: ReactNode; resetKey: string }
 type State = { failed: boolean; resetKey: string }
 
@@ -23,7 +25,7 @@ export class JournalErrorBoundary extends Component<Props, State> {
       <p
         className="journal__notice"
         role="alert">
-        Signal lost while loading the journal. Check the connection and try again.
+        {artbookMessages.get().journal.loadError}
       </p>
     )
   }

@@ -3,11 +3,16 @@ import './plate-card.sass'
 import { useHref } from 'react-router-dom'
 
 import { cssVars, cx } from '@/shared/dom/style'
+import { langOf } from '@/shared/i18n/active-locale'
+import { tagLabel } from '@/shared/i18n/shared-messages'
 import { entryPath, readModePath } from '@cyberpunk/content/spreads'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { formatPostDate, pad2, type PostSummary } from '@cyberpunk/services'
 
 import { EntryLink } from '../entry-link/entry-link'
 import { prefetchOnIntent } from '../entry-link/prefetch-on-intent'
+
+const TEXT = artbookMessages.get().article
 
 type PlateCardProps = {
   post: PostSummary
@@ -36,16 +41,26 @@ export const PlateCard = ({ post, compact = false, className }: PlateCardProps) 
           />
         )}
         <span className="plate-card__meta">
-          <span>PLATE {pad2(post.position)}</span>
+          <span>{TEXT.plateCard(pad2(post.position))}</span>
           <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-          <span>{post.readingMinutes} MIN</span>
+          <span>{TEXT.minutes(post.readingMinutes).toUpperCase()}</span>
         </span>
-        <h3 className="plate-card__title">{post.title}</h3>
-        {!compact && <p className="plate-card__summary">{post.summary}</p>}
+        <h3
+          className="plate-card__title"
+          lang={langOf(post.locale)}>
+          {post.title}
+        </h3>
+        {!compact && (
+          <p
+            className="plate-card__summary"
+            lang={langOf(post.locale)}>
+            {post.summary}
+          </p>
+        )}
         {!compact && post.tags.length > 0 && (
           <span className="plate-card__tags">
             {post.tags.map((tag) => (
-              <span key={tag}>#{tag}</span>
+              <span key={tag}>#{tagLabel(tag)}</span>
             ))}
           </span>
         )}
@@ -56,13 +71,13 @@ export const PlateCard = ({ post, compact = false, className }: PlateCardProps) 
           className="plate-card__read"
           target="_blank"
           rel="noreferrer"
-          aria-label={`Read “${post.title}” in read mode (opens in a new tab)`}
+          aria-label={TEXT.readModeLabel(post.title)}
           {...prefetchOnIntent(post.slug)}>
           <i
             className="las la-book-open"
             aria-hidden="true"
           />
-          Read mode
+          {TEXT.readMode}
         </a>
       )}
     </article>
@@ -75,7 +90,7 @@ export const PlateCardSkeleton = ({ compact = false }: { compact?: boolean }) =>
     className={cx('plate-card', 'plate-card--skeleton', compact && 'plate-card--compact')}
     aria-hidden="true">
     <span className="plate-card__meta">
-      <span>PLATE --</span>
+      <span>{TEXT.plateCard('--')}</span>
     </span>
     <span className="plate-card__bar" />
     <span className="plate-card__bar plate-card__bar--short" />

@@ -1,5 +1,6 @@
 import { MAP_PATH } from '@cyberpunk/constants/routes'
 import { LATEST_ON_MAP } from '@cyberpunk/constants/ui'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import {
   formatCount,
   formatPostDate,
@@ -17,6 +18,8 @@ import {
   type SpreadMeta,
   SPREADS,
 } from './spreads'
+
+const { board, spreads, journal: journalText } = artbookMessages.get()
 
 /** One stop of the website map: every spread, plus the newest entries. */
 export type SiteStop = {
@@ -36,7 +39,7 @@ const entrySpread = (post: PostSummary): SpreadMeta => ({
   id: entryVisitId(post.slug),
   path: entryPath(post.slug),
   label: post.title,
-  chapter: 'Journal',
+  chapter: journalText.title,
   teaser: post.summary,
 })
 
@@ -51,7 +54,7 @@ const journalStops = (journal: SpreadMeta): SiteStop[] =>
       tier: 2,
       parent: journal.id,
       icon: 'entry',
-      place: `Filed ${formatPostDate(post.date)}`,
+      place: board.filed(formatPostDate(post.date)),
     }))
 
 const chapterStop = (
@@ -83,7 +86,7 @@ const buildRoute = (): SiteStop[] =>
           tier: 0,
           parent: null,
           icon: 'map',
-          place: 'You are here',
+          place: spreads.map.place,
         },
       ]
     }
@@ -94,26 +97,8 @@ const buildRoute = (): SiteStop[] =>
 
 /** The Map board's phrasing: tooltips, the start-over hint, the trap socket and the exit plug. */
 export const BOARD_COPY = {
-  kind: { root: 'Root', chapter: 'Chapter', entry: 'Entry' } satisfies Record<
-    SiteStop['kind'],
-    string
-  >,
-  iced: 'ICE protected',
-  resetHint: {
-    idle: 'Press to start over',
-    armed: 'Press again to clear progress',
-    cleared: 'Progress cleared',
-  },
-  trap: {
-    label: 'Unregistered node',
-    teaser: 'Traffic is moving through a socket that is on no map.',
-  },
-  jack: {
-    label: 'Jack out to the main site',
-    name: 'Jack out',
-    place: 'Main site',
-    teaser: 'Unplug from the artbook and return to the standard site.',
-  },
+  ...board,
+  kind: board.kind satisfies Record<SiteStop['kind'], string>,
 } as const
 
 /** Every stop in reading order; the board, the drawer list, the counter and prev/next agree. */

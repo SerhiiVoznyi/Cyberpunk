@@ -3,6 +3,7 @@ import './not-found-content.sass'
 import { Link } from 'react-router-dom'
 
 import { BLOG_PATH, CYBERPUNK_BASE } from '@/shared/constants/routes'
+import { localHref } from '@/shared/i18n/active-locale'
 import { pageTitle } from '@/shared/site'
 import { HOME_PATH } from '@landing/constants/routes'
 import { NOT_FOUND } from '@landing/content/blog'
@@ -35,7 +36,7 @@ export const NotFoundContent = ({
         {NOT_FOUND.blog}
       </Link>
       <a
-        href={CYBERPUNK_BASE}
+        href={localHref(CYBERPUNK_BASE)}
         className="landing-button landing-button--secondary">
         {COMMON.edition}
       </a>

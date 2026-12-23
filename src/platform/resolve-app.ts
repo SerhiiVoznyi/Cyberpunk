@@ -1,4 +1,14 @@
 import { CYBERPUNK_BASE } from '@/shared/constants/routes'
+import { setLocale } from '@/shared/i18n/active-locale'
+import {
+  DEFAULT_LOCALE,
+  isLocale,
+  type Locale,
+  LOCALE_STORAGE_KEY,
+  localizedPath,
+  splitLocale,
+} from '@/shared/i18n/locale'
+import { session } from '@/shared/storage/safe-storage'
 
 export type AppId = 'landing' | 'cyberpunk'
 
@@ -21,38 +31,60 @@ const LEGACY_ARTBOOK_ROOTS: ReadonlySet<string> = new Set([
   'games',
 ])
 
-type ResolvedApp = {
+/** The app for a path without its language prefix, and the path it should have. */
+const appFor = (path: string): { app: AppId; path: string } => {
+  const first = path.split('/')[1] ?? ''
+  const segment = first.toLowerCase()
+
+  if (segment === CYBERPUNK_SEGMENT) {
+    return { app: 'cyberpunk', path: CYBERPUNK_BASE + path.slice(first.length + 1) }
+  }
+  if (LEGACY_ARTBOOK_ROOTS.has(segment)) {
+    return { app: 'cyberpunk', path: CYBERPUNK_BASE + path }
+  }
+  if (segment === 'home' && path.split('/').filter(Boolean).length === 1) {
+    return { app: 'landing', path: '/' }
+  }
+  return { app: 'landing', path }
+}
+
+export type ResolvedApp = {
   app: AppId
+  locale: Locale
   /** The pathname to replace the current one with before the app renders. */
   rewrite?: string
 }
 
-export const resolveApp = (pathname: string): ResolvedApp => {
-  const first = pathname.split('/')[1] ?? ''
-  const segment = first.toLowerCase()
-
-  if (segment === CYBERPUNK_SEGMENT) {
-    return first === CYBERPUNK_SEGMENT
-      ? { app: 'cyberpunk' }
-      : { app: 'cyberpunk', rewrite: CYBERPUNK_BASE + pathname.slice(first.length + 1) }
+/**
+ * The app and language for a URL. A language prefix wins; without one the language stored for this
+ * tab applies; otherwise the default. `index.html` repeats the language rules before first paint.
+ */
+export const resolveApp = (pathname: string, stored: Locale | null = null): ResolvedApp => {
+  const { locale: named, path } = splitLocale(pathname)
+  const locale = named ?? stored ?? DEFAULT_LOCALE
+  const target = appFor(path)
+  const canonical = localizedPath(locale, target.path)
+  return {
+    app: target.app,
+    locale,
+    ...(canonical === pathname ? {} : { rewrite: canonical }),
   }
-  if (LEGACY_ARTBOOK_ROOTS.has(segment)) {
-    return { app: 'cyberpunk', rewrite: CYBERPUNK_BASE + pathname }
-  }
-  if (segment === 'home' && pathname.split('/').filter(Boolean).length === 1) {
-    return { app: 'landing', rewrite: '/' }
-  }
-  return { app: 'landing' }
 }
 
-/** Resolves the app for the current URL and applies any rewrite without a reload. */
-export const enterApp = (): AppId => {
+/** Resolves the app and language for the current URL and applies any rewrite without a reload. */
+export const enterApp = (): ResolvedApp => {
   const { pathname, search, hash } = window.location
-  const { app, rewrite } = resolveApp(pathname)
+  const stored = session.get(LOCALE_STORAGE_KEY)
+  const resolved = resolveApp(pathname, isLocale(stored) ? stored : null)
+  const { app, locale, rewrite } = resolved
   if (rewrite !== undefined) {
     window.history.replaceState(window.history.state, '', rewrite + search + hash)
   }
-  // index.html paints the shell from this marker; legacy links only learn their app here.
+  // Only a language the URL named is a choice worth keeping; plain English visits store nothing.
+  if (splitLocale(pathname).locale) session.set(LOCALE_STORAGE_KEY, locale)
+  setLocale(locale)
+  // index.html paints the shell from these; legacy links only learn their app here.
   document.documentElement.dataset.app = app
-  return app
+  document.documentElement.lang = locale
+  return resolved
 }

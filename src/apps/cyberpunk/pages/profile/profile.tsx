@@ -5,10 +5,13 @@ import { Decal, DisplayTitle, MobileHeader, Spread } from '@cyberpunk/components
 import { PLATES, SERPENT_DECAL } from '@cyberpunk/constants/assets'
 import { DEPTH } from '@cyberpunk/constants/depth'
 import { PROFILE } from '@cyberpunk/content/profile'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 
 import { ProfileEducation, ProfileRole, ProfileSummary } from './profile-sections'
 import { PROFILE_SHEETS } from './profile-sheets'
+
+const TEXT = artbookMessages.get().profilePage
 
 const backdrop = (
   <Plate
@@ -23,7 +26,7 @@ export const ProfilePage = () => (
     kind="art"
     block="profile"
     sheets={{
-      label: 'Profile sheets',
+      label: TEXT.sheetsLabel,
       items: [
         { meta: PROFILE_SHEETS.summary, body: <ProfileSummary /> },
         { meta: PROFILE_SHEETS.role, body: <ProfileRole /> },
@@ -39,7 +42,7 @@ export const ProfilePage = () => (
             depth={DEPTH.title}
             region="figure"
             glitch
-            caption={`Subject // ${PROFILE.name}`}
+            caption={`${TEXT.subject} // ${PROFILE.name}`}
             className="profile__figure"
           />
           <Decal
@@ -53,9 +56,11 @@ export const ProfilePage = () => (
         <Layer
           depth={DEPTH.title}
           className="profile__title">
-          <p className="spread-kicker">Subject file // {PROFILE.handle}</p>
+          <p className="spread-kicker">
+            {TEXT.subjectFile} // {PROFILE.handle}
+          </p>
           <DisplayTitle
-            lines={['Profile']}
+            lines={[TEXT.title]}
             size="lg"
             spreadHeading
           />
@@ -67,7 +72,7 @@ export const ProfilePage = () => (
       layers: backdrop,
       title: (
         <MobileHeader
-          lines={['Profile']}
+          lines={[TEXT.title]}
           kicker={PROFILE.handle}
         />
       ),

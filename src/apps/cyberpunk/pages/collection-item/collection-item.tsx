@@ -4,7 +4,8 @@ import { Suspense } from 'react'
 
 import { DisplayTitle, MobileHeader, Spread } from '@cyberpunk/components'
 import { DEPTH } from '@cyberpunk/constants/depth'
-import type { CollectionItem, Shelf } from '@cyberpunk/content/collections'
+import { type CollectionItem, type Shelf, statusLabel } from '@cyberpunk/content/collections'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { useReader } from '@cyberpunk/lib/reader'
 import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 
@@ -14,6 +15,8 @@ import { SignalLostPage } from '../signal-lost/signal-lost'
 import { ItemPlay } from './collection-item-sections'
 import { type ItemPlayer, itemSheets } from './collection-item-sheets'
 import { useShelfItem } from './use-shelf-item'
+
+const TEXT = artbookMessages.get().collections
 
 type CollectionItemPageProps = {
   shelf: Shelf<CollectionItem>
@@ -52,7 +55,7 @@ export const CollectionItemPage = ({ shelf, players }: CollectionItemPageProps) 
   const theme = COLLECTION_THEMES[shelf.theme]
   const { Backdrop, Overview, Details, PlayFrame } = theme
   const plate = item.cover ?? shelf.plate
-  const kicker = `${spread.label} // ${item.status}`
+  const kicker = `${spread.label} // ${statusLabel(item.status)}`
   const itemProps = { item, spread, player }
   const play = player && <ItemPlay player={player} />
   const bodies = {
@@ -71,7 +74,7 @@ export const CollectionItemPage = ({ shelf, players }: CollectionItemPageProps) 
     header
   ) : (
     <ItemTitle
-      kicker={`${spread.label} // loading`}
+      kicker={`${spread.label} // ${TEXT.loading}`}
       title={item.title}
       tone={theme.titleTone}
     />
@@ -92,7 +95,7 @@ export const CollectionItemPage = ({ shelf, players }: CollectionItemPageProps) 
           : undefined
       }
       sheets={{
-        label: `${item.title} sheets`,
+        label: TEXT.sheetsLabel(item.title),
         items: itemSheets(Boolean(player), theme.sheets).map((meta) => ({
           meta,
           body: bodies[meta.id],

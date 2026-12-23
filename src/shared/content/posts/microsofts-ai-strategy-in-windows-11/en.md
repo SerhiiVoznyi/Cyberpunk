@@ -1,6 +1,5 @@
 ---
 title: Microsoft’s AI Strategy in Windows 11
-slug: microsofts-ai-strategy-in-windows-11
 date: 2026-02-03
 summary: Windows 11 is becoming an AI-first OS. The problem is not AI but defaults that weaken real consent, plus a walkthrough of RemoveWindowsAI for anyone who wants their machine back.
 tags: [ai, privacy, windows, opinion]

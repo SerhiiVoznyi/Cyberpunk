@@ -8,6 +8,7 @@ import { CyanPill, DisplayTitle, MobileHeader, Spread } from '@cyberpunk/compone
 import { PLATES } from '@cyberpunk/constants/assets'
 import { DEPTH } from '@cyberpunk/constants/depth'
 import { readModePath } from '@cyberpunk/content/spreads'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { useReader } from '@cyberpunk/lib/reader'
 import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 import {
@@ -20,6 +21,8 @@ import {
 import { SignalLostPage } from '../signal-lost/signal-lost'
 import { ArticleEntry, ArticleMetadata, ArticleRelated } from './article-sections'
 import { ARTICLE_SHEETS } from './article-sheets'
+
+const TEXT = artbookMessages.get().article
 
 /** The entry's art: a side plate on desktop, a dimmed backdrop on phones. */
 const articlePlate = (src: string, desktop: 'glitch' | 'dim') => ({
@@ -53,9 +56,11 @@ const ArticleLoading = () => {
           <Layer
             depth={DEPTH.title}
             className="article__title">
-            <p className="spread-kicker">Journal entry // decrypting shard</p>
+            <p className="spread-kicker">
+              {TEXT.kicker} // {TEXT.decrypting}
+            </p>
             <DisplayTitle
-              lines={['Loading entry']}
+              lines={[TEXT.loading]}
               size="md"
               spreadHeading
             />
@@ -66,7 +71,7 @@ const ArticleLoading = () => {
         layers: plate.phone,
         title: (
           <MobileHeader
-            lines={['Loading entry']}
+            lines={[TEXT.loading]}
             clamp={2}
           />
         ),
@@ -88,7 +93,7 @@ const ArticleContent = ({ slug }: { slug: string }) => {
       href={readModeHref}
       newTab
       icon="la-book-open">
-      Read mode
+      {TEXT.readMode}
     </CyanPill>
   )
 
@@ -97,7 +102,7 @@ const ArticleContent = ({ slug }: { slug: string }) => {
       kind="split"
       block="article"
       sheets={{
-        label: 'Article sheets',
+        label: TEXT.sheetsLabel,
         items: [
           {
             meta: { ...ARTICLE_SHEETS.entry, teaser: post.summary },
@@ -137,7 +142,8 @@ const ArticleContent = ({ slug }: { slug: string }) => {
             depth={DEPTH.title}
             className="article__title">
             <p className="spread-kicker">
-              Journal entry // <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              {TEXT.kicker} //{' '}
+              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             </p>
             <DisplayTitle
               lines={[post.title]}

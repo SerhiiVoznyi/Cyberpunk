@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE } from '../../src/shared/i18n/locale'
 import type { Source } from './sources'
 
 // Deterministic stand-in entries for load testing: `JOURNAL_FIXTURES=100000 npm run build`.
@@ -82,6 +83,7 @@ export const fixtures = (count: number): Source[] => {
     return {
       file: `fixture-${index + 1}`,
       slug: `fixture-${index + 1}`,
+      locale: DEFAULT_LOCALE,
       title,
       date: new Date(FIXTURE_START - index * FIXTURE_SPACING_MS)
         .toISOString()

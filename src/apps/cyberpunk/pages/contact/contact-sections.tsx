@@ -1,7 +1,10 @@
 import { HazardRule, SocialLinks, Sticker, TagChips } from '@cyberpunk/components'
 import { PROFILE } from '@cyberpunk/content/profile'
 import { STICKERS } from '@cyberpunk/content/stickers'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { useDecorated } from '@cyberpunk/lib/reader'
+
+const { labels: LABELS, contactPage } = artbookMessages.get()
 
 export const ContactChannels = () => {
   const decorated = useDecorated()
@@ -10,11 +13,11 @@ export const ContactChannels = () => {
       <p className="status-tag">{PROFILE.availability.status}</p>
       <p className="sheet-text sheet-text--lead">{PROFILE.availability.statement}</p>
       <p className="sheet-text">{PROFILE.availability.invitation}</p>
-      <h3 className="sheet-subhead">Topics</h3>
+      <h3 className="sheet-subhead">{LABELS.topics}</h3>
       <p className="sheet-text">{PROFILE.topics}</p>
       <TagChips
         items={PROFILE.talkAbout}
-        label="Topics"
+        label={LABELS.topics}
       />
       {decorated ? (
         <HazardRule
@@ -22,7 +25,7 @@ export const ContactChannels = () => {
           className="contact__rule"
         />
       ) : (
-        <h3 className="sheet-subhead contact__links-head">Open a channel</h3>
+        <h3 className="sheet-subhead contact__links-head">{contactPage.openChannel}</h3>
       )}
       <SocialLinks />
     </>
@@ -41,17 +44,17 @@ export const ContactSignal = () => {
         />
       )}
       <dl className="data-rows">
-        <dt>Status</dt>
+        <dt>{LABELS.status}</dt>
         <dd>{PROFILE.availability.status}</dd>
-        <dt>Role</dt>
+        <dt>{LABELS.role}</dt>
         <dd>{PROFILE.role}</dd>
-        <dt>Base</dt>
+        <dt>{LABELS.base}</dt>
         <dd>{PROFILE.location}</dd>
-        <dt>Time zone</dt>
+        <dt>{LABELS.timeZone}</dt>
         <dd>CET · UTC+1</dd>
-        <dt>Handle</dt>
+        <dt>{LABELS.handle}</dt>
         <dd>{PROFILE.handle}</dd>
-        <dt>Languages</dt>
+        <dt>{LABELS.languages}</dt>
         <dd>{PROFILE.languages.map((language) => language.name).join(' · ')}</dd>
       </dl>
     </>

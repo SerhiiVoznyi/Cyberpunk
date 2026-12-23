@@ -3,6 +3,7 @@ import './reader-shell.sass'
 import type { ReactNode } from 'react'
 import type { Location } from 'react-router-dom'
 
+import { CHROME } from '@cyberpunk/content/chrome'
 import { NavigationProvider, useReader, useRecordVisit } from '@cyberpunk/lib/reader'
 import { SpreadTransition } from '@cyberpunk/lib/spread-transition'
 
@@ -30,7 +31,7 @@ export const ReaderShell = ({ renderSpread }: ReaderShellProps) => {
         <a
           href="#main"
           className="reader__skip">
-          Skip to spread
+          {CHROME.skip}
         </a>
         {isPhone ? <NavDrawer /> : <TopBar />}
         <main

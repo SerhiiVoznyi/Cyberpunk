@@ -1,12 +1,14 @@
 import { CyanPill, GlitchText, HazardRule } from '@cyberpunk/components'
 import { MAP_PATH } from '@cyberpunk/constants/routes'
-import { NETWATCH } from '@cyberpunk/content/netwatch'
+import { NETWATCH, NETWATCH_COPY } from '@cyberpunk/content/netwatch'
 import { useBlackwallGate, useCalmMotion } from '@cyberpunk/lib/reader'
 
 import { ClientDossier } from './client-dossier'
 import { NetwatchAgent } from './netwatch-agent'
 import { NetwatchLogo } from './netwatch-logo'
 import { useClientTrace } from './use-client-trace'
+
+const TEXT = NETWATCH_COPY
 
 /** Surveillance furniture behind the warning: the shield watermark and a radar sweep. Decorative. */
 export const NetwatchSurveillance = () => (
@@ -31,22 +33,22 @@ export const NetwatchWarning = () => {
         <NetwatchLogo className="netwatch__logo" />
         <div className="netwatch__heading">
           <p className="spread-kicker spread-kicker--red">
-            Netwatch // protected zone · access attempt logged
+            Netwatch // {TEXT.kicker}
           </p>
           <h1
             className="netwatch__title"
             tabIndex={-1}
             data-spread-heading="">
-            <GlitchText text="Secure" /> <GlitchText text="zone" />
+            <GlitchText text={TEXT.title[0]} /> <GlitchText text={TEXT.title[1]} />
           </h1>
-          <p className="netwatch__motto">{NETWATCH.motto} · we see you</p>
+          <p className="netwatch__motto">{NETWATCH.motto} · {TEXT.weSeeYou}</p>
         </div>
       </header>
       <HazardRule tone="red" />
       <p className="netwatch__detail">
-        You are attempting to bridge a <strong>Netwatch secure zone</strong>. This sector
-        borders the Blackwall. Your connection has been fingerprinted and the trace below
-        has been filed with NetSec.
+        {TEXT.detail.before}
+        <strong>{TEXT.detail.strong}</strong>
+        {TEXT.detail.after}
       </p>
       <div className="netwatch__columns">
         <div className="netwatch__contact">
@@ -55,27 +57,29 @@ export const NetwatchWarning = () => {
             calm={calm}
           />
           <p className="netwatch__detail netwatch__detail--warn">
-            Proceeding breaches the wall. Netwatch will not be able to pull you back.
+            {TEXT.warning}
           </p>
           <div className="netwatch__actions">
             <CyanPill
               to={MAP_PATH}
               icon="la-map-marked-alt"
               tone="yellow">
-              Return to map
+              {TEXT.returnToMap}
             </CyanPill>
             <CyanPill
               onClick={engage}
               icon="la-skull"
               className="netwatch__proceed">
-              Proceed
+              {TEXT.proceed}
             </CyanPill>
           </div>
         </div>
         <div className="netwatch__trace">
           <p className="netwatch__trace-head">
-            <span>Client trace // {trace.id}</span>
-            <span className="netwatch__trace-live">Recording</span>
+            <span>
+              {TEXT.clientTrace} // {trace.id}
+            </span>
+            <span className="netwatch__trace-live">{TEXT.recording}</span>
           </p>
           <ClientDossier rows={trace.rows} />
         </div>

@@ -1,20 +1,23 @@
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { defineSheets } from '@cyberpunk/lib/sheet-stack'
+
+const TEXT = artbookMessages.get().journal.sheets
 
 /** The index sheet's title follows the query; see `journalIndexTitle`. */
 export const JOURNAL_SHEETS = defineSheets({
   index: {
-    title: 'Index',
-    teaser: 'Search every entry, newest first',
+    title: TEXT.index,
+    teaser: TEXT.indexTeaser,
   },
   frequencies: {
-    title: 'Frequencies',
-    teaser: 'Filter the index by tag',
+    title: TEXT.frequencies,
+    teaser: TEXT.frequenciesTeaser,
     treatment: 'yellow',
     edge: 'notched',
   },
   archive: {
-    title: 'Archive',
-    teaser: 'Browse by year and month',
+    title: TEXT.archive,
+    teaser: TEXT.archiveTeaser,
     treatment: 'ink',
   },
 })

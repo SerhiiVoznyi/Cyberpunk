@@ -3,6 +3,7 @@ import './post-card.sass'
 import { Link } from 'react-router-dom'
 
 import { blogPostPath } from '@/shared/constants/routes'
+import { langOf } from '@/shared/i18n/active-locale'
 import type { PostSummary } from '@/shared/posts'
 import { LIST_COVER_SIZE } from '@landing/constants/assets'
 
@@ -33,14 +34,22 @@ export const PostCard = ({ post, withArt = false }: PostCardProps) => {
         post={post}
         className="post-card__meta"
       />
-      <h3 className="post-card__title">
+      <h3
+        className="post-card__title"
+        lang={langOf(post.locale)}>
         <Link
           to={blogPostPath(post.slug)}
           className="post-card__link">
           {post.title}
         </Link>
       </h3>
-      {post.summary && <p className="post-card__summary">{post.summary}</p>}
+      {post.summary && (
+        <p
+          className="post-card__summary"
+          lang={langOf(post.locale)}>
+          {post.summary}
+        </p>
+      )}
       {post.tags.length > 0 && (
         <TagList
           tags={post.tags}

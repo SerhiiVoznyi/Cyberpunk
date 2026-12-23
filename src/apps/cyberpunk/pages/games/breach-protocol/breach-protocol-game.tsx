@@ -3,6 +3,7 @@ import './breach-protocol-game.sass'
 import type { ReactNode } from 'react'
 
 import { FREE_PLAY_SEED } from '@cyberpunk/constants/breach'
+import { BREACH_COPY } from '@cyberpunk/content/breach'
 import {
   BreachGameProvider,
   BreachProtocol,
@@ -33,7 +34,7 @@ export const BreachProtocolPlay = () => {
           type="button"
           className="breach-game__retry breach-protocol-game__again"
           onClick={retry}>
-          Play again <span aria-hidden="true">// new matrix</span>
+          {BREACH_COPY.playAgain} <span aria-hidden="true">{BREACH_COPY.retryNote}</span>
         </button>
       )}
     </div>
@@ -43,12 +44,11 @@ export const BreachProtocolPlay = () => {
 export const BreachProtocolManual = () => (
   <>
     <p className="sheet-text sheet-text--lead">
-      Land the target sequence in the buffer before it fills or the clock runs out.
+      {BREACH_COPY.playLead}
     </p>
     <BreachRules />
     <p className="sheet-text">
-      Press a sequence code to light its twins in the matrix and plan a route before the
-      clock starts. New matrix rolls a fresh one at any time.
+      {BREACH_COPY.playHint}
     </p>
   </>
 )

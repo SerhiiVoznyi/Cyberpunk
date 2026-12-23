@@ -1,15 +1,13 @@
 import { PROFILE_FACTS } from '@/shared/profile'
+import { landingMessages } from '@landing/i18n/messages'
+
+const TEXT = landingMessages.get().common
 
 /** Phrasing several landing components share. */
 export const COMMON = {
-  /** Screen-reader note after a link that opens a new tab. */
-  newTab: '(opens in a new tab)',
-  /** The accessible name of a post's tag list. */
-  tags: 'Tags',
+  ...TEXT,
   /** Between a post's date and reading time; decorative, so it is hidden from screen readers. */
   metaSeparator: ' · ',
   /** The wordmark link's accessible name. */
-  homeLink: `${PROFILE_FACTS.name}, home`,
-  /** Links into the Cyberpunk edition. */
-  edition: 'Open the Cyberpunk edition',
+  homeLink: TEXT.homeLink(PROFILE_FACTS.name),
 } as const

@@ -1,3 +1,4 @@
+import { CHROME } from '@cyberpunk/content/chrome'
 import { formatSpreadNumber } from '@cyberpunk/content/spreads'
 import { useSpreadNavigation } from '@cyberpunk/lib/reader'
 import { formatCount, pad2 } from '@cyberpunk/services'
@@ -11,29 +12,29 @@ export const SpreadCounter = () => {
   return (
     <nav
       className="spread-counter"
-      aria-label="Spread pagination">
+      aria-label={CHROME.pagination}>
       <HudButton
         icon="la-arrow-left"
-        label="Previous spread"
+        label={CHROME.previousSpread}
         disabled={!hasPrevious}
         onClick={goPrevious}
       />
       <p className="spread-counter__readout">
-        <span className="spread-counter__label">Spread:</span>{' '}
-        <strong>{formatSpreadNumber(index)}</strong> <span>of</span>{' '}
+        <span className="spread-counter__label">{CHROME.spread}:</span>{' '}
+        <strong>{formatSpreadNumber(index)}</strong> <span>{CHROME.of}</span>{' '}
         <strong>{pad2(total)}</strong>
         {entry && (
           <span className="spread-counter__entry">
             {' // '}
-            <span className="spread-counter__label">Entry</span>{' '}
-            <strong>{formatCount(entry.position)}</strong> <span>of</span>{' '}
+            <span className="spread-counter__label">{CHROME.entry}</span>{' '}
+            <strong>{formatCount(entry.position)}</strong> <span>{CHROME.of}</span>{' '}
             <strong>{formatCount(entry.total)}</strong>
           </span>
         )}
       </p>
       <HudButton
         icon="la-arrow-right"
-        label="Next spread"
+        label={CHROME.nextSpread}
         disabled={!hasNext}
         onClick={goNext}
       />

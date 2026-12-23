@@ -1,6 +1,7 @@
 import './edition.sass'
 
 import { CYBERPUNK_BASE } from '@/shared/constants/routes'
+import { localHref } from '@/shared/i18n/active-locale'
 import { PROFILE_FACTS } from '@/shared/profile'
 import { FOOTER } from '@landing/content/home'
 
@@ -30,7 +31,7 @@ export const EditionStrip = () => (
         <p className="edition__lead">{FOOTER.edition.lead}</p>
         <p className="edition__body">{FOOTER.edition.body}</p>
         <a
-          href={CYBERPUNK_BASE}
+          href={localHref(CYBERPUNK_BASE)}
           className="edition__cta">
           {FOOTER.edition.label}
           <ArrowRightIcon />

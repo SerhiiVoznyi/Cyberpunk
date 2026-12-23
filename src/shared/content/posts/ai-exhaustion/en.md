@@ -1,6 +1,5 @@
 ---
 title: AI Exhaustion
-slug: ai-exhaustion
 date: 2026-01-01
 summary: How productivity tools are overloading software engineers: the productivity and burnout paradox in numbers, and the responsibility gap left when AI writes, reviews and tests the code.
 tags: [ai, burnout, research]

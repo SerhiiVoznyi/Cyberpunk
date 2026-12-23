@@ -4,8 +4,13 @@ import type { Plugin } from 'vite'
 
 import { BLOG_PATH, CYBERPUNK_BASE } from '../src/shared/constants/routes'
 import { SITE_URL } from '../src/shared/constants/site'
-import { PROFILE_FACTS } from '../src/shared/profile'
+import { DEFAULT_LOCALE, type Locale, LOCALES, localizedPath } from '../src/shared/i18n/locale'
+import en from '../src/shared/i18n/messages/en'
+import { buildProfileFacts } from '../src/shared/profile-facts'
 import { publishedSources, type Source } from './journal/index'
+
+// The guides for language models stay in English, whatever languages the site has.
+const PROFILE_FACTS = buildProfileFacts(en)
 
 const SERVICES = [
   {
@@ -35,30 +40,64 @@ const escapeXml = (value: string) =>
 /** Root-relative links and images in a post body, made absolute so the markdown stands alone. */
 const absoluteLinks = (markdown: string) => markdown.replace(/\]\(\//g, `](${SITE_URL}/`)
 
-const sitemap = (posts: readonly Source[]) => {
+type SitemapPage = {
+  path: string
+  /** Languages the page's own text exists in; a missing translation is not a page of its own. */
+  locales: readonly Locale[]
+  lastmod?: string
+  priority: string
+}
+
+const alternate = (hreflang: string, href: string) =>
+  `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`
+
+const sitemap = (root: string, posts: readonly Source[]) => {
   const newest = posts[0]?.date
-  const urls: { loc: string; lastmod?: string; priority: string }[] = [
-    { loc: absolute('/'), lastmod: newest, priority: '1.0' },
-    { loc: absolute(BLOG_PATH), lastmod: newest, priority: '0.8' },
+  const translated = new Map(
+    LOCALES.map((locale) => [
+      locale,
+      new Set(
+        publishedSources(root, locale)
+          .filter((post) => post.locale === locale)
+          .map((post) => post.slug),
+      ),
+    ]),
+  )
+  const pages: SitemapPage[] = [
+    { path: '/', locales: LOCALES, lastmod: newest, priority: '1.0' },
+    { path: BLOG_PATH, locales: LOCALES, lastmod: newest, priority: '0.8' },
     ...posts.map((post) => ({
-      loc: absolute(`${BLOG_PATH}/${post.slug}`),
+      path: `${BLOG_PATH}/${post.slug}`,
+      locales: LOCALES.filter((locale) => translated.get(locale)?.has(post.slug)),
       lastmod: post.date,
       priority: '0.7',
     })),
-    { loc: absolute(CYBERPUNK_BASE), priority: '0.3' },
+    { path: CYBERPUNK_BASE, locales: LOCALES, priority: '0.3' },
   ]
-  const entries = urls.map(({ loc, lastmod, priority }) =>
-    [
-      '  <url>',
-      `    <loc>${escapeXml(loc)}</loc>`,
-      ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
-      `    <priority>${priority}</priority>`,
-      '  </url>',
-    ].join('\n'),
-  )
+  // Every language version lists all of them, itself included, as search engines expect.
+  const entries = pages.flatMap(({ path: page, locales, lastmod, priority }) => {
+    const url = (locale: Locale) => absolute(localizedPath(locale, page))
+    const alternates =
+      locales.length > 1
+        ? [
+            ...locales.map((locale) => alternate(locale, url(locale))),
+            alternate('x-default', url(DEFAULT_LOCALE)),
+          ]
+        : []
+    return locales.map((locale) =>
+      [
+        '  <url>',
+        `    <loc>${escapeXml(url(locale))}</loc>`,
+        ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
+        `    <priority>${priority}</priority>`,
+        ...alternates,
+        '  </url>',
+      ].join('\n'),
+    )
+  })
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...entries,
     '</urlset>',
     '',
@@ -136,7 +175,7 @@ const llmsFull = (posts: readonly Source[]) =>
 const files = (root: string) => {
   const posts = publishedSources(root)
   return new Map<string, string>([
-    ['sitemap.xml', sitemap(posts)],
+    ['sitemap.xml', sitemap(root, posts)],
     ['llms.txt', llms(posts)],
     ['llms-full.txt', llmsFull(posts)],
     ...posts.map((post): [string, string] => [

@@ -1,6 +1,9 @@
 import { Fragment } from 'react'
 
 import { CODENAME_EXTENSION } from '@cyberpunk/constants/collections'
+import { CHROME } from '@cyberpunk/content/chrome'
+import { statusLabel } from '@cyberpunk/content/collections'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { formatPostDate } from '@cyberpunk/services'
 
 import { ItemManual } from '../../collection-item/collection-item-sections'
@@ -8,13 +11,15 @@ import type { ThemeItemProps } from '../collection-theme'
 import { ItemChipRows, ItemSections } from '../item-parts'
 import { codenameOf, spreadPosition } from '../theme-helpers'
 
+const TEXT = artbookMessages.get().collections.arcade
+
 /** The instruction card glued inside the cabinet: what the game is and how to play it. */
 export const Instructions = ({ item, player }: ThemeItemProps) => (
   <div className="cartridge-card">
     <p className="sheet-text sheet-text--lead">{item.summary}</p>
     {player?.Manual && (
       <section className="cartridge-card__section">
-        <h3 className="cartridge-card__heading">How to play</h3>
+        <h3 className="cartridge-card__heading">{TEXT.howToPlay}</h3>
         <ItemManual player={player} />
       </section>
     )}
@@ -29,11 +34,11 @@ export const Instructions = ({ item, player }: ThemeItemProps) => (
 export const CartridgeLabel = ({ item, spread }: ThemeItemProps) => (
   <div className="cartridge-card">
     <dl className="cartridge-card__rows">
-      <dt>Cartridge</dt>
+      <dt>{TEXT.cartridge}</dt>
       <dd className="cartridge-card__mono">{codenameOf(item, CODENAME_EXTENSION.arcade)}</dd>
-      <dt>Status</dt>
+      <dt>{artbookMessages.get().labels.status}</dt>
       <dd>
-        <span className="cartridge__badge cartridge__badge--status">{item.status}</span>
+        <span className="cartridge__badge cartridge__badge--status">{statusLabel(item.status)}</span>
       </dd>
       {item.facts?.map((fact) => (
         <Fragment key={fact.label}>
@@ -41,16 +46,16 @@ export const CartridgeLabel = ({ item, spread }: ThemeItemProps) => (
           <dd>{fact.value}</dd>
         </Fragment>
       ))}
-      <dt>Release</dt>
+      <dt>{TEXT.release}</dt>
       <dd>
         <time dateTime={item.date}>{formatPostDate(item.date)}</time>
       </dd>
-      <dt>Spread</dt>
+      <dt>{CHROME.spread}</dt>
       <dd>{spreadPosition(spread)}</dd>
       <ItemChipRows
         item={item}
-        stackLabel="Built with"
-        tagsLabel="Genre"
+        stackLabel={TEXT.builtWith}
+        tagsLabel={TEXT.genre}
       />
     </dl>
     {item.links.length > 0 && (
@@ -66,7 +71,7 @@ export const CartridgeLabel = ({ item, spread }: ThemeItemProps) => (
                 className={`las ${link.icon ?? 'la-gamepad'}`}
                 aria-hidden="true"
               />
-              Continue? <span aria-hidden="true">//</span> {link.label}
+              {TEXT.continue} <span aria-hidden="true">//</span> {link.label}
             </a>
           </li>
         ))}

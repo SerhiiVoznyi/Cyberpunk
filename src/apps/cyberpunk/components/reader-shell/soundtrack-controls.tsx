@@ -1,3 +1,4 @@
+import { CHROME } from '@cyberpunk/content/chrome'
 import { useSoundtrack } from '@cyberpunk/lib/audio'
 import { pad2 } from '@cyberpunk/services'
 
@@ -22,7 +23,7 @@ export const SoundtrackControls = () => {
       <div
         className="soundtrack"
         role="group"
-        aria-label="Soundtrack">
+        aria-label={CHROME.soundtrack}>
         <p className="soundtrack__readout">
           {isAvailable && track ? (
             <>
@@ -30,13 +31,13 @@ export const SoundtrackControls = () => {
             </>
           ) : (
             <>
-              <span>00</span> — Soundtrack offline
+              <span>00</span> — {CHROME.soundtrackOffline}
             </>
           )}
         </p>
         <HudButton
           icon="la-step-backward"
-          label="Previous track"
+          label={CHROME.previousTrack}
           variant="ghost"
           disabled={!isAvailable}
           onClick={previous}
@@ -44,14 +45,14 @@ export const SoundtrackControls = () => {
         />
         <HudButton
           icon={isPlaying ? 'la-pause' : 'la-play'}
-          label={isPlaying ? 'Pause soundtrack' : 'Play soundtrack'}
+          label={isPlaying ? CHROME.pause : CHROME.play}
           variant="ghost"
           disabled={!isAvailable}
           onClick={togglePlay}
         />
         <HudButton
           icon="la-step-forward"
-          label="Next track"
+          label={CHROME.nextTrack}
           variant="ghost"
           disabled={!isAvailable}
           onClick={next}
@@ -60,7 +61,7 @@ export const SoundtrackControls = () => {
       </div>
       <HudButton
         icon={isMuted ? 'la-volume-mute' : 'la-volume-up'}
-        label="Mute soundtrack"
+        label={CHROME.mute}
         pressed={isMuted}
         disabled={!isAvailable}
         onClick={toggleMute}

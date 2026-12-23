@@ -6,7 +6,7 @@ import { VisuallyHidden } from '@mantine/core'
 import { cssVars, cx } from '@/shared/dom/style'
 import { perkIconUrl } from '@cyberpunk/constants/assets'
 import { CHROME } from '@cyberpunk/content/chrome'
-import { SITE_ROUTE, type SiteStop } from '@cyberpunk/content/site-map'
+import { BOARD_COPY, SITE_ROUTE, type SiteStop } from '@cyberpunk/content/site-map'
 import {
   entrySlugOf,
   entryVisitId,
@@ -44,7 +44,7 @@ const StopFace = ({ stop, iced = false }: { stop: SiteStop; iced?: boolean }) =>
     </span>
     <span className="site-map-list__label">
       {stop.spread.label}
-      {iced && <VisuallyHidden>, ICE protected</VisuallyHidden>}
+      {iced && <VisuallyHidden>, {BOARD_COPY.iced}</VisuallyHidden>}
     </span>
   </>
 )
@@ -60,7 +60,7 @@ export const SiteMapList = () => {
   return (
     <nav
       className="site-map-list"
-      aria-label="Website map">
+      aria-label={CHROME.siteMap}>
       <ol>
         {SITE_ROUTE.map((stop) => (
           <li

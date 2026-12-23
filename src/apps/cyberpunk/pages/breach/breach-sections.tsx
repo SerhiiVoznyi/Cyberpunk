@@ -1,4 +1,5 @@
 import { HazardRule } from '@cyberpunk/components'
+import { BREACH_COPY } from '@cyberpunk/content/breach'
 import { BreachRules } from '@cyberpunk/lib/breach'
 import { useDecorated } from '@cyberpunk/lib/reader'
 
@@ -7,7 +8,7 @@ export const BreachManual = () => {
   return (
     <>
       <p className="sheet-text sheet-text--lead">
-        This route sits behind ICE. Land the sequence in the buffer to open it.
+        {BREACH_COPY.gateLead}
       </p>
       <BreachRules />
       {decorated && (
@@ -17,9 +18,7 @@ export const BreachManual = () => {
         />
       )}
       <p className="sheet-text">
-        Press a sequence code to light its twins in the matrix and plan a route before the
-        clock starts. The clock starts on your first pick. New matrix rolls a fresh one at
-        any time, and Retry does the same if the ICE holds.
+        {BREACH_COPY.gateHint}
       </p>
     </>
   )

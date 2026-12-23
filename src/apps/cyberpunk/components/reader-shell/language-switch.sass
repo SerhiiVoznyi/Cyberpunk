@@ -1,0 +1,39 @@
+@use '../../styles/mixins' as *
+
+// One HUD group, the height of the buttons beside it; the current language is lit in cyan.
+.language-switch
+    display: flex
+    border: 1px solid var(--app-color-cyan-dim)
+
+.language-switch__link
+    display: grid
+    place-items: center
+    min-width: 2rem
+    height: calc(1.75rem - 2px)
+    padding: 0 0.35rem
+    @include hud-label
+    font-size: 0.74rem
+    letter-spacing: 0.06em
+    text-decoration: none
+    color: var(--app-text-color-muted)
+    transition: color 140ms ease, background-color 140ms ease
+
+    & + &
+        border-left: 1px solid var(--app-color-cyan-dim)
+
+    &:hover
+        color: var(--app-color-cyan)
+        background: var(--app-color-cyan-ghost)
+
+    &[aria-current]
+        color: var(--app-color-ink)
+        background: var(--app-color-cyan)
+
+    // The drawer is a touch surface.
+    .nav-drawer &
+        flex: 1
+        height: calc(var(--phone-touch) - 2px)
+        font-size: 0.86rem
+
+.nav-drawer .language-switch
+    flex: 1 0 100%

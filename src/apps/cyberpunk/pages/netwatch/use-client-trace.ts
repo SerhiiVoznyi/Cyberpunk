@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { TRACE_ID } from '@cyberpunk/constants/netwatch'
-import { TRACING } from '@cyberpunk/content/netwatch'
+import { NETWATCH_COPY } from '@cyberpunk/content/netwatch'
 
 import {
   type ClientRow,
@@ -10,6 +10,8 @@ import {
   readClientSnapshot,
   UNRESOLVED,
 } from './client-info'
+
+const TEXT = NETWATCH_COPY.client
 
 const traceId = () =>
   `${TRACE_ID.prefix}${Array.from(crypto.getRandomValues(new Uint8Array(TRACE_ID.bytes)), (byte) =>
@@ -41,9 +43,9 @@ export const useClientTrace = () => {
   }, [])
 
   const rows: ClientRow[] = [
-    { label: 'Trace', value: opened.id },
-    { label: 'Logged', value: `${opened.at} UTC` },
-    { label: 'IP address', value: ip ?? TRACING },
+    { label: TEXT.trace, value: opened.id },
+    { label: TEXT.logged, value: `${opened.at} UTC` },
+    { label: TEXT.address, value: ip ?? TEXT.tracing, live: true },
     ...clientRows(opened.client),
   ]
   return { ...opened, ip: ip === UNRESOLVED ? null : ip, rows }

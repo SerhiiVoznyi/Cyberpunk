@@ -17,6 +17,7 @@ import { swatchesFor } from '@landing/lib/theme/themes'
 import { useLandingTheme } from '@landing/lib/theme/use-landing-theme'
 
 import { CheckIcon, ChevronDownIcon } from '../icons/icons'
+import { LanguageLinks } from './language-links'
 import { ThemeSwatches } from './theme-swatches'
 
 // Widened for lookups by an option value of any setting.
@@ -166,7 +167,7 @@ type AppearanceDialogProps = {
 }
 
 /**
- * The Appearance dialog: preset themes, a custom three-colour palette, and text and layout settings. Loaded on first open, so
+ * The Appearance dialog: the site language, preset themes, a custom three-colour palette, and text and layout settings. Loaded on first open, so
  * it mounts already open and Mantine's own focus return never sees the opener; `onClosed` covers it.
  */
 export const AppearanceDialog = ({
@@ -196,6 +197,7 @@ export const AppearanceDialog = ({
         body: 'appearance__body',
         close: 'appearance__close',
       }}>
+      <LanguageLinks />
       <p className="appearance__intro">{APPEARANCE.intro}</p>
       <fieldset className="appearance__themes">
         <legend className="visually-hidden">{APPEARANCE.legend}</legend>

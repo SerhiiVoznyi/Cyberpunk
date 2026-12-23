@@ -4,6 +4,7 @@ import './journal.mobile.sass'
 import { DisplayTitle, MobileHeader, Spread } from '@cyberpunk/components'
 import { PLATES } from '@cyberpunk/constants/assets'
 import { DEPTH } from '@cyberpunk/constants/depth'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 import { formatCount, getJournalManifest } from '@cyberpunk/services'
 
@@ -12,6 +13,8 @@ import { FrequencyTuner } from './frequency-tuner'
 import { IndexSheet } from './index-sheet'
 import { journalIndexTitle, useJournalQuery } from './journal-query'
 import { JOURNAL_SHEETS } from './journal-sheets'
+
+const TEXT = artbookMessages.get().journal
 
 const backdrop = (
   <Plate
@@ -30,7 +33,7 @@ export const JournalPage = () => {
       kind="paper"
       block="journal"
       sheets={{
-        label: 'Journal sheets',
+        label: TEXT.sheetsLabel,
         items: [
           {
             meta: { ...JOURNAL_SHEETS.index, title: journalIndexTitle(query) },
@@ -40,7 +43,7 @@ export const JournalPage = () => {
                 update={update}
               />
             ),
-            aside: <>{formatCount(total)} plates</>,
+            aside: <>{TEXT.plates(formatCount(total), total)}</>,
           },
           {
             meta: JOURNAL_SHEETS.frequencies,
@@ -61,12 +64,12 @@ export const JournalPage = () => {
             depth={DEPTH.title}
             className="journal__title">
             <DisplayTitle
-              lines={['Journal']}
+              lines={[TEXT.title]}
               size="lg"
               spreadHeading
             />
             <p className="spread-kicker">
-              {formatCount(total)} filed // architecture · cloud · leadership
+              {TEXT.filed(formatCount(total))} // {TEXT.kickerTopics}
             </p>
           </Layer>
         ),
@@ -76,8 +79,8 @@ export const JournalPage = () => {
         layers: backdrop,
         title: (
           <MobileHeader
-            lines={['Journal']}
-            kicker={`${formatCount(total)} filed`}
+            lines={[TEXT.title]}
+            kicker={TEXT.filed(formatCount(total))}
           />
         ),
       }}

@@ -1,4 +1,5 @@
 import type { ShelfTheme } from '@cyberpunk/content/collections'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 
 import { CabinetBackdrop } from './arcade/cabinet-backdrop'
 import { CartridgeLabel, Instructions } from './arcade/cartridge-card'
@@ -8,6 +9,8 @@ import { DaemonReadme, DaemonSignature } from './blackwall/daemon-dossier'
 import { DaemonList } from './blackwall/daemon-list'
 import { WallBackdrop } from './blackwall/wall-backdrop'
 import type { CollectionTheme, SheetLook } from './collection-theme'
+
+const TEXT = artbookMessages.get().collections
 
 /** Every collection sheet is printed in ink. */
 const ink = (look: Omit<SheetLook, 'treatment'>): SheetLook => ({ ...look, treatment: 'ink' })
@@ -23,11 +26,11 @@ export const COLLECTION_THEMES: Record<ShelfTheme, CollectionTheme> = {
     Overview: DaemonReadme,
     Details: DaemonSignature,
     sheets: {
-      index: ink({ title: 'Daemons', teaser: 'Every daemon, newest first', edge: 'notched' }),
-      about: ink({ title: 'Protocol', teaser: 'What runs behind the wall' }),
-      play: ink({ title: 'Run', teaser: 'Execute the daemon', edge: 'notched' }),
-      overview: ink({ title: 'Readme', teaser: 'What it does', edge: 'notched' }),
-      details: ink({ title: 'Signature', teaser: 'State, RAM, stack, links' }),
+      index: ink({ ...TEXT.blackwall.sheets.index, edge: 'notched' }),
+      about: ink({ ...TEXT.blackwall.sheets.about }),
+      play: ink({ ...TEXT.blackwall.sheets.play, edge: 'notched' }),
+      overview: ink({ ...TEXT.blackwall.sheets.overview, edge: 'notched' }),
+      details: ink({ ...TEXT.blackwall.sheets.details }),
     },
   },
   arcade: {
@@ -40,11 +43,11 @@ export const COLLECTION_THEMES: Record<ShelfTheme, CollectionTheme> = {
     Details: CartridgeLabel,
     PlayFrame: CrtScreen,
     sheets: {
-      index: ink({ title: 'Select game', teaser: 'Press start', edge: 'notched' }),
-      about: ink({ title: 'Attract mode', teaser: 'What is in the cabinet' }),
-      play: ink({ title: 'Play', teaser: 'Press start', edge: 'notched' }),
-      overview: ink({ title: 'Instructions', teaser: 'How to play' }),
-      details: ink({ title: 'Cartridge', teaser: 'Status, release, links' }),
+      index: ink({ ...TEXT.arcade.sheets.index, edge: 'notched' }),
+      about: ink({ ...TEXT.arcade.sheets.about }),
+      play: ink({ ...TEXT.arcade.sheets.play, edge: 'notched' }),
+      overview: ink({ ...TEXT.arcade.sheets.overview }),
+      details: ink({ ...TEXT.arcade.sheets.details }),
     },
   },
 }

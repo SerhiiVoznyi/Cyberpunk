@@ -68,3 +68,9 @@ body[data-fx='reduced']
     --sheet-step-blur: 0px
     --app-art-paper-grain: none
     --app-art-halftone: none
+
+// Share Tech Mono has neither Polish nor Ukrainian letters, and mixing two monospace faces in one word
+// looks broken, so these languages set all mono text in JetBrains Mono.
+html:lang(uk) body,
+html:lang(pl) body
+    --app-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace

@@ -39,7 +39,12 @@ const ReadModeRedirect = () => {
   )
 }
 
-export const LandingApp = () => {
+type LandingAppProps = {
+  /** The language prefix the platform mounts the app under; empty in English. */
+  basename: string
+}
+
+export const LandingApp = ({ basename }: LandingAppProps) => {
   preload(FONT_LATIN, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' })
 
   return (
@@ -47,7 +52,7 @@ export const LandingApp = () => {
       theme={MANTINE_THEME}
       defaultColorScheme="auto">
       <LandingThemeProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={basename}>
           <ScrollToTop />
           <Routes>
             <Route

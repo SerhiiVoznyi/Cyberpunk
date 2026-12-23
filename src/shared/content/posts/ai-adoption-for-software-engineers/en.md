@@ -1,6 +1,5 @@
 ---
 title: AI Adoption for Software Engineers
-slug: ai-adoption-for-software-engineers
 date: 2026-05-04
 summary: Maximize impact, minimize cost: task decomposition, a tool-agnostic ai directory, routing work to the cheapest capable model, contract-driven multi-agent pipelines and GraphRAG to shrink the token bill.
 tags: [ai, agents, cost-optimization]

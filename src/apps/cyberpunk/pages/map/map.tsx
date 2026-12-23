@@ -7,12 +7,15 @@ import { DEPTH } from '@cyberpunk/constants/depth'
 import { MAP_PLATE_FOCUS } from '@cyberpunk/constants/map'
 import { PROFILE } from '@cyberpunk/content/profile'
 import { CHAPTERS, formatSpreadNumber, SPREADS } from '@cyberpunk/content/spreads'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { Layer, Plate } from '@cyberpunk/lib/sheet-stack'
 
 import { BRIEFINGS } from '../briefings'
 import { MapBackdrop } from './map-backdrop'
 import { ChapterBriefing } from './map-sections'
 import { SkillTree } from './skill-tree'
+
+const TEXT = artbookMessages.get().map
 
 // One briefing sheet per chapter; the board on desktop promotes the chapter it is aimed at.
 const briefings = () =>
@@ -28,14 +31,14 @@ const briefings = () =>
     body: (
       <ChapterBriefing chapter={chapter}>{BRIEFINGS[chapter.id]?.()}</ChapterBriefing>
     ),
-    aside: <>Spread {formatSpreadNumber(SPREADS.indexOf(chapter))}</>,
+    aside: <>{TEXT.spread(formatSpreadNumber(SPREADS.indexOf(chapter)))}</>,
   }))
 
 export const MapPage = () => (
   <Spread
     kind="map"
     block="map"
-    sheets={{ label: 'Chapter briefings', items: briefings() }}
+    sheets={{ label: TEXT.sheetsLabel, items: briefings() }}
     desktop={{
       overlay: null,
       layers: (
@@ -57,7 +60,8 @@ export const MapPage = () => (
         <Layer
           depth={DEPTH.title}
           className="map__title">
-          <p className="spread-kicker">Night file // {PROFILE.location}</p>
+          <p className="spread-kicker">
+            {TEXT.nightFile} // {PROFILE.location}</p>
           <DisplayTitle
             lines={[PROFILE.firstName, PROFILE.lastName]}
             size="lg"

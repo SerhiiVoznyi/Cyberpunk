@@ -5,7 +5,7 @@ import { type PointerEvent, useEffect, useRef, useState } from 'react'
 import { cssVars } from '@/shared/dom/style'
 import { GlitchText, HazardRule } from '@cyberpunk/components'
 import { LOCKDOWN } from '@cyberpunk/constants/netwatch'
-import { LOCKDOWN_LOG } from '@cyberpunk/content/netwatch'
+import { LOCKDOWN_LOG, NETWATCH_COPY } from '@cyberpunk/content/netwatch'
 import { viewportOffset } from '@cyberpunk/lib/pointer'
 import { useCalmMotion } from '@cyberpunk/lib/reader'
 
@@ -20,6 +20,8 @@ import { NetwatchLogo } from './netwatch-logo'
 import { useClientTrace } from './use-client-trace'
 import { useLockdownHang } from './use-lockdown-hang'
 import { Whispers } from './whispers'
+
+const TEXT = NETWATCH_COPY.lockdown
 
 const coord = (value: number) => String(value).padStart(LOCKDOWN.coordsWidth, '0')
 
@@ -70,7 +72,7 @@ export const BlackwallLockdown = () => {
       data-calm={calm ? '' : undefined}
       aria-labelledby="blackwall-lockdown-title"
       onPointerMove={track}>
-      <title>Connection severed — Blackwall</title>
+      <title>{TEXT.pageTitle}</title>
       <div className="blackwall-lockdown__stage">
         <LockdownBackdrop />
         <DeadChrome />
@@ -85,21 +87,21 @@ export const BlackwallLockdown = () => {
                 />
                 <div>
                   <p className="blackwall-lockdown__kicker">
-                    Netwatch // ICE failure · Blackwall protocol
+                    Netwatch // {TEXT.kicker}
                   </p>
                   <h1
                     ref={headingRef}
                     id="blackwall-lockdown-title"
                     className="blackwall-lockdown__title"
                     tabIndex={-1}>
-                    <GlitchText text="Connection" /> <GlitchText text="severed" />
+                    <GlitchText text={TEXT.title[0]} />{' '}
+                    <GlitchText text={TEXT.title[1]} />
                   </h1>
                 </div>
               </header>
               <HazardRule tone="red" />
               <p className="blackwall-lockdown__lead">
-                You crossed the wall. Netwatch sealed this node behind the Blackwall, and
-                something on the other side took your screen. This node is lost for good.
+                {TEXT.lead}
               </p>
               <p className="blackwall-lockdown__escape">
                 <i
@@ -107,9 +109,9 @@ export const BlackwallLockdown = () => {
                   aria-hidden="true"
                 />
                 <span>
-                  Go back to leave this node. Only{' '}
-                  <strong>clearing this site&apos;s application data</strong> in your
-                  browser settings will reopen it.
+                  {TEXT.escape.before}
+                  <strong>{TEXT.escape.strong}</strong>
+                  {TEXT.escape.after}
                 </span>
               </p>
               <NetwatchAgent
@@ -121,7 +123,7 @@ export const BlackwallLockdown = () => {
             <div className="blackwall-lockdown__side">
               <ol
                 className="blackwall-lockdown__log"
-                aria-label="System log">
+                aria-label={TEXT.log}>
                 {LOCKDOWN_LOG.map((line, index) => (
                   <li
                     key={line}
@@ -130,7 +132,9 @@ export const BlackwallLockdown = () => {
                   </li>
                 ))}
               </ol>
-              <p className="blackwall-lockdown__trace-head">Trace // {trace.id}</p>
+              <p className="blackwall-lockdown__trace-head">
+                {NETWATCH_COPY.client.trace} // {trace.id}
+              </p>
               <ClientDossier rows={trace.rows} />
             </div>
           </section>
@@ -146,7 +150,7 @@ export const BlackwallLockdown = () => {
           className="blackwall-lockdown__reticle"
           aria-hidden="true">
           <span className="blackwall-lockdown__reticle-label">
-            Target lock // {trace.ip ?? 'tracing'}
+            {TEXT.targetLock} // {trace.ip ?? TEXT.tracing}
             <span ref={coordsRef} />
           </span>
         </span>

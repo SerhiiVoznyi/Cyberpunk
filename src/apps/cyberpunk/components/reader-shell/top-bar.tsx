@@ -23,7 +23,7 @@ export const TopBar = () => {
           className="top-bar__pulse"
           aria-hidden="true"
         />
-        <span className="top-bar__status-label">Chapter</span>
+        <span className="top-bar__status-label">{CHROME.chapter}</span>
         <span className="top-bar__status-value">{spread?.chapter ?? CHROME.unmapped}</span>
       </p>
     </header>

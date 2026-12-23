@@ -5,6 +5,7 @@ import { NETWATCH } from '@cyberpunk/content/netwatch'
 import { useSpreadNavigation } from '@cyberpunk/lib/reader'
 
 import { MainSiteLink } from '../main-site-link/main-site-link'
+import { LanguageSwitch } from './language-switch'
 import { SoundtrackControls } from './soundtrack-controls'
 import { SpreadCounter } from './spread-counter'
 import { ViewModeToggle } from './view-mode-toggle'
@@ -26,6 +27,7 @@ export const BottomToolbar = () => {
         <ViewModeToggle />
         <SoundtrackControls />
         <ZoomControls />
+        <LanguageSwitch />
         <MainSiteLink />
       </div>
     </footer>

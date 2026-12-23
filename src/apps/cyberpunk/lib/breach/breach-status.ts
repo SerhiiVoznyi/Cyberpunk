@@ -6,7 +6,7 @@ import type { BreachRun } from './breach-run'
 export const seconds = (ms: number) => Math.round(ms / 1000)
 
 const lineName = ({ axis, line }: BreachCursor) =>
-  `${axis === 'row' ? 'row' : 'column'} ${line + 1}`
+  BREACH_COPY.line[axis](line + 1)
 
 /** The status line the board shows and screen readers hear. */
 export const statusFor = (run: BreachRun, timeMs: number, hurryMs: number) => {

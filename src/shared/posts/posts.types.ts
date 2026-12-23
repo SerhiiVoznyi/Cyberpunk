@@ -1,6 +1,10 @@
+import type { Locale } from '../i18n/locale'
+
 /** What every list of entries carries: enough for a card, never the article body. */
 export type PostSummary = {
   slug: string
+  /** The language of the text; the default one when the post has no translation yet. */
+  locale: Locale
   title: string
   date: string
   tags: readonly string[]

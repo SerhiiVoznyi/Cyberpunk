@@ -1,6 +1,5 @@
 ---
 title: Hiring in the First Quarter of 2026
-slug: hiring-in-the-first-quarter-of-2026
 date: 2026-03-05
 summary: Twenty-plus interview sessions in one quarter: AI CV scanners, the 37% look-then-leap rule, the five-stage interview marathon, and the contract clauses to read before you sign.
 tags: [career, hiring]

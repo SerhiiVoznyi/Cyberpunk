@@ -2,6 +2,7 @@ import './skill-tree.sass'
 
 import { useState } from 'react'
 
+import { CHROME } from '@cyberpunk/content/chrome'
 import { slugOfEntryId } from '@cyberpunk/content/spreads'
 import { useBreachGate, useResetVisits, useVisits } from '@cyberpunk/lib/reader'
 import { useSheetStack } from '@cyberpunk/lib/sheet-stack'
@@ -37,7 +38,7 @@ export const SkillTree = () => {
   return (
     <nav
       className="skill-tree"
-      aria-label="Website map">
+      aria-label={CHROME.siteMap}>
       <SkillTreeCircuit
         aimed={aimed}
         visited={visits.visited}

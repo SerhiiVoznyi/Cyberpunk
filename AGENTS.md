@@ -92,6 +92,8 @@ Lessons from the user's corrections of AI work. Read it before starting; it reco
 - **The import sorter treats any path ending in `css`, `scss` or `sass` as a stylesheet**, so a module named `…/css.ts` gets hoisted into the style imports. Name TypeScript modules so they don't end in `css` (the shared style helpers are `@/shared/dom/style`).
 - **Moving a `.sass` import changes the cascade order.** When stylesheets move between modules (merging the phone layouts into one page did), check computed styles before and after on every affected route; equal-specificity rules resolve by bundle order.
 - **Mantine `Tabs` Home and End only move focus**, while its arrow keys also select by default. With `activateTabWithKeyboard={false}` (the services cards) every key only moves focus and Enter or Space selects.
+- **A font that lends missing letters must match the original's weight and style exactly.** Tektur was first added to the `Chakra Petch` family with `font-weight: 400 900` beside single-weight faces; the browser then used Tektur's face alone and every Latin heading fell back to Source Sans, in English too. Declare one face per weight. Text comparisons cannot catch this, so look at a screenshot or `document.fonts`.
+
 ### Tool-specific gotchas (Cursor)
 
 These apply to the Cursor agent environment (its browser tab, CDP captures, image tools and task notifications); other tools can skip them.

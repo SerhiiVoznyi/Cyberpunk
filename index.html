@@ -37,6 +37,9 @@
       property="og:site_name"
       content="Serhii Voznyi" />
     <meta
+      property="og:locale"
+      content="en_GB" />
+    <meta
       property="og:url"
       content="https://serhiivoznyi.com/" />
     <meta
@@ -135,7 +138,15 @@
     <link
       rel="stylesheet"
       type="text/css"
+      href="/assets/fonts/tektur/all.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
       href="/assets/fonts/share-tech-mono/all.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="/assets/fonts/jetbrains-mono/all.css" />
     <link
       rel="stylesheet"
       type="text/css"
@@ -167,12 +178,31 @@
         // applies a custom theme active this session, else the stored preset, else the system.
         // Keys and values match src/apps/landing/lib/theme/.
         var root = document.documentElement
-        // Each page is its own canonical URL; the landing pages refine it with useCanonical.
+
+        // The language: a prefix in the URL, else the one stored for this tab, else English. The rules,
+        // prefixes and key match src/shared/i18n/locale.ts and src/platform/resolve-app.ts, which also
+        // puts a stored language into the URL.
+        var prefix = /^\/(en|uk|ua|pl)(?=\/|$)/i.exec(location.pathname)
+        var locale = prefix ? prefix[1].toLowerCase() : null
+        if (locale === 'ua') locale = 'uk'
+        if (!locale) {
+          try {
+            locale = sessionStorage.getItem('sv:locale')
+          } catch (error) {}
+        }
+        if (['en', 'uk', 'pl'].indexOf(locale) < 0) locale = 'en'
+        // The path without its language, which both apps route by.
+        var path = (prefix ? location.pathname.slice(prefix[0].length) : location.pathname) || '/'
+        root.lang = locale
+
+        // Each page is its own canonical URL; the landing pages refine it with usePageMeta.
         var canonical = document.querySelector('link[rel="canonical"]')
         if (canonical) {
-          canonical.href = 'https://serhiivoznyi.com' + location.pathname.replace(/(.)\/+$/, '$1')
+          canonical.href =
+            'https://serhiivoznyi.com' +
+            ((locale === 'en' ? '' : '/' + locale) + path).replace(/(.)\/+$/, '$1')
         }
-        var artbook = /^\/cyberpunk(\/|$)/i.test(location.pathname)
+        var artbook = /^\/cyberpunk(\/|$)/i.test(path)
         var scheme = 'dark'
         if (artbook) {
           root.setAttribute('data-app', 'cyberpunk')
@@ -233,7 +263,7 @@
           }
           // The home hero's night image, requested before the app bundle loads. Variants, widths and
           // breakpoints match HERO.photo in src/apps/landing/content/home.ts.
-          if (location.pathname === '/') {
+          if (path === '/') {
             ;[
               ['desktop', 2560, 3840, '(min-width: 1920px)'],
               ['laptop', 1600, 2560, '(min-width: 1180px) and (max-width: 1919.98px)'],

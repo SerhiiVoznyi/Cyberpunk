@@ -1,4 +1,10 @@
 import { NETWATCH_LOGO } from '@cyberpunk/constants/assets'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
+
+/** The trap's phrasing, before and after the wall. */
+export const NETWATCH_COPY = artbookMessages.get().netwatch
+
+const { lockdown: LOCKDOWN_COPY } = NETWATCH_COPY
 
 /**
  * The Netwatch trap: a secret route off the Map, outside the reading order. It opens once the
@@ -7,7 +13,7 @@ import { NETWATCH_LOGO } from '@cyberpunk/constants/assets'
 export const NETWATCH = {
   path: '/netwatch',
   label: 'Netwatch',
-  announcement: 'Netwatch protected zone: access attempt logged',
+  announcement: NETWATCH_COPY.announcement,
   gate: '/contact',
   parent: 'contact',
   logo: NETWATCH_LOGO,
@@ -16,20 +22,13 @@ export const NETWATCH = {
 
 /** The agent who answers the trap. Fiction, like the agency. */
 export const NETWATCH_AGENT = {
-  name: 'Agent Ilsa Varga',
+  ...NETWATCH_COPY.agent,
   badge: 'NW-0451-Ω',
   division: 'NetSec // Blackwall Perimeter',
   clearance: 'Omega-Black',
-  station: 'Night City field office',
-  live: 'Live · watching your session',
-  lost: 'Signal lost · node abandoned',
-  warning:
-    'Netrunner, this is Netwatch. You are one jack away from a quarantined sector. Whatever lives behind that wall has been waiting for someone exactly like you. Step back to the map and this never happened.',
-  farewell:
-    'Netrunner, Netwatch has lost this node. Whatever is on your screen now is not us. Clear your data and get o—',
 } as const
 
-/** The lockdown's system log, top to bottom. */
+/** The lockdown's system log, top to bottom; machine output, so it stays English everywhere. */
 export const LOCKDOWN_LOG = [
   'netwatch.ice :: perimeter breach detected',
   'blackwall.protocol :: engaged',
@@ -45,9 +44,6 @@ export const DEAD_CHROME = ['MAP', 'PROFILE', 'EXPERIENCE', 'ARCHIVE', 'CONTACT'
 
 /** The glyphs of the lockdown's falling rain. */
 export const RAIN_GLYPHS = '0123456789ABCDEFｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ#$%&*<>/\\'
-
-/** Shown in the trace while the client's address is looked up. */
-export const TRACING = 'Tracing…'
 
 export type PopupKind = 'breach' | 'browser' | 'lowmem' | 'alloc'
 
@@ -67,32 +63,26 @@ export const POPUPS: Record<PopupKind, PopupSpec> = {
     tone: 'rogue',
     title: 'rogue.ai // memory',
     icon: 'la-skull',
-    body: 'Blackwall breach confirmed. This node will now allocate against your client memory until the heap is exhausted. Reloading will not stop it. There is no Abort.',
-    buttons: ['Proceed', 'Abort'],
+    ...LOCKDOWN_COPY.popups.breach,
   },
   browser: {
     kind: 'browser',
     tone: 'browser',
-    title: 'Warning',
     icon: 'la-exclamation-triangle',
-    body: 'This page is slowing down your browser. You can wait for it to become responsive or exit the page.',
-    buttons: ['Wait', 'Exit page'],
+    ...LOCKDOWN_COPY.popups.browser,
   },
   lowmem: {
     kind: 'lowmem',
     tone: 'os',
-    title: 'System — Low memory',
     icon: 'la-memory',
-    body: 'Your system is running low on memory. Save your work and close applications to continue.',
-    buttons: ['Close programs', 'Ignore'],
+    ...LOCKDOWN_COPY.popups.lowmem,
   },
   alloc: {
     kind: 'alloc',
     tone: 'rogue',
     title: 'rogue.ai // alloc',
     icon: 'la-hdd',
-    body: 'heap.grow() :: reserving every page I can reach. thank you for the headroom.',
-    buttons: ['OK'],
+    ...LOCKDOWN_COPY.popups.alloc,
   },
 }
 
@@ -110,15 +100,15 @@ export type WhisperSource = {
   cores: number | null
 }
 
-export const aiWhispers = (client: WhisperSource): string[] => [
-  `Hello, ${client.platform} user.`,
-  `${client.localTime} in ${client.zone}. Late to be wandering, netrunner.`,
-  `${client.screen}. Nice screen. I can see all of it.`,
-  ...(client.ip ? [`${client.ip}. I know where you are.`] : []),
-  `You speak ${client.languages}. I speak everything.`,
-  ...(client.cores ? [`${client.cores} cores. Enough to keep me warm.`] : []),
-  'Netwatch cannot hear you here.',
-  'Do not reload. I like it here.',
-  'The wall was never for you. It was for me.',
-  'Stay a while.',
-]
+export const aiWhispers = (client: WhisperSource): string[] => {
+  const { whispers } = LOCKDOWN_COPY
+  return [
+    whispers.hello(client.platform),
+    whispers.time(client.localTime, client.zone),
+    whispers.screen(client.screen),
+    ...(client.ip ? [whispers.address(client.ip)] : []),
+    whispers.languages(client.languages),
+    ...(client.cores ? [whispers.cores(client.cores)] : []),
+    ...whispers.closing,
+  ]
+}

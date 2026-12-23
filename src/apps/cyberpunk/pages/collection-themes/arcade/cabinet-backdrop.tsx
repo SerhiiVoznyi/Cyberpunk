@@ -2,6 +2,7 @@ import './arcade.sass'
 import './arcade.mobile.sass'
 
 import { DEPTH } from '@cyberpunk/constants/depth'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { useDecorated } from '@cyberpunk/lib/reader'
 import { Plate } from '@cyberpunk/lib/sheet-stack'
 
@@ -27,7 +28,9 @@ export const CabinetBackdrop = () => {
           <span className="cabinet-backdrop__side cabinet-backdrop__side--left" />
           <span className="cabinet-backdrop__side cabinet-backdrop__side--right" />
           <span className="cabinet-backdrop__marquee">
-            <span className="cabinet-backdrop__marquee-text">Insert coin</span>
+            <span className="cabinet-backdrop__marquee-text">
+              {artbookMessages.get().collections.arcade.insertCoin}
+            </span>
           </span>
           <span className="cabinet-backdrop__credits">
             <span>1UP 000420</span>

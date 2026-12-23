@@ -1,3 +1,10 @@
+import { artbookMessages } from '@cyberpunk/i18n/messages'
+
+const TEXT = artbookMessages.get().collections
+
+/** An item's state; themes and lists show it through `statusLabel`. */
+export type ItemStatus = keyof typeof TEXT.statuses
+
 export type CollectionLink = {
   label: string
   href: string
@@ -24,8 +31,7 @@ export type CollectionItem = {
   summary: string
   /** ISO date the item shipped or was last updated; the list sorts newest first. */
   date: string
-  /** A short state readout, such as `Live`, `Beta` or `Archived`. */
-  status: string
+  status: ItemStatus
   tags: readonly string[]
   stack: readonly string[]
   links: readonly CollectionLink[]
@@ -47,8 +53,8 @@ export type Shelf<T extends CollectionItem = CollectionItem> = {
   spreadId: string
   theme: ShelfTheme
   items: readonly T[]
-  /** Singular and plural nouns for counts: `1 application`, `3 applications`. */
-  noun: readonly [string, string]
+  /** A count with its noun in the right form: `1 cartridge`, `3 cartridges`. */
+  count: (count: number) => string
   kicker: string
   plate: string
   /** The list spread's "about" sheet. */
@@ -57,15 +63,9 @@ export type Shelf<T extends CollectionItem = CollectionItem> = {
   empty: string
 }
 
-/** How the Blackwall theme names an item's status: Live installs, Beta uploads, Archived sleeps. */
-export const DAEMON_STATES: Readonly<Record<string, string>> = {
-  live: 'Installed',
-  beta: 'Uploading',
-  archived: 'Dormant',
-}
+export const statusLabel = (status: ItemStatus) => TEXT.statuses[status]
 
-export const countOf = (shelf: Shelf, count = shelf.items.length) =>
-  `${count} ${shelf.noun[count === 1 ? 0 : 1]}`
+export const countOf = (shelf: Shelf, count = shelf.items.length) => shelf.count(count)
 
 export const byNewest = <T extends CollectionItem>(items: readonly T[]): readonly T[] =>
   [...items].sort((a, b) => b.date.localeCompare(a.date))

@@ -5,13 +5,16 @@ import {
   HI_SCORE,
   SCREEN_SPRITES,
 } from '@cyberpunk/constants/collections'
-import type { CollectionItem } from '@cyberpunk/content/collections'
+import { type CollectionItem, statusLabel } from '@cyberpunk/content/collections'
 import { childPath, type SpreadMeta } from '@cyberpunk/content/spreads'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { formatPostDate, pad2 } from '@cyberpunk/services'
 
 import type { ThemeListProps } from '../collection-theme'
 import { codenameOf } from '../theme-helpers'
 import { PixelSprite } from './pixel-sprite'
+
+const TEXT = artbookMessages.get().collections.arcade
 
 // A stable, silly hi-score per cartridge, so every card has a number to beat.
 const hiScoreOf = (slug: string) => {
@@ -35,12 +38,12 @@ const CartridgeCard = ({
       <div
         className="cartridge__screen"
         aria-hidden="true">
-        <span className="cartridge__slot">Slot {pad2(index + 1)}</span>
+        <span className="cartridge__slot">{TEXT.slot(pad2(index + 1))}</span>
         <PixelSprite
           name={SCREEN_SPRITES[index % SCREEN_SPRITES.length]}
           className="cartridge__sprite"
         />
-        <span className="cartridge__ribbon">{item.status}</span>
+        <span className="cartridge__ribbon">{statusLabel(item.status)}</span>
         <span className="cartridge__code">{codenameOf(item, CODENAME_EXTENSION.arcade)}</span>
       </div>
       <div className="cartridge__body">
@@ -54,7 +57,7 @@ const CartridgeCard = ({
         {item.tags.length > 0 && (
           <ul
             className="cartridge__tags"
-            aria-label="Genre">
+            aria-label={TEXT.genre}>
             {item.tags.map((tag) => (
               <li key={tag}>{tag}</li>
             ))}
@@ -69,13 +72,13 @@ const CartridgeCard = ({
             </div>
           ))}
           <div>
-            <dt>Released</dt>
+            <dt>{TEXT.released}</dt>
             <dd>
               <time dateTime={item.date}>{formatPostDate(item.date)}</time>
             </dd>
           </div>
           <div>
-            <dt>Hi-score</dt>
+            <dt>{TEXT.hiScore}</dt>
             <dd>{hiScoreOf(item.slug)} · SV</dd>
           </div>
         </dl>
@@ -83,7 +86,7 @@ const CartridgeCard = ({
       <span
         className="cartridge__start"
         aria-hidden="true">
-        Press start
+        {TEXT.pressStart}
       </span>
     </article>
   </li>
@@ -96,13 +99,13 @@ const EmptySlot = ({ index }: { index: number }) => (
       <div
         className="cartridge__screen"
         aria-hidden="true">
-        <span className="cartridge__slot">Slot {pad2(index + 1)}</span>
-        <span className="cartridge__insert">Insert cartridge</span>
+        <span className="cartridge__slot">{TEXT.slot(pad2(index + 1))}</span>
+        <span className="cartridge__insert">{TEXT.insertCartridge}</span>
       </div>
       <div className="cartridge__body">
-        <p className="cartridge__title">Coming soon</p>
+        <p className="cartridge__title">{TEXT.comingSoon}</p>
         <p className="cartridge__summary">
-          The next game is still in the workshop. Check back for a new cartridge.
+          {TEXT.comingSoonText}
         </p>
       </div>
     </div>

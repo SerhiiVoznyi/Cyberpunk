@@ -8,6 +8,7 @@ import {
 } from '@cyberpunk/content/career'
 import { PROFILE } from '@cyberpunk/content/profile'
 import { STICKERS } from '@cyberpunk/content/stickers'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { useDecorated } from '@cyberpunk/lib/reader'
 
 import { CareerTimeline } from './career-timeline'
@@ -26,7 +27,7 @@ export const ExperienceCareer = () => {
       <p className="sheet-text">{PROFILE.careerSummary}</p>
       <CareerTimeline
         entries={EMPLOYERS}
-        origin={`${PROFILE.experience} in fintech, banking and enterprise`}
+        origin={artbookMessages.get().experiencePage.origin(PROFILE.experience)}
       />
       <NdaNote />
     </>

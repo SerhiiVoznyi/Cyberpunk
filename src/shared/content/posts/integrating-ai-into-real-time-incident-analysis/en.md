@@ -1,6 +1,5 @@
 ---
 title: Integrating AI into Real-Time Incident Analysis
-slug: integrating-ai-into-real-time-incident-analysis
 date: 2025-12-20
 summary: An AIOps enrichment pattern: a small Lambda between Grafana and PagerDuty pulls the relevant logs and metrics so an AI agent can turn "Service X is down" into a first diagnosis.
 tags: [ai, aiops, incident-management, aws]

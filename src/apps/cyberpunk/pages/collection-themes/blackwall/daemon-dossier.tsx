@@ -1,4 +1,6 @@
 import { CODENAME_EXTENSION, RAM_SLOTS } from '@cyberpunk/constants/collections'
+import { CHROME } from '@cyberpunk/content/chrome'
+import { artbookMessages } from '@cyberpunk/i18n/messages'
 import { formatPostDate } from '@cyberpunk/services'
 
 import type { ThemeItemProps } from '../collection-theme'
@@ -6,6 +8,8 @@ import { ItemChipRows, ItemSections } from '../item-parts'
 import { codenameOf, spreadPosition } from '../theme-helpers'
 import { daemonState, ramCost } from './daemon'
 import { RamBar } from './daemon-list'
+
+const TEXT = artbookMessages.get().collections.blackwall
 
 const EXTENSION = CODENAME_EXTENSION.blackwall
 
@@ -32,9 +36,9 @@ export const DaemonSignature = ({ item, spread }: ThemeItemProps) => {
   return (
     <div className="dossier">
       <dl className="dossier__rows">
-        <dt>Daemon</dt>
+        <dt>{TEXT.daemon}</dt>
         <dd className="dossier__mono">{codenameOf(item, EXTENSION)}</dd>
-        <dt>State</dt>
+        <dt>{TEXT.state}</dt>
         <dd>
           <span className="daemon__state">{daemonState(item.status)}</span>
         </dd>
@@ -45,16 +49,16 @@ export const DaemonSignature = ({ item, spread }: ThemeItemProps) => {
             {cost}/{RAM_SLOTS}
           </span>
         </dd>
-        <dt>Compiled</dt>
+        <dt>{TEXT.compiled}</dt>
         <dd>
           <time dateTime={item.date}>{formatPostDate(item.date)}</time>
         </dd>
-        <dt>Spread</dt>
+        <dt>{CHROME.spread}</dt>
         <dd>{spreadPosition(spread)}</dd>
         <ItemChipRows
           item={item}
-          stackLabel="Runtime"
-          tagsLabel="Tags"
+          stackLabel={TEXT.runtime}
+          tagsLabel={artbookMessages.get().labels.tags}
         />
       </dl>
       {item.links.length > 0 && (
@@ -70,7 +74,7 @@ export const DaemonSignature = ({ item, spread }: ThemeItemProps) => {
                     className={`las ${link.icon ?? 'la-download'}`}
                     aria-hidden="true"
                   />
-                  Download <span aria-hidden="true">//</span> {link.label}
+                  {TEXT.download} <span aria-hidden="true">//</span> {link.label}
                 </a>
               ) : (
                 <a
@@ -82,7 +86,7 @@ export const DaemonSignature = ({ item, spread }: ThemeItemProps) => {
                     className={`las ${link.icon ?? 'la-terminal'}`}
                     aria-hidden="true"
                   />
-                  Execute <span aria-hidden="true">//</span> {link.label}
+                  {TEXT.execute} <span aria-hidden="true">//</span> {link.label}
                 </a>
               )}
             </li>

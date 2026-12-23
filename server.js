@@ -16,14 +16,18 @@ app.get('/api/client', (req, res) => {
   res.json({ ip: (req.ip ?? '').replace(/^::ffff:/, '') || null })
 })
 
-app.use(express.static(root, { index: false }))
+app.use(express.static(root, { index: false, redirect: false }))
+
+/** Languages with their own shell, built by plugins/localized-html.ts; the rest get the English one. */
+const LOCALE_PREFIX = /^\/(uk|pl)(?=\/|$)/i
 
 app.use((req, res) => {
   if (req.method !== 'GET' || extname(req.path)) {
     res.status(404).end()
     return
   }
-  res.sendFile(join(root, 'index.html'))
+  const locale = LOCALE_PREFIX.exec(req.path)?.[1].toLowerCase() ?? ''
+  res.sendFile(join(root, locale, 'index.html'))
 })
 
 const port = Number(process.env.PORT) || 3000

@@ -3,6 +3,7 @@ import './social-links.sass'
 import { cx } from '@/shared/dom/style'
 import { isExternalUrl } from '@/shared/format/url'
 import { CHANNELS } from '@cyberpunk/content/channels'
+import { CHROME } from '@cyberpunk/content/chrome'
 
 type SocialLinksProps = {
   variant?: 'rows' | 'inline'
@@ -28,7 +29,7 @@ export const SocialLinks = ({ variant = 'rows', className }: SocialLinksProps) =
             {variant === 'rows' && (
               <span className="social-links__detail">{channel.detail}</span>
             )}
-            {external && <span className="social-links__hint">(opens in a new tab)</span>}
+            {external && <span className="social-links__hint">{CHROME.newTab}</span>}
           </a>
         </li>
       )

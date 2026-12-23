@@ -6,6 +6,7 @@ import { useCallback } from 'react'
 import { DisplayTitle, MobileHeader, Spread } from '@cyberpunk/components'
 import { PLATES } from '@cyberpunk/constants/assets'
 import { DEPTH } from '@cyberpunk/constants/depth'
+import { BREACH_COPY } from '@cyberpunk/content/breach'
 import { entrySlugOf, spreadAt } from '@cyberpunk/content/spreads'
 import { BreachGameProvider, BreachProtocol } from '@cyberpunk/lib/breach'
 import { useBreachGate } from '@cyberpunk/lib/reader'
@@ -17,8 +18,8 @@ import { BREACH_SHEETS } from './breach-sheets'
 /** What the riddle stands in front of, for the kicker: a chapter, or an entry of the Journal. */
 const targetLabel = (pathname: string) =>
   entrySlugOf(pathname) !== null
-    ? 'Journal entry'
-    : (spreadAt(pathname)?.label ?? 'Restricted file')
+    ? BREACH_COPY.entryTarget
+    : (spreadAt(pathname)?.label ?? BREACH_COPY.unknownTarget)
 
 type BreachPageProps = {
   /** The protected-route rule this riddle opens. */
@@ -45,7 +46,7 @@ export const BreachPage = ({ rule, pathname }: BreachPageProps) => {
         </BreachGameProvider>
       )}
       sheets={{
-        label: 'Breach sheets',
+        label: BREACH_COPY.sheetsLabel,
         items: [
           { meta: BREACH_SHEETS.protocol, body: <BreachProtocol /> },
           { meta: BREACH_SHEETS.manual, body: <BreachManual /> },
@@ -59,7 +60,7 @@ export const BreachPage = ({ rule, pathname }: BreachPageProps) => {
             region="right"
             tone="mono"
             glitch
-            caption="ICE wall // restricted"
+            caption={BREACH_COPY.caption}
           />
         ),
         title: (
@@ -67,10 +68,10 @@ export const BreachPage = ({ rule, pathname }: BreachPageProps) => {
             depth={DEPTH.title}
             className="breach__title">
             <p className="spread-kicker spread-kicker--red">
-              ICE <span aria-hidden="true">//</span> {target}
+              {BREACH_COPY.ice} <span aria-hidden="true">//</span> {target}
             </p>
             <DisplayTitle
-              lines={['Breach']}
+              lines={[BREACH_COPY.title]}
               spreadHeading
             />
           </Layer>
@@ -87,8 +88,8 @@ export const BreachPage = ({ rule, pathname }: BreachPageProps) => {
         ),
         title: (
           <MobileHeader
-            lines={['Breach']}
-            kicker={`ICE // ${target}`}
+            lines={[BREACH_COPY.title]}
+            kicker={`${BREACH_COPY.ice} // ${target}`}
           />
         ),
         stack: { scrollDepth: false },

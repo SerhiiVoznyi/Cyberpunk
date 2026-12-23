@@ -1,5 +1,6 @@
 import './tag-filter.sass'
 
+import { tagLabel } from '@/shared/i18n/shared-messages'
 import type { TagEntry } from '@/shared/posts'
 import { BLOG } from '@landing/content/blog'
 
@@ -30,7 +31,7 @@ export const TagFilter = ({ tags, selected, onSelect }: TagFilterProps) => (
           className="tag-filter__chip"
           aria-pressed={selected === tag.key}
           onClick={() => onSelect(selected === tag.key ? null : tag.key)}>
-          {tag.tag}
+          {tagLabel(tag.tag)}
           <span className="tag-filter__count">
             <span className="visually-hidden">, </span>
             {tag.count}
